@@ -2,7 +2,7 @@
 
 `MinIO_Procure_to_Pay_Test_Scripts_UAT.xlsx`: 13 tests on two tabs. SOA owners Tristan / Josh, MinIO owner Richard.
 
-Most steps are tested twice, once in Ramp and once in NetSuite, without saying which is MinIO's process. The workbook stops at the bill: payment, and Ramp and NetSuite agreeing on what's paid, aren't tested.
+Most steps are tested twice, once in Ramp and once in NetSuite. MinIO's path is Ramp for purchase requests, POs, vendor bills and card purchases, with NetSuite used only for an emergency vendor bill process. The workbook also stops at the bill: payment, and Ramp and NetSuite agreeing on what's paid, aren't tested.
 
 ## Review Notes tab
 
@@ -18,7 +18,7 @@ Most steps are tested twice, once in Ramp and once in NetSuite, without saying w
 
 **Reply to note 1**
 
-> Agree, this is the top priority. Please test each payment path: Ramp Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and BofA (out of scope per the Nov 10 email). Please also test that a bill paid in one system shows as paid in the other, so it can't be paid twice.
+> Agree, this is the top priority. Please test each payment path: Ramp Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and BofA (out of scope per the Nov 10 email). Please also test that a bill paid in one system shows as paid in the other, including emergency bills entered in NetSuite, so nothing is paid twice.
 
 **Reply to note 2**
 
@@ -26,9 +26,9 @@ Most steps are tested twice, once in Ramp and once in NetSuite, without saying w
 
 ## P1 Vendors tab
 
-**P2P-01 · P1-02 · Confirm · High · Open**
+**P2P-01 · P1-02 · Fix · High · Open**
 
-> For the vendor load we agreed that vendors are created in Ramp and sync to NetSuite. A vendor created in NetSuite can't be approved or paid in Ramp, and it will be duplicated if it's later added there. When, if ever, should a vendor be created in NetSuite? Please limit P1-02 to that case, or mark it N/A and test that the NetSuite path is restricted.
+> Vendors are created in Ramp and sync to NetSuite. A vendor created in NetSuite can't be approved or paid in Ramp, and is duplicated if it's later added there. Please mark P1-02 N/A, unless the emergency vendor bill process needs a vendor that isn't in Ramp yet. If it does, please test that case and how the vendor is then added to Ramp without a duplicate.
 
 **P2P-02 · P1-01 · Gap · Medium · Open**
 
@@ -40,17 +40,17 @@ Most steps are tested twice, once in Ramp and once in NetSuite, without saying w
 
 ## P2 Procure to Pay tab
 
-**P2P-04 · P2-01 to P2-05 · Confirm · Medium · Open**
+**P2P-04 · P2-02, P2-03, P2-04, P2-05, P2-10 · Fix · Medium · Open**
 
-> Which purchases need a PO, and which need a receipt before payment? Most of MinIO's spend is software and services. If receipts won't be used, please reduce P2-02, P2-04 and P2-05 to what MinIO will run, and state the PO approval limits in P2-01 and P2-03.
+> POs and vendor credits come from Ramp. Please mark the NetSuite PO, PO approval, receipt and vendor credit tests N/A (P2-02, P2-03, P2-05, P2-10), and state the Ramp PO approval limits in P2-01. Will MinIO use receipts in Ramp (P2-04)? Most of our spend is software and services.
 
-**P2P-05 · P2-08 · Fix · Medium · Open**
+**P2P-05 · P2-08 · Fix · High · Open**
 
-> Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Please give the NetSuite approval steps and limits, and test that the person who entered the bill can't approve it.
+> Please make P2-08 the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits (step 3 uses Ramp navigation), and that the person who entered the bill can't approve it. Please also show how the bill and its payment are reflected in Ramp, so it can't be paid twice.
 
 **P2P-06 · P2 (new test) · Gap · Medium · Open**
 
-> Please add duplicate bill tests: the same vendor and reference number entered twice in NetSuite, and a bill entered in NetSuite that later comes through Ramp.
+> Please add duplicate bill tests: the same vendor and reference number entered twice in NetSuite, and an emergency bill entered in NetSuite that later also comes through Ramp.
 
 **P2P-07 · P2 (new test) · Gap · Medium · Open**
 
@@ -60,11 +60,9 @@ Most steps are tested twice, once in Ramp and once in NetSuite, without saying w
 
 > Please make Ramp approval part of the expected result: the approver should match MinIO's approval policy for the amount and department. Ramp routes approvals by the manager hierarchy, and we have seen them go to the wrong person when managers weren't up to date.
 
-**P2P-09 · P2-02, P2-03, P2-05, P2-07, P2-08, P2-09, P2-11 · Fix · Low · Open**
+**P2P-09 · P2-07, P2-08, P2-09, P2-11 · Fix · Low · Open**
 
 > Small corrections:
 >
-> - P2-03: "the PO created in P2" should say P2-02.
-> - P2-05: the expected result should say Item Receipt.
 > - P2-11: the Inventory/Items reports don't apply.
-> - Typos: "Standaralone", "Purhcases", "NetSutie", "NetSUite".
+> - Typos: "Standaralone" (P2-07), "NetSUite" (P2-08), "NetSutie" (P2-09).

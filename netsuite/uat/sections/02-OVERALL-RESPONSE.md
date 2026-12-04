@@ -8,12 +8,12 @@ Send by email or Teams when we start posting comments, or paste on the Summary t
 >
 > 1. Revenue recognition on a MinIO deal isn't tested anywhere: license at a point in time, support over time, multi-year deals, short- and long-term deferred revenue, and the license delivery trigger. We see this as a go-live requirement.
 > 2. Several tests wait on design that isn't final: ARM, revenue recognition rules, the approval workflows, Multi-Book and portal revenue. Please send a readiness list with dates, and say which tests stay Blocked if a dependency isn't ready by Dec 8.
-> 3. No test validates the migrated data: opening trial balance, open A/R and A/P, deferred revenue and the fixed asset register, tied to Sage.
-> 4. Please run the tests with MinIO's go-live roles, not Administrator or template roles, and add segregation of duties checks.
+> 3. We understand UAT runs on test data, with no opening balances or open transactions migrated. Please confirm when and how the cutover loads will be validated before go-live.
+> 4. Please name the segregation of duties role each test runs under. Several tests still name Administrator or roles from other templates. Please also add negative tests that show the restrictions hold.
 > 5. Some steps come from other clients' templates: an Australian fiscal year and BAS report, UK and warehouse roles, inventory items. Please check each workbook against MinIO's design.
-> 6. Please make the expected results specific: accounts and amounts from MinIO's chart of accounts.
-> 7. Please cover all three subsidiaries, including FX revaluation. Please also confirm the Saudi Arabia entity listed in the R2R notes, as we have three subsidiaries on record.
-> 8. Please confirm which steps happen in Ramp and which in NetSuite for vendors, bills and payments.
+> 6. Please make the expected results specific: the accounts each transaction should hit, from MinIO's chart of accounts.
+> 7. Please cover all three subsidiaries, including FX revaluation.
+> 8. Purchase requests, POs, vendor bills and card purchases come from Ramp. Hotels and flights, and possibly rental cars and trains, come from Navan. The only NetSuite-only path is an emergency vendor bill process. Please align the P2P tests to this.
 
 ## Points across all workbooks
 
@@ -27,19 +27,13 @@ Post each one on the workbook named, or keep it in the cover note.
 
 > No test checks revenue recognition on a MinIO transaction: license at a point in time, support over time, multi-year deals billed annually, the 23100 to 23200 deferred revenue split, and revenue starting on the license key issue date. We'd like this treated as a go-live requirement. When will ARM be provisioned in the sandbox?
 
-**X-03 · All workbooks · Gap · High · Open**
+**X-03 · All workbooks · Confirm · Medium · Open**
 
-> Is there a data migration validation script? If not, please add tests that tie to Sage:
->
-> - opening trial balance by subsidiary;
-> - open A/R by customer and open A/P by vendor;
-> - deferred revenue balances and schedules;
-> - fixed asset cost, accumulated depreciation and net book value;
-> - record counts for customers, vendors and items against the load files.
+> We understand UAT runs on test data, with no opening balances or open transactions migrated. Please confirm the cutover plan: when opening balances, open A/R and A/P, deferred revenue and the fixed asset register will be loaded, and how each will be validated before go-live.
 
-**X-04 · All workbooks · Fix · High · Open**
+**X-04 · All workbooks · Fix · Medium · Open**
 
-> Please run every test with the role the user will have at go-live, and keep Administrator for setup only. Several tests use template roles: Controller, Financial Controller, Accountant, Inventory Manager, A/P Clerk, FF PRM, A/P Analyst - UK, Warehouse Associate. Please also add segregation of duties checks: no approving your own bill or JE, A/P and A/R roles can't post journals or reopen periods, and only authorized roles can edit vendor bank details.
+> Please name the segregation of duties role each test runs under. Several tests still name Administrator or template roles: Controller, Financial Controller, Accountant, Inventory Manager, A/P Clerk, FF PRM, A/P Analyst - UK, Warehouse Associate. Please also add negative tests that show the restrictions hold: no approving your own bill or JE, A/P and A/R roles can't post journals or reopen periods, and only authorized roles can edit vendor bank details.
 
 **X-05 · Record to Report, P2P · Fix · Medium · Open**
 
@@ -54,23 +48,27 @@ Post each one on the workbook named, or keep it in the cover note.
 
 **X-06 · O2C, P2P, R2R · Fix · Medium · Open**
 
-> Expected results such as "Transaction successfully saved" and "Correct GL entries have been created" can't fail. Please state the expected accounts and amounts, using MinIO's chart of accounts. For example, a license invoice debits A/R and credits 23100 Deferred Revenue - ST, and revenue moves to 41100 when recognized.
+> Expected results such as "Transaction successfully saved" and "Correct GL entries have been created" can't fail. Please state the accounts each key transaction should hit, using MinIO's chart of accounts. For example, a license invoice debits A/R and credits 23100 Deferred Revenue - ST, and revenue moves to 41100 when recognized.
 
 **X-07 · All workbooks · Gap · Medium · Open**
 
-> Please name the subsidiary on each test. Please also run P2P, period close, FX revaluation, Navan and bank reconciliation at least once in MinIO Pvt. Ltd. and once in MinIO Singapore Pte. Ltd. R2R Review Note 1 lists a Saudi Arabia entity. We have three subsidiaries on record, so please confirm.
+> Please name the subsidiary on each test. Please also run P2P, period close, FX revaluation, Navan and bank reconciliation at least once in MinIO Pvt. Ltd. and once in MinIO Singapore Pte. Ltd.
 
 **X-08 · Record to Report, R1 or R3 tab · Gap · Medium · Open**
 
 > Please add foreign currency tests: realized gain or loss on a foreign-currency payment, period-end revaluation, consolidated exchange rates, and the cumulative translation adjustment. India (INR) and Singapore (SGD) will run these every month.
 
-**X-09 · Procure to Pay, P2 tab · Confirm · High · Open**
+**X-09 · Procure to Pay, P2 tab · Fix · High · Open**
 
-> P2P tests both a Ramp path and a NetSuite path for vendors, POs, receipts, bills and credits, and R7 buys assets directly in NetSuite. Please confirm which path is MinIO's process for each. Anything entered in NetSuite skips Ramp approvals, can't be paid from Ramp, and can be duplicated when it later comes through Ramp. Please test the allowed path, and test that the other is restricted or limited to named exceptions.
+> MinIO's intended path: purchase requests, POs, vendor bills and card purchases come from Ramp. Hotels and flights, and possibly rental cars and trains, come from Navan. The only NetSuite-only path is an emergency process for vendor bills. Please align the tests to this:
+>
+> - mark the NetSuite vendor, PO, PO approval, receipt and vendor credit tests N/A (P1-02, P2-02, P2-03, P2-05, P2-10);
+> - make P2-08 the emergency vendor bill test;
+> - replace the NetSuite asset purchase in R7-12 to R7-15 with a Ramp bill.
 
 **X-10 · D2B, P2P, Integrations · Fix · Low · Open**
 
-> Some cross-references still use the old IDs: OTC01 (D1-04), MD02 and PTP01 (D1-06), "P2" (P2-03), and TC02 to TC04 on the integration tabs. Please replace them with the new IDs.
+> Some cross-references still use the old IDs: OTC01 (D1-04), MD02 and PTP01 (D1-06), and TC02 to TC04 on the integration tabs. Please replace them with the new IDs.
 
 **X-11 · Integration workbook · Fix · Medium · Open**
 

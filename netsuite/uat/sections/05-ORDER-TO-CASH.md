@@ -54,7 +54,7 @@ The tests follow a generic sale. They don't cover how MinIO sells and earns reve
 
 **O2C-05 · O2-02 · Fix · Medium · Open**
 
-> Please give the test data: customer, items, quantities, prices, dates and billing schedule. Start and end dates drive revenue on support lines, so they should be required, not optional. "Transaction successfully saved" should be replaced with the expected totals and accounts.
+> Please give the test data: customer, items, quantities, prices, dates and billing schedule. Start and end dates drive revenue on support lines, so they should be required, not optional. "Transaction successfully saved" should be replaced with the accounts each line should hit.
 
 **O2C-06 · O2 (new test) · Gap · High · Open**
 

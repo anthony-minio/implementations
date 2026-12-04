@@ -21,7 +21,7 @@ This workbook has the most template content from other clients. Fixed assets hav
 
 **Reply to note 1**
 
-> Agree. Please use MinIO, Inc., MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. We have three subsidiaries on record, so please confirm the Saudi Arabia entity. Please keep invoice and bill pairing only if MinIO bills between entities.
+> Agree. Please use MinIO, Inc., MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. Saudi Arabia is planned but not set up yet, so UAT covers the three current subsidiaries. Please keep invoice and bill pairing only if MinIO bills between entities.
 
 **Reply to note 3**
 
@@ -132,7 +132,7 @@ Check before posting: confirm the fiscal year with Finance.
 
 **R2R-11 · R7 (whole tab) · Confirm · High · Open**
 
-> 45 fixed asset tests is more than MinIO's asset register needs. We suggest a core set: setup, an asset from a Ramp bill through proposal, depreciation, write-off, the roll-forward and register reports, and the mid-life import. Please mark these N/A unless MinIO confirms they're needed:
+> 45 fixed asset tests is more than MinIO's asset register needs. We suggest a core set: setup, an asset from a Ramp bill through proposal, depreciation, write-off, the roll-forward and register reports, and the mid-life import with a test file. Please mark these N/A unless MinIO confirms they're needed:
 >
 > - inventory item (R7-09);
 > - compound assets (R7-08, R7-24);
@@ -141,9 +141,9 @@ Check before posting: confirm the fiscal year with Finance.
 > - Multi-Book (R7-44, R7-45);
 > - alternate methods (R7-07, R7-29), unless tax depreciation is kept in NetSuite.
 
-**R2R-12 · R7-41 to R7-43 · Gap · High · Open**
+**R2R-12 · R7-41 to R7-43 · Gap · Medium · Open**
 
-> The mid-life import is the fixed asset test that matters most at cutover, but R7-42 and R7-43 only export searches. Please make the expected result a tie-out to the Sage register: cost, accumulated depreciation, net book value and remaining life by asset, totals by asset type and subsidiary agreeing with the opening TB, and the first depreciation run matching Sage.
+> The mid-life import is how the asset register will come in at cutover, but R7-42 and R7-43 only export searches. Please import a test file of assets already part-depreciated and check that cost, accumulated depreciation, net book value and remaining life match the file, and that the next depreciation run continues from there.
 
 **R2R-13 · R7-12 to R7-15 · Fix · Low · Open**
 
@@ -155,4 +155,4 @@ Check before posting: confirm the fiscal year with Finance.
 
 **R2R-15 · R7-28 · Gap · Medium · Open**
 
-> Please state the expected depreciation for a test asset (cost, life, method, start date), plus the journal's accounts and period. Please also test an asset in India or Singapore, in local currency.
+> Please give the test asset's cost, life, method and start date, and the accounts and period the depreciation journal should post to. Please also test an asset in India or Singapore, in local currency.

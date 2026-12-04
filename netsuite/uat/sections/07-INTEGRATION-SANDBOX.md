@@ -54,7 +54,7 @@ Note: sprint 006 traced a Ramp department coding issue to vendor-level rules.
 
 **INT-10 · I8-06 · Gap · High · Open**
 
-> Please add the reverse of I8-06: a Ramp bill paid in NetSuite (through FISPAN, or recorded by hand) must show as paid in Ramp, so it can't be paid again from Ramp Bill Pay. What happens to a bill entered directly in NetSuite, which Ramp never sees?
+> Please add the reverse of I8-06: a Ramp bill paid in NetSuite (through FISPAN, or recorded by hand) must show as paid in Ramp, so it can't be paid again from Ramp Bill Pay. What happens to a bill entered through the emergency NetSuite process, which Ramp never sees?
 
 **INT-11 · I8-09 · Confirm · Medium · Open**
 
@@ -88,7 +88,7 @@ Note: sprint 006 traced a Ramp department coding issue to vendor-level rules.
 
 **INT-17 · I11-05 · Confirm · Medium · Open**
 
-> Which card pays Navan bookings? If it's a Ramp card, the charge also syncs from Ramp (I8-07) and would be recorded twice. Please agree which system posts travel bookings, and test that only one does.
+> Hotels and flights, and possibly rental cars and trains, come from Navan. If a booking is paid on a Ramp card, the same charge also syncs from Ramp (I8-07) and would be recorded twice. Please test that each booking posts once.
 
 **INT-18 · I11-10 · Confirm · Low · Open**
 

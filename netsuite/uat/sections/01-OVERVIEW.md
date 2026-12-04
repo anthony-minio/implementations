@@ -5,6 +5,7 @@
 | **Scripts** | SOA's five UAT workbooks, received 2026-11-24. The masters are on SOA's SharePoint; copies are in `netsuite/uat/soa-scripts/` |
 | **UAT** | 2026-12-08 to 2026-12-10 and the week of 2026-12-14 |
 | **Tests** | 195 |
+| **Test data** | UAT uses test data. No opening balances or open transactions have been migrated |
 | **Our findings** | 95, plus replies to SOA's 30 Review Notes |
 
 ## How to use this page
@@ -20,13 +21,13 @@
 | **Part** | **Tests** | **Our findings** |
 |---|---|---|
 | **[Overall response](#overall-response)** | 195 | Cover note and 16 |
-| **[Integration Sandbox](#integration-sandbox)** | 94 | 31 |
-| **[Order to Cash](#order-to-cash)** | 15 | 13 |
 | **[Record to Report](#record-to-report)** | 66 | 18 |
-| **[Procure to Pay](#procure-to-pay)** | 13 | 9 |
 | **[Design to Build](#design-to-build)** | 7 | 8 |
+| **[Order to Cash](#order-to-cash)** | 15 | 13 |
+| **[Procure to Pay](#procure-to-pay)** | 13 | 9 |
+| **[Integration Sandbox](#integration-sandbox)** | 94 | 31 |
 
-Integration Sandbox comes first among the workbooks because testing has already started there. The page is laid out in workbook order.
+The order follows the UAT meetings: Record to Report is the first round. [TBC: order of the remaining meetings]
 
 ## Check before posting
 
@@ -34,4 +35,3 @@ Integration Sandbox comes first among the workbooks because testing has already 
 2. **R2R-01, fiscal year:** the February 1 start comes from the BizApps sprint reports. Confirm it's the calendar Finance uses.
 3. **INT-29, Okta session length:** the 8 to 12 hour request is still pending.
 4. **X-12, owners:** confirm the MinIO owner for each area. SOA spells "Tory Li", and our vendor notes spell "Tori".
-5. **X-07, Saudi Arabia:** SOA lists it as an entity. We have three subsidiaries on record.
