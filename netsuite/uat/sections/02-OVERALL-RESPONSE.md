@@ -103,6 +103,6 @@ Check before posting: decide the owners first.
 > - an inactive customer, vendor or item on a new transaction;
 > - a credit memo or refund larger than the invoice.
 
-**X-16 · O2C, P2P, R2R, Integrations · Confirm · Low · Open**
+**X-16 · O2C, P2P, R2R, Integrations · Fix · Low · Open**
 
-> Steps ask for Location on fulfillments, credit memos, refunds, POs, Ramp coding and asset disposals. Will MinIO use the Location segment? If not, please remove it from the steps.
+> Test data: steps that ask for a Location (fulfillments, credit memos, refunds, POs, Ramp coding, asset disposals) should name which one to use: Fremont Data Center, Redwood Shores Office, India Office or Singapore Office.

@@ -13,8 +13,9 @@
 - Each shaded box is a snippet to paste into SharePoint. Its **Copy** button copies it as plain text.
 - The line above each snippet names the cell to paste it into:
   - **Column P (Comments)** on a test tab, for a point about one test.
-  - **Column H on Review Notes**, for our reply to one of SOA's notes. Add the heading **MinIO response** in H3 first.
+  - **AC Response column on Review Notes**, for our reply to one of SOA's notes.
   - **A new row on Review Notes**, for a new test or a point about a whole tab, with B (Test ID / Area), C (Type) and D (Observation) as given. Our types match SOA's Type column: Gap, Fix, Confirm, Info.
+- Each snippet starts with the part of the test it's about: Scenario, Test steps, Test data or Expected result.
 - Record to Report has cell references. The other workbooks will get them before their meetings.
 - Finding IDs (X-01, D2B-01 and so on) are for our walkthrough. They don't need to be pasted.
 - Every finding starts as Open. As we go, it becomes Posted, Changed or Dropped, and the page is rebuilt.

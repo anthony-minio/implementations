@@ -122,14 +122,15 @@ been migrated</td>
 <ul>
 <li><strong>Column P (Comments)</strong> on a test tab, for a point
 about one test.</li>
-<li><strong>Column H on Review Notes</strong>, for our reply to one of
-SOA’s notes. Add the heading <strong>MinIO response</strong> in H3
-first.</li>
+<li><strong>AC Response column on Review Notes</strong>, for our reply
+to one of SOA’s notes.</li>
 <li><strong>A new row on Review Notes</strong>, for a new test or a
 point about a whole tab, with B (Test ID / Area), C (Type) and D
 (Observation) as given. Our types match SOA’s Type column: Gap, Fix,
 Confirm, Info.</li>
 </ul></li>
+<li>Each snippet starts with the part of the test it’s about: Scenario,
+Test steps, Test data or Expected result.</li>
 <li>Record to Report has cell references. The other workbooks will get
 them before their meetings.</li>
 <li>Finding IDs (X-01, D2B-01 and so on) are for our walkthrough. They
@@ -382,12 +383,13 @@ least:</p>
 <li>a credit memo or refund larger than the invoice.</li>
 </ul>
 </blockquote>
-<p><strong>X-16 · O2C, P2P, R2R, Integrations · Confirm · Low ·
+<p><strong>X-16 · O2C, P2P, R2R, Integrations · Fix · Low ·
 Open</strong></p>
 <blockquote>
-<p>Steps ask for Location on fulfillments, credit memos, refunds, POs,
-Ramp coding and asset disposals. Will MinIO use the Location segment? If
-not, please remove it from the steps.</p>
+<p>Test data: steps that ask for a Location (fulfillments, credit memos,
+refunds, POs, Ramp coding, asset disposals) should name which one to
+use: Fremont Data Center, Redwood Shores Office, India Office or
+Singapore Office.</p>
 </blockquote>
 </section>
 </section>
@@ -399,21 +401,12 @@ on seven tabs. SOA owner Danna Bandales, MinIO owner Anthony C.</p>
 assets have 45 of the 66 tests, while MinIO’s monthly close across three
 subsidiaries has one generic test. The fiscal year finding is the one
 that is hard to undo after go-live.</p>
-<p>Each snippet below names the cell to paste it into:</p>
-<ul>
-<li><strong>Column P (Comments)</strong> on a test tab, for a point
-about that test. Rows start at 10, in test order: R1-01 is row 10, R1-02
-row 11, and so on.</li>
-<li><strong>Column H on Review Notes</strong>, for our reply to one of
-SOA’s notes. Add the heading <strong>MinIO response</strong> in H3
-first.</li>
-<li><strong>A new row on Review Notes</strong>, for a new test or a
-point about a whole tab. Fill in B (Test ID / Area), C (Type) and D
-(Observation) as given.</li>
-</ul>
+<p>Snippets go in column P (Comments) on the test’s row, or in a new row
+on Review Notes. Each one starts with the part of the test it’s
+about.</p>
 <section id="review-notes-tab" class="level2">
 <h2>Review Notes tab</h2>
-<p>Add <strong>MinIO response</strong> in H3, then:</p>
+<p>Replies posted in the <strong>AC Response</strong> column:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -422,125 +415,100 @@ point about a whole tab. Fill in B (Test ID / Area), C (Type) and D
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Cell</strong></th>
-<th><strong>SOA note</strong></th>
-<th><strong>Our reply</strong></th>
+<th><strong>Note</strong></th>
+<th><strong>Reply posted</strong></th>
+<th><strong>Status</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>H4</strong></td>
-<td>1. Rewrite intercompany with MinIO entities</td>
-<td>Snippet below</td>
+<td><strong>1</strong></td>
+<td>Rewrite intercompany with MinIO entities: use the three current
+subsidiaries (Saudi Arabia is planned, not set up)</td>
+<td>[TBC: not in the screenshot]</td>
 </tr>
 <tr class="even">
-<td><strong>H5</strong></td>
-<td>2. BAS doesn’t apply</td>
-<td>Agree. Please mark R3-05 N/A</td>
+<td><strong>2</strong></td>
+<td>Agree, mark it N/A</td>
+<td>Posted</td>
 </tr>
 <tr class="odd">
-<td><strong>H6</strong></td>
-<td>3. Tax reporting periods with Avalara</td>
-<td>Snippet below</td>
+<td><strong>3</strong></td>
+<td>Depends on India and Singapore tax (reply text below the table)</td>
+<td>Posted</td>
 </tr>
 <tr class="even">
-<td><strong>H7</strong></td>
-<td>4. FF PRM role</td>
+<td><strong>4</strong></td>
 <td>Agree</td>
+<td>Posted</td>
 </tr>
 <tr class="odd">
-<td><strong>H8</strong></td>
-<td>5. Compound asset has no expected result</td>
-<td>Snippet below</td>
+<td><strong>5</strong></td>
+<td>Agree. R7-24 is the same test; likely N/A, as SOA has the assets
+list</td>
+<td>Posted</td>
 </tr>
 <tr class="even">
-<td><strong>H9</strong></td>
-<td>6. Multi-Book depends on the change order</td>
+<td><strong>6</strong></td>
 <td>Agree</td>
+<td>Posted</td>
 </tr>
 <tr class="odd">
-<td><strong>H10</strong></td>
-<td>7. Lease accounting in scope?</td>
-<td>Snippet below</td>
+<td><strong>7</strong></td>
+<td>See Asset List already provided</td>
+<td>Posted</td>
 </tr>
 <tr class="even">
-<td><strong>H11</strong></td>
-<td>8. Fixed asset roll-forward search</td>
+<td><strong>8</strong></td>
 <td>Agree</td>
+<td>Posted</td>
 </tr>
 <tr class="odd">
-<td><strong>H12</strong></td>
-<td>9. JE approval, year-end period, IC accounts, monthly TB</td>
-<td>Agree. All four are needed before UAT</td>
+<td><strong>9</strong></td>
+<td>Agree, all needed before UAT</td>
+<td>Posted</td>
 </tr>
 <tr class="even">
-<td><strong>H13</strong></td>
-<td>10. Amortisation spelling</td>
-<td>Agree</td>
+<td><strong>10</strong></td>
+<td>Agree, along with the other template wording</td>
+<td>Posted</td>
 </tr>
 </tbody>
 </table>
-<p><strong>H4 · Reply to note 1</strong></p>
-<blockquote>
-<p>Agree. Please use MinIO, Inc., MinIO Pvt. Ltd. and MinIO Singapore
-Pte. Ltd. Saudi Arabia is planned but not set up yet, so UAT covers the
-three current subsidiaries. Please keep invoice and bill pairing only if
-MinIO bills between entities.</p>
-</blockquote>
-<p><strong>H6 · Reply to note 3</strong></p>
-<blockquote>
-<p>Tax periods are needed only if India or Singapore GST is filed from
-NetSuite. See our comment on R3-03.</p>
-</blockquote>
-<p><strong>H8 · Reply to note 5</strong></p>
-<blockquote>
-<p>Agree. R7-24 is the same test, so please remove one. Likely N/A
-unless MinIO uses compound assets.</p>
-</blockquote>
-<p><strong>H10 · Reply to note 7</strong></p>
-<blockquote>
-<p>MinIO accounting will confirm whether there are leases under ASC 842,
-and whether they’ll be tracked in NetSuite. Until then, please treat
-R7-34 to R7-38 as pending.</p>
-</blockquote>
-<p><strong>New rows (A14 onward)</strong></p>
+<p><strong>New rows</strong></p>
+<p>Add as notes 11 to 13, after note 10. The reply text you placed below
+the table may need to move down a few rows.</p>
 <table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
 <thead>
 <tr class="header">
-<th><strong>Row</strong></th>
-<th><strong>B (Test ID / Area)</strong></th>
-<th><strong>C (Type)</strong></th>
-<th><strong>D (Observation)</strong></th>
+<th><strong>#</strong></th>
+<th><strong>Test ID / Area</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Observation</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>14</strong></td>
+<td><strong>11</strong></td>
 <td>R3 (new)</td>
 <td>Gap</td>
 <td>Snippet R2R-03 below</td>
 </tr>
 <tr class="even">
-<td><strong>15</strong></td>
+<td><strong>12</strong></td>
 <td>R4</td>
 <td>Confirm</td>
 <td>Snippet R2R-16 below</td>
 </tr>
 <tr class="odd">
-<td><strong>16</strong></td>
+<td><strong>13</strong></td>
 <td>R7</td>
 <td>Confirm</td>
 <td>Snippet R2R-11 below</td>
 </tr>
 </tbody>
 </table>
-<p><strong>D14 · R3 (new) · Gap · High · Open</strong> (R2R-03)</p>
+<p><strong>Note 11 · R3 (new) · Gap · High · Open</strong> (R2R-03)</p>
 <blockquote>
 <p>Please add a mock month-end close of one period across all three
 subsidiaries, covering:</p>
@@ -557,13 +525,13 @@ CTA;</li>
 <p>The expected result is a consolidated TB, P&amp;L and balance sheet
 for us to review.</p>
 </blockquote>
-<p><strong>D15 · R4 · Confirm · Medium · Open</strong> (R2R-16)</p>
+<p><strong>Note 12 · R4 · Confirm · Medium · Open</strong> (R2R-16)</p>
 <blockquote>
 <p>Will MinIO keep budgets in NetSuite? If so, please include department
 and class in the import and test budget versus actual by department. If
 not, please mark R4 N/A or reduce it.</p>
 </blockquote>
-<p><strong>D16 · R7 · Confirm · High · Open</strong> (R2R-11)</p>
+<p><strong>Note 13 · R7 · Confirm · High · Open</strong> (R2R-11)</p>
 <blockquote>
 <p>45 fixed asset tests is more than MinIO’s asset register needs. We
 suggest a core set: setup, an asset from a Ramp bill through proposal,
@@ -586,165 +554,174 @@ NetSuite.</li>
 <h2>R1 Setup &amp; Config tab</h2>
 <p><strong>P10 · R1-01 · Fix · Medium · Open</strong> (R2R-02)</p>
 <blockquote>
-<p>Please list the expected values to check against: MinIO, Inc. (USD),
-MinIO Pvt. Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD); departments
-per the signed-off department update; and classes License, Support,
-Training and Professional Services. Is an elimination subsidiary needed?
-Will MinIO use Locations? If not, please drop the Locations check.</p>
+<p>Expected result: “configured correctly” gives the tester nothing to
+check against. Please list the expected values: subsidiaries MinIO,
+Inc. (USD), MinIO Pvt. Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD);
+departments per the signed-off department update; locations Fremont Data
+Center, Redwood Shores Office, India Office and Singapore Office;
+classes License, Support, Training and Professional Services. Please
+also say whether an elimination subsidiary is needed, rather than “if
+applicable”.</p>
 </blockquote>
 <p><strong>P11 · R1-02 · Fix · Medium · Open</strong> (R2R-02)</p>
 <blockquote>
-<p>Please check against the final chart of accounts, and confirm the
-accounting periods follow MinIO’s fiscal year, which starts February 1
-(see R3-02). Please also name the intercompany accounts, customers and
-vendors expected, rather than “if applicable”.</p>
+<p>Expected result: please check against the final chart of accounts,
+and confirm the accounting periods follow MinIO’s fiscal year, which
+starts February 1 (see R3-02). Steps 3 to 5 say “if applicable”. MinIO
+is OneWorld with three subsidiaries, so please name the intercompany
+accounts, customers and vendors expected.</p>
 </blockquote>
 <p>Check before posting: confirm the fiscal year with Finance.</p>
 <p><strong>P12 · R1-03 · Gap · Medium · Open</strong> (X-08)</p>
 <blockquote>
-<p>Please name the currencies that update automatically, and add the
-period-end side for INR and SGD: revaluation of open foreign-currency
-balances, consolidated exchange rates and the cumulative translation
-adjustment.</p>
+<p>Test steps: please add the period-end side for INR and SGD:
+revaluation of open foreign-currency balances, consolidated exchange
+rates and the cumulative translation adjustment. Expected result: please
+name the currencies that should update automatically.</p>
 </blockquote>
 </section>
 <section id="r2-intercompany-tab" class="level2">
 <h2>R2 Intercompany tab</h2>
-<p>Nothing to paste here. R2-01 is covered by the reply to Review Note 1
-(H4).</p>
+<p>Nothing to paste here. R2-01 is covered by the reply to Review Note
+1.</p>
 </section>
 <section id="r3-period-close-tab" class="level2">
 <h2>R3 Period Close tab</h2>
 <p><strong>P10 · R3-01 · Fix · Medium · Open</strong> (R2R-04)</p>
 <blockquote>
-<p>Please replace “Create Debtors Tax Invoice” with the MinIO invoice
-form. Please also state, by role, who may post to a closed period and
-who is blocked.</p>
+<p>Test steps: please replace “Create Debtors Tax Invoice” (step 3) with
+the MinIO invoice form. Expected result: please state, by role, who may
+post to a closed period and who is blocked.</p>
 </blockquote>
 <p><strong>P11 · R3-02 · Fix · High · Open</strong> (R2R-01)</p>
 <p>Check before posting: confirm the fiscal year with Finance.</p>
 <blockquote>
-<p>This uses “standard for Australia”, with the year starting in July.
-MinIO’s fiscal year starts February 1. Please change First Fiscal Month
-to February, and confirm the sandbox’s accounting periods follow the
-same calendar before any UAT transactions are entered.</p>
+<p>Test data: step 2 uses “standard for Australia”, with the year
+starting in July. MinIO’s fiscal year starts February 1. Please change
+First Fiscal Month to February, and confirm the sandbox’s accounting
+periods follow the same calendar before any UAT transactions are
+entered.</p>
 </blockquote>
 <p><strong>P12 · R3-03 · Confirm · Medium · Open</strong> (R2R-01,
 R2R-17)</p>
 <blockquote>
-<p>As in R3-02, MinIO’s fiscal year starts February 1, not July. Tax
-periods are needed only if India or Singapore GST is filed from
-NetSuite. Will India GST and TDS and Singapore GST be handled in
-NetSuite or by the local accountants? If outside NetSuite, please mark
-this test N/A.</p>
+<p>Test data: as in R3-02, MinIO’s fiscal year starts February 1, not
+July. Scenario: tax periods are needed only if India or Singapore GST is
+filed from NetSuite. Will India GST and TDS and Singapore GST be handled
+in NetSuite or by the local accountants? If outside NetSuite, please
+mark this test N/A.</p>
 </blockquote>
 <p><strong>P13 · R3-04 · Fix · Medium · Open</strong> (R2R-18)</p>
 <blockquote>
-<p>Please list the reports to verify, each checked against the test
-transactions: trial balance (consolidated and by subsidiary), P&amp;L by
-department, balance sheet, deferred revenue roll-forward and
-intercompany balances.</p>
+<p>Test steps and expected result: please list the reports to verify,
+each checked against the test transactions: trial balance (consolidated
+and by subsidiary), P&amp;L by department, balance sheet, deferred
+revenue roll-forward and intercompany balances.</p>
 </blockquote>
 <p><strong>P15 · R3-06 · Fix · Low · Open</strong> (R2R-18)</p>
 <blockquote>
-<p>Please test PDF and Excel export of the reports listed in R3-04.</p>
+<p>Test steps: please test PDF and Excel export of the reports listed in
+R3-04.</p>
 </blockquote>
 </section>
 <section id="r4-budgets-tab" class="level2">
 <h2>R4 Budgets tab</h2>
-<p>Nothing to paste here. Covered by the new Review Notes row (D15).</p>
+<p>Nothing to paste here. Covered by Review Notes note 12.</p>
 </section>
 <section id="r5-bank-cards-tab" class="level2">
 <h2>R5 Bank &amp; Cards tab</h2>
 <p><strong>P10 · R5-01 · Fix · Medium · Open</strong> (R2R-05)</p>
 <blockquote>
-<p>This says bank feeds must be tested in production, but I10 is testing
-the BofA feed in the sandbox. Please agree which applies. R5-01 and
-R5-02 largely repeat each other, so please merge them into one test per
-bank (BofA and JPMC).</p>
+<p>Scenario: this says bank feeds must be tested in production, but I10
+is testing the BofA feed in the sandbox. Please agree which applies.
+R5-01 and R5-02 largely repeat each other, so please merge them into one
+test per bank (BofA and JPMC).</p>
 </blockquote>
 <p><strong>P11 · R5-02 · Fix · Medium · Open</strong> (R2R-05)</p>
 <blockquote>
-<p>Please use a real statement period and its ending balance instead of
-5000, and US date format rather than DD/MM/YYYY. See R5-01 about merging
-the two tests.</p>
+<p>Test data: please use a real statement period and its ending balance
+instead of 5000, and US date format rather than DD/MM/YYYY. See R5-01
+about merging the two tests.</p>
 </blockquote>
 <p><strong>P12 · R5-03 · Confirm · Medium · Open</strong> (R2R-06)</p>
 <blockquote>
-<p>We expect this to be the Ramp card liability account, reconciled to
-the Ramp statement (see I8-11). Please name the account. The note about
-bill payments made by credit card doesn’t fit how Ramp spend
-arrives.</p>
+<p>Test steps: we expect this to be the Ramp card liability account,
+reconciled to the Ramp statement (see I8-11). Please name the account.
+The note about bill payments made by credit card doesn’t fit how Ramp
+spend arrives.</p>
 </blockquote>
 </section>
 <section id="r6-journals-amort-tab" class="level2">
 <h2>R6 Journals &amp; Amort tab</h2>
 <p><strong>P10 · R6-01 · Fix · Medium · Open</strong> (R2R-08)</p>
 <blockquote>
-<p>Please replace “Cash at Bank” with a MinIO account, and add the JE
-approval workflow (approver and limit) and a JE CSV import. Please drop
-the deferred journal unless MinIO will use it, and keep the reversing
-journal.</p>
+<p>Test data: please replace “Cash at Bank” with a MinIO account. Test
+steps: please add the JE approval workflow (approver and limit) and a JE
+CSV import, and drop the deferred journal (step 3) unless MinIO will use
+it.</p>
 </blockquote>
 <p><strong>P11 · R6-02 · Confirm · Low · Open</strong> (R2R-10)</p>
 <blockquote>
-<p>Does MinIO allocate costs by statistical account? “9952 Headcount”
-comes from the template. If MinIO doesn’t, please mark this N/A. If it
-does, where does headcount come from: Rippling?</p>
+<p>Scenario: does MinIO allocate costs by statistical account? “9952
+Headcount” comes from the template. If MinIO doesn’t, please mark this
+N/A. If it does, where does headcount come from: Rippling?</p>
 </blockquote>
 <p><strong>P12 · R6-03 · Gap · Medium · Open</strong> (R2R-09)</p>
 <blockquote>
-<p>Please check the template list against MinIO’s prepaid scenarios from
-the prepaids discussion, including the templates selected in Ramp.</p>
+<p>Expected result: please check the template list against MinIO’s
+prepaid scenarios from the prepaids discussion, including the templates
+selected in Ramp.</p>
 </blockquote>
 <p><strong>P13 · R6-04 · Fix · High · Open</strong> (R2R-07)</p>
 <blockquote>
-<p>This test contradicts itself. The template is named “12 month SL
-Amortisation” with period 12, but the step says it amortizes over 2
-months, and the expected result looks for “2 month SL Amortisation”.
-Please make it 12 months throughout.</p>
+<p>Test steps and expected result: this test contradicts itself. The
+template is named “12 month SL Amortisation” with period 12, but the
+step says it amortizes over 2 months, and the expected result looks for
+“2 month SL Amortisation”. Please make it 12 months throughout.</p>
 </blockquote>
 <p><strong>P14 · R6-05 · Gap · Medium · Open</strong> (R2R-09)</p>
 <blockquote>
-<p>Please run this on a prepaid bill coded in Ramp with an amortization
-template, so the test covers Ramp through to the NetSuite schedule and
-the monthly journal.</p>
+<p>Test steps: please run this on a prepaid bill coded in Ramp with an
+amortization template, so the test covers Ramp through to the NetSuite
+schedule and the monthly journal.</p>
 </blockquote>
 </section>
 <section id="r7-fixed-assets-tab" class="level2">
 <h2>R7 Fixed Assets tab</h2>
-<p>The tab-wide point is on Review Notes (D16). Points on single
+<p>The tab-wide point is Review Notes note 13. Points on single
 tests:</p>
 <p><strong>P21 · R7-12 · Fix · Low · Open</strong> (R2R-13)</p>
 <blockquote>
-<p>Applies to R7-12 to R7-15. MinIO buys through Ramp. Please replace
+<p>Test steps (R7-12 to R7-15): MinIO buys through Ramp. Please replace
 the NetSuite PO, receipt, bill and payment with a Ramp bill coded to the
 fixed asset account that produces an asset proposal in NetSuite.</p>
 </blockquote>
 <p><strong>P33 · R7-24 · Fix · Low · Open</strong> (R2R-14)</p>
 <blockquote>
-<p>Same test as R7-08 (Build Compound Asset). Please remove one.</p>
+<p>Scenario: same test as R7-08 (Build Compound Asset). Please remove
+one.</p>
 </blockquote>
 <p><strong>P37 · R7-28 · Gap · Medium · Open</strong> (R2R-15)</p>
 <blockquote>
-<p>Please give the test asset’s cost, life, method and start date, and
-the accounts and period the depreciation journal should post to. Please
-also test an asset in India or Singapore, in local currency.</p>
+<p>Test data and expected result: please give the test asset’s cost,
+life, method and start date, and the accounts and period the
+depreciation journal should post to. Please also test an asset in India
+or Singapore, in local currency.</p>
 </blockquote>
 <p><strong>P50 · R7-41 · Gap · Medium · Open</strong> (R2R-12)</p>
 <blockquote>
-<p>The mid-life import is how the asset register will come in at
-cutover. Please import a test file of part-depreciated assets, and check
-that cost, accumulated depreciation, net book value and remaining life
-match the file, and that the next depreciation run continues from
-there.</p>
+<p>Test steps and expected result: the mid-life import is how the asset
+register will come in at cutover. Please import a test file of
+part-depreciated assets, and check that cost, accumulated depreciation,
+net book value and remaining life match the file, and that the next
+depreciation run continues from there.</p>
 </blockquote>
 <p><strong>P51 and P52 · R7-42, R7-43 · Fix · Low · Open</strong>
 (R2R-12)</p>
 <blockquote>
-<p>This only exports a saved search, so there’s nothing to pass or fail.
-Please fold it into the import check in R7-41, or say what the export is
-compared to.</p>
+<p>Expected result: this only exports a saved search, so there’s nothing
+to pass or fail. Please fold it into the import check in R7-41, or say
+what the export is compared to.</p>
 </blockquote>
 </section>
 </section>
