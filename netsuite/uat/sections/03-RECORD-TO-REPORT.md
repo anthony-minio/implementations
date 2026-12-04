@@ -63,9 +63,9 @@ Add as notes 11 to 13, after note 10. The reply text you placed below the table 
 
 Check before posting: confirm the fiscal year with Finance.
 
-> **Issue (expected result):** It doesn't say what the chart of accounts or the accounting periods should match. Steps 3 to 5 are marked "if applicable", but MinIO is OneWorld with three subsidiaries, so they apply.
+> **Issue (expected result):** It doesn't say what the chart of accounts or the accounting periods should match. Steps 3 to 5 (intercompany setup) are marked "if applicable", but they apply: MinIO has three subsidiaries.
 >
-> **Ask:** Please check against the final chart of accounts, and confirm the periods follow MinIO's fiscal year, which starts February 1 (see R3-02). Please name the intercompany accounts, customers and vendors expected.
+> **Ask:** Please check against the final chart of accounts, including the intercompany due-to and due-from accounts, and confirm the periods follow MinIO's fiscal year, which starts February 1 (see R3-02). For steps 3 to 5, the expected result should be one intercompany customer and one intercompany vendor for each subsidiary, each with Represents Subsidiary set.
 
 **P12 · R1-03 · Gap · Medium · Open** (X-08)
 
