@@ -8,12 +8,11 @@ Send by email or Teams when we start posting comments, or paste on the Summary t
 >
 > 1. Revenue recognition on a MinIO deal isn't tested anywhere: license at a point in time, support over time, multi-year deals, short- and long-term deferred revenue, and the license delivery trigger. We see this as a go-live requirement.
 > 2. Several tests wait on design that isn't final: ARM, revenue recognition rules, the approval workflows, Multi-Book and portal revenue. Please send a readiness list with dates, and say which tests stay Blocked if a dependency isn't ready by Dec 8.
-> 3. We understand UAT runs on test data, with no opening balances or open transactions migrated. Please confirm when and how the cutover loads will be validated before go-live.
-> 4. Please name the segregation of duties role each test runs under. Several tests still name Administrator or roles from other templates. Please also add negative tests that show the restrictions hold.
-> 5. Some steps come from other clients' templates: an Australian fiscal year and BAS report, UK and warehouse roles, inventory items. Please check each workbook against MinIO's design.
-> 6. Please make the expected results specific: the accounts each transaction should hit, from MinIO's chart of accounts.
-> 7. Please cover all three subsidiaries, including FX revaluation.
-> 8. Purchase requests, POs, vendor bills and card purchases come from Ramp. Hotels and flights, and possibly rental cars and trains, come from Navan. The only NetSuite-only path is an emergency vendor bill process. Please align the P2P tests to this.
+> 3. Please name the segregation of duties role each test runs under. Several tests still name Administrator or roles from other templates. Please also add negative tests that show the restrictions hold.
+> 4. Some steps come from other clients' templates: an Australian fiscal year and BAS report, UK and warehouse roles, inventory items. Please check each workbook against MinIO's design.
+> 5. Please make the expected results specific: the accounts each transaction should hit, from MinIO's chart of accounts.
+> 6. Please cover all three subsidiaries, including FX revaluation.
+> 7. Purchase requests, POs, vendor bills and card purchases come from Ramp. Hotels and flights, and possibly rental cars and trains, come from Navan. The only NetSuite-only path is an emergency vendor bill process. Please align the P2P tests to this.
 
 ## Points across all workbooks
 
@@ -27,9 +26,9 @@ Post each one on the workbook named, or keep it in the cover note.
 
 > No test checks revenue recognition on a MinIO transaction: license at a point in time, support over time, multi-year deals billed annually, the 23100 to 23200 deferred revenue split, and revenue starting on the license key issue date. We'd like this treated as a go-live requirement. When will ARM be provisioned in the sandbox?
 
-**X-03 · All workbooks · Confirm · Medium · Open**
+**X-03 · Cutover loads · Dropped**
 
-> We understand UAT runs on test data, with no opening balances or open transactions migrated. Please confirm the cutover plan: when opening balances, open A/R and A/P, deferred revenue and the fixed asset register will be loaded, and how each will be validated before go-live.
+UAT uses test data, and SOA will share the cutover plan for opening balances and open transactions.
 
 **X-04 · All workbooks · Fix · Medium · Open**
 

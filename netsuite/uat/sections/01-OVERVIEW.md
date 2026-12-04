@@ -6,7 +6,7 @@
 | **UAT** | 2026-12-08 to 2026-12-10 and the week of 2026-12-14 |
 | **Tests** | 195 |
 | **Test data** | UAT uses test data. No opening balances or open transactions have been migrated |
-| **Our findings** | 95, plus replies to SOA's 30 Review Notes |
+| **Our findings** | 94 open and 1 dropped, plus replies to SOA's 30 Review Notes |
 
 ## How to use this page
 
@@ -20,7 +20,7 @@
 
 | **Part** | **Tests** | **Our findings** |
 |---|---|---|
-| **[Overall response](#overall-response)** | 195 | Cover note and 16 |
+| **[Overall response](#overall-response)** | 195 | Cover note and 15 |
 | **[Record to Report](#record-to-report)** | 66 | 18 |
 | **[Design to Build](#design-to-build)** | 7 | 8 |
 | **[Order to Cash](#order-to-cash)** | 15 | 13 |
