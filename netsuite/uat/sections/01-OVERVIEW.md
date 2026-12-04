@@ -15,8 +15,8 @@
   - **Column P (Comments)** on a test tab, for a point about one test.
   - **AC Response column on Review Notes**, for our reply to one of SOA's notes.
   - **A new row on Review Notes**, for a new test or a point about a whole tab, with B (Test ID / Area), C (Type) and D (Observation) as given. Our types match SOA's Type column: Gap, Fix, Confirm, Info.
-- Each snippet starts with the part of the test it's about: Scenario, Test steps, Test data or Expected result.
-- Record to Report has cell references. The other workbooks will get them before their meetings.
+- Each snippet has two parts. **Issue** says what's wrong, and which part of the test is affected (scenario, test steps, test data or expected result). **Ask** says what we want SOA to do.
+- Record to Report and the points across all workbooks are in this format, with cell references. The other workbooks will follow before their meetings.
 - Finding IDs (X-01, D2B-01 and so on) are for our walkthrough. They don't need to be pasted.
 - Every finding starts as Open. As we go, it becomes Posted, Changed or Dropped, and the page is rebuilt.
 
