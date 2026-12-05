@@ -46,15 +46,15 @@ Add as note 8, after note 7.
 
 **P10 · P1-01 · Fix · Medium · Open** (P2P-02)
 
-> **Issue (expected result):** "Vendor Synced into NetSuite with correct information" doesn't say which fields to check. Nothing tests that inactive or existing vendors are handled correctly.
+> **Issue (expected result):** "Vendor Synced into NetSuite with correct information" doesn't say which fields to check. Nothing tests that a vendor marked Inactive in Ramp is kept out of the sync.
 >
-> **Ask:** Please list the fields to check after the sync: subsidiary, 1099 eligibility, terms, category, expense account and currency. Please also add two checks: a vendor marked Inactive in Ramp isn't synced, and a vendor that already exists in NetSuite is matched rather than created again.
+> **Ask:** Please list the fields to check after the sync: subsidiary, 1099 eligibility, terms, category, expense account and currency. Please also check that a vendor marked Inactive in Ramp isn't synced.
 
-**P11 · P1-02 · Fix · High · Open** (P2P-01)
+**P11 · P1-02 · Fix · Medium · Open** (P2P-01)
 
-> **Issue (scenario):** Vendors are created in Ramp and sync to NetSuite. A vendor created directly in NetSuite can't be approved or paid in Ramp, and would be duplicated if it's later added there.
+> **Issue (scenario, expected result):** MinIO creates vendors in Ramp. Creating one in NetSuite should only be needed for the emergency bill process. The expected result checks only that the vendor is created, not that it reaches Ramp (I8-02 has Ramp pulling vendors from NetSuite).
 >
-> **Ask:** Please mark this test N/A, unless the emergency vendor bill process needs a vendor that isn't in Ramp yet. If it does, please test that case, including how the vendor is then added to Ramp without a duplicate.
+> **Ask:** Please limit this test to the emergency case, and add to the expected result that the vendor appears in Ramp after the next sync, once, with the same details.
 
 ## P2 Procure to Pay tab
 
@@ -102,7 +102,7 @@ Add as note 8, after note 7.
 
 **P17 · P2-08 · Fix · High · Open** (P2P-05)
 
-> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Bills sync from Ramp to NetSuite, not the other way, so Ramp won't know about an emergency bill. It could be paid again from Ramp, and if it's then entered in Ramp, it would sync back as a second bill.
+> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. As we understand it, bills sync from Ramp to NetSuite and not the other way, so Ramp won't know about an emergency bill. It could be paid again from Ramp, and if it's then entered in Ramp, it would sync back as a second bill.
 >
 > **Ask:** Please make this the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits, and that the person who entered the bill can't approve it. Please also say how an emergency bill is paid, and how it's kept from being paid or entered again through Ramp.
 
