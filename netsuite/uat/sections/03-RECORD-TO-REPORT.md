@@ -131,9 +131,9 @@ Nothing to paste here. Covered by Review Notes note 12.
 
 **P12 · R5-03 · Confirm · Medium · Open** (R2R-06)
 
-> **Issue (test steps):** The test assumes card spend arrives as bill payments made by credit card, and it doesn't name the card account. MinIO's card spend comes from Ramp.
+> **Issue (test steps):** The test assumes card spend arrives as bill payments made by credit card, and it doesn't name the card account. MinIO's card spend comes from Ramp. The sandbox is connected to a Ramp demo instance with stock transactions, so there's no real card statement to reconcile against.
 >
-> **Ask:** Please reconcile the Ramp card liability account against the Ramp statement (see I8-11), and name the account.
+> **Ask:** Please name the Ramp card liability account, and reconcile it for a test period against the demo instance's transaction report (see I8-11). The point is to show that what Ramp synced agrees with the NetSuite balance.
 
 ## R6 Journals & Amort tab
 

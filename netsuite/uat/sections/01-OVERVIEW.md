@@ -6,6 +6,7 @@
 | **UAT** | 2026-12-08 to 2026-12-10 and the week of 2026-12-14 |
 | **Tests** | 195 |
 | **Test data** | UAT uses test data. No opening balances or open transactions have been migrated |
+| **Ramp** | The NetSuite sandbox is connected to a Ramp demo instance with stock transactions. Ramp doesn't provide sandboxes copied from production |
 | **Our findings** | 94 open and 1 dropped, plus replies to SOA's 30 Review Notes |
 
 ## How to use this page

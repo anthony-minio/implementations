@@ -75,7 +75,7 @@ blockquote button.copy.snip { position: absolute; top: .5rem; right: .5rem; back
     <p class="doc-sub">Walkthrough of our findings, with snippets to
 paste into SharePoint</p>
     <div class="doc-meta">
-      <span>Draft · updated 2026-12-04</span>
+      <span>Draft · updated 2026-12-05</span>
       <button type="button" class="copy" id="copy-all">Copy whole document</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -108,6 +108,11 @@ SOA’s SharePoint; copies are in
 been migrated</td>
 </tr>
 <tr class="odd">
+<td><strong>Ramp</strong></td>
+<td>The NetSuite sandbox is connected to a Ramp demo instance with stock
+transactions. Ramp doesn’t provide sandboxes copied from production</td>
+</tr>
+<tr class="even">
 <td><strong>Our findings</strong></td>
 <td>94 open and 1 dropped, plus replies to SOA’s 30 Review Notes</td>
 </tr>
@@ -690,10 +695,13 @@ tests.</p>
 <blockquote>
 <p><strong>Issue (test steps):</strong> The test assumes card spend
 arrives as bill payments made by credit card, and it doesn’t name the
-card account. MinIO’s card spend comes from Ramp.</p>
-<p><strong>Ask:</strong> Please reconcile the Ramp card liability
-account against the Ramp statement (see I8-11), and name the
-account.</p>
+card account. MinIO’s card spend comes from Ramp. The sandbox is
+connected to a Ramp demo instance with stock transactions, so there’s no
+real card statement to reconcile against.</p>
+<p><strong>Ask:</strong> Please name the Ramp card liability account,
+and reconcile it for a test period against the demo instance’s
+transaction report (see I8-11). The point is to show that what Ramp
+synced agrees with the NetSuite balance.</p>
 </blockquote>
 </section>
 <section id="r6-journals-amort-tab" class="level2">
