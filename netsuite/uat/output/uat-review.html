@@ -459,8 +459,7 @@ SOA to do.</p>
 <tbody>
 <tr class="odd">
 <td><strong>1</strong></td>
-<td>Rewrite intercompany with MinIO entities: use the three current
-subsidiaries (Saudi Arabia is planned, not set up)</td>
+<td>Rewrite intercompany for MinIO (reply text below the table)</td>
 <td>[TBC: not in the screenshot]</td>
 </tr>
 <tr class="even">
@@ -470,8 +469,9 @@ subsidiaries (Saudi Arabia is planned, not set up)</td>
 </tr>
 <tr class="odd">
 <td><strong>3</strong></td>
-<td>Depends on India and Singapore tax (reply text below the table)</td>
-<td>Posted</td>
+<td>Depends on India and Singapore tax. Now answered: replace the reply
+(text below the table)</td>
+<td>Posted, needs updating</td>
 </tr>
 <tr class="even">
 <td><strong>4</strong></td>
@@ -511,6 +511,20 @@ list</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Reply to note 1 · Open</strong></p>
+<blockquote>
+<p>Agree it needs rewriting. India and Singapore are accounted for in a
+separate ERP, so only MinIO, Inc.’s side of intercompany activity will
+be recorded in NetSuite. See our comment on R2-01. Saudi Arabia is
+planned but not set up yet.</p>
+</blockquote>
+<p><strong>Reply to note 3 · Open</strong></p>
+<p>Replaces the reply already posted below the table.</p>
+<blockquote>
+<p>India and Singapore tax is handled by their own accounting team in a
+separate ERP, and US sales tax is handled by Avalara. Please mark R3-03
+N/A.</p>
+</blockquote>
 <p><strong>New rows</strong></p>
 <p>Add as notes 11 to 13, after note 10. The reply text you placed below
 the table may need to move down a few rows.</p>
@@ -605,14 +619,15 @@ needed.</p>
 <blockquote>
 <p><strong>Issue (expected result):</strong> It doesn’t say what the
 chart of accounts or the accounting periods should match. Steps 3 to 5
-(intercompany setup) are marked “if applicable”, but they apply: MinIO
-has three subsidiaries.</p>
+(intercompany setup) are marked “if applicable”. India and Singapore are
+accounted for in a separate ERP, so it isn’t clear which intercompany
+setup applies.</p>
 <p><strong>Ask:</strong> Please check against the final chart of
-accounts, including the intercompany due-to and due-from accounts, and
-confirm the periods follow MinIO’s fiscal year, which starts February 1
-(see R3-02). For steps 3 to 5, the expected result should be one
-intercompany customer and one intercompany vendor for each subsidiary,
-each with Represents Subsidiary set.</p>
+accounts and confirm the periods follow MinIO’s fiscal year, which
+starts February 1 (see R3-02). For steps 3 to 5, please state the
+intercompany setup MinIO, Inc. needs for its activity with India and
+Singapore (accounts, and customer and vendor records), and whether
+Automated Intercompany Management is used.</p>
 </blockquote>
 <p><strong>P12 · R1-03 · Gap · Medium · Open</strong> (X-08)</p>
 <blockquote>
@@ -630,8 +645,17 @@ automatically.</p>
 </section>
 <section id="r2-intercompany-tab" class="level2">
 <h2>R2 Intercompany tab</h2>
-<p>Nothing to paste here. R2-01 is covered by the reply to Review Note
-1.</p>
+<p><strong>P10 · R2-01 · Fix · Medium · Open</strong> (R2R-19)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> R2-01 pairs an intercompany PO and
+sales order between two subsidiaries in NetSuite, using UK and warehouse
+roles from another client’s template. India and Singapore are accounted
+for in a separate ERP, so only MinIO, Inc.’s side of intercompany
+activity will be in NetSuite.</p>
+<p><strong>Ask:</strong> Please rewrite R2-01 around how MinIO,
+Inc. records intercompany charges with India and Singapore, and how
+those balances are reconciled and eliminated on consolidation.</p>
+</blockquote>
 </section>
 <section id="r3-period-close-tab" class="level2">
 <h2>R3 Period Close tab</h2>
@@ -670,9 +694,10 @@ sets the year up as Australia’s, starting in July.</p>
 output and format of the reports” doesn’t say which reports to run, or
 what a correct result looks like.</p>
 <p><strong>Ask:</strong> Please list the reports, and check each against
-the test transactions: trial balance (consolidated and by subsidiary),
-P&amp;L by department, balance sheet, deferred revenue roll-forward and
-intercompany balances.</p>
+the test transactions: trial balance (by subsidiary, and consolidated if
+India and Singapore results come into NetSuite), P&amp;L by department,
+balance sheet, deferred revenue roll-forward and intercompany
+balances.</p>
 </blockquote>
 <p><strong>P15 · R3-06 · Fix · Low · Open</strong> (R2R-18)</p>
 <blockquote>
@@ -808,7 +833,7 @@ to.</p>
 <blockquote>
 <p><strong>Issue (expected result):</strong> “Fixed Asset record
 successfully imported” doesn’t check any values. The mid-life import is
-how the asset register will come in at cutover.</p>
+likely how the asset register comes in at cutover.</p>
 <p><strong>Ask:</strong> Please import a test file of part-depreciated
 assets, and check that cost, accumulated depreciation, net book value
 and remaining life match the file, and that the next depreciation run
