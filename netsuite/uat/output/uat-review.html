@@ -113,8 +113,9 @@ been migrated</td>
 transactions. Ramp doesn’t provide sandboxes copied from production</td>
 </tr>
 <tr class="even">
-<td><strong>Our findings</strong></td>
-<td>94 open and 1 dropped, plus replies to SOA’s 30 Review Notes</td>
+<td><strong>Our comments</strong></td>
+<td>One per test cell or new Review Notes row, plus replies to SOA’s own
+Review Notes</td>
 </tr>
 </tbody>
 </table>
@@ -138,9 +139,8 @@ Confirm, Info.</li>
 wrong, and which part of the test is affected (scenario, test steps,
 test data or expected result). <strong>Ask</strong> says what we want
 SOA to do.</li>
-<li>Record to Report and the points across all workbooks are in this
-format, with cell references. The other workbooks will follow before
-their meetings.</li>
+<li>Workbooks are converted to this format, with cell references, before
+their meetings. The Walkthrough order table shows which are done.</li>
 <li>Finding IDs (X-01, D2B-01 and so on) are for our walkthrough. They
 don’t need to be pasted.</li>
 <li>Every finding starts as Open. As we go, it becomes Posted, Changed
@@ -150,11 +150,16 @@ or Dropped, and the page is rebuilt.</li>
 <section id="walkthrough-order" class="level2">
 <h2>Walkthrough order</h2>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th><strong>Part</strong></th>
 <th><strong>Tests</strong></th>
-<th><strong>Our findings</strong></th>
+<th><strong>Status</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -162,39 +167,39 @@ or Dropped, and the page is rebuilt.</li>
 <td><strong><a href="#overall-response">Overall
 response</a></strong></td>
 <td>195</td>
-<td>Cover note and 15</td>
+<td>Issue and Ask format</td>
 </tr>
 <tr class="even">
 <td><strong><a href="#record-to-report">Record to
 Report</a></strong></td>
 <td>66</td>
-<td>18</td>
-</tr>
-<tr class="odd">
-<td><strong><a href="#design-to-build">Design to Build</a></strong></td>
-<td>7</td>
-<td>8</td>
-</tr>
-<tr class="even">
-<td><strong><a href="#order-to-cash">Order to Cash</a></strong></td>
-<td>15</td>
-<td>13</td>
+<td>Issue and Ask, with cells. First meeting</td>
 </tr>
 <tr class="odd">
 <td><strong><a href="#procure-to-pay">Procure to Pay</a></strong></td>
 <td>13</td>
-<td>9</td>
+<td>Issue and Ask, with cells. Second meeting</td>
+</tr>
+<tr class="even">
+<td><strong><a href="#design-to-build">Design to Build</a></strong></td>
+<td>7</td>
+<td>Not yet converted</td>
+</tr>
+<tr class="odd">
+<td><strong><a href="#order-to-cash">Order to Cash</a></strong></td>
+<td>15</td>
+<td>Not yet converted</td>
 </tr>
 <tr class="even">
 <td><strong><a href="#integration-sandbox">Integration
 Sandbox</a></strong></td>
 <td>94</td>
-<td>31</td>
+<td>Not yet converted</td>
 </tr>
 </tbody>
 </table>
-<p>The order follows the UAT meetings: Record to Report is the first
-round. [TBC: order of the remaining meetings]</p>
+<p>The order follows the UAT meetings. [TBC: order of the remaining
+meetings]</p>
 </section>
 <section id="check-before-posting" class="level2">
 <h2>Check before posting</h2>
@@ -810,6 +815,283 @@ R7-41, or say what the export is compared to.</p>
 </blockquote>
 </section>
 </section>
+<section id="procure-to-pay" class="level1">
+<h1>Procure to Pay</h1>
+<p><code>MinIO_Procure_to_Pay_Test_Scripts_UAT.xlsx</code>: 13 tests on
+two tabs. SOA owners Tristan / Josh, MinIO owner Richard.</p>
+<p>MinIO’s path is Ramp for purchase requests, POs, vendor bills and
+card purchases, and Navan for hotels and flights (and possibly rental
+cars and trains). NetSuite is used on its own only for an emergency
+vendor bill process. The workbook tests most steps in both Ramp and
+NetSuite, and stops at the bill. Payment, and Ramp and NetSuite agreeing
+on what’s paid, aren’t tested. The sandbox is connected to a Ramp demo
+instance with stock transactions.</p>
+<p>Snippets go in column P (Comments) on the test’s row, in the AC
+Response column on Review Notes, or in a new row on Review Notes. Each
+one says what the issue is and what we’re asking SOA to do.</p>
+<section id="review-notes-tab-1" class="level2">
+<h2>Review Notes tab</h2>
+<p>Replies for the <strong>AC Response</strong> column:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Note</strong></th>
+<th><strong>SOA note</strong></th>
+<th><strong>Reply</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Bill payment, FISPAN and Ramp tests</td>
+<td>Snippet below</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>1099 vendors and reporting</td>
+<td>Snippet below</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Ramp card, amortization and fixed asset coding</td>
+<td>Agree. Card is covered in I8-07. Amortization and fixed asset coding
+are in our R2R comments on R6-05 and R7-12</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>PO roles and approval limits</td>
+<td>POs are approved in Ramp, so P2-03 can be N/A. See our comment on
+P2-03</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Rename the P2-05 step</td>
+<td>No longer needed: receipts aren’t entered in NetSuite, so P2-05 can
+be N/A</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>IDs renumbered</td>
+<td>Noted</td>
+</tr>
+<tr class="odd">
+<td><strong>7</strong></td>
+<td>Status mapped to Not Run</td>
+<td>Noted</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reply to note 1 · Open</strong></p>
+<blockquote>
+<p>Agree, and this is the top priority. Please test each payment path:
+Ramp Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and
+BofA (out of scope per the Nov 10 email). Please also test that a bill
+paid in one system shows as paid in the other, including emergency bills
+entered in NetSuite, so nothing is paid twice.</p>
+</blockquote>
+<p><strong>Reply to note 2 · Open</strong></p>
+<blockquote>
+<p>Agree. The vendor load set 1099 Eligible from Sage, and Ramp holds
+the tax classification. The test should check that 1099 status syncs
+from Ramp, and that the 1099 report picks up the right vendors and
+amounts.</p>
+</blockquote>
+<p><strong>New rows</strong></p>
+<p>Add as notes 8 to 10, after note 7.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Test ID / Area</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Observation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td>P1 (new)</td>
+<td>Gap</td>
+<td>Snippet P2P-03 below</td>
+</tr>
+<tr class="even">
+<td><strong>9</strong></td>
+<td>P2 (new)</td>
+<td>Gap</td>
+<td>Snippet P2P-06 below</td>
+</tr>
+<tr class="odd">
+<td><strong>10</strong></td>
+<td>P2 (new)</td>
+<td>Gap</td>
+<td>Snippet P2P-07 below</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note 8 · P1 (new) · Gap · Medium · Open</strong> (P2P-03)</p>
+<blockquote>
+<p><strong>Issue:</strong> Every vendor in the vendor load is under
+MinIO, Inc., but FISPAN pays India and Singapore vendors from those
+subsidiaries (I9-06, I9-07). No test shows how a vendor for MinIO Pvt.
+Ltd. or MinIO Singapore Pte. Ltd. is set up.</p>
+<p><strong>Ask:</strong> Please add a vendor test for each of the two
+subsidiaries, showing where the vendor is created (a Ramp entity or
+NetSuite) and that it has the right subsidiary and currency.</p>
+</blockquote>
+<p><strong>Note 9 · P2 (new) · Gap · Medium · Open</strong> (P2P-06)</p>
+<blockquote>
+<p><strong>Issue:</strong> Nothing tests that a bill can’t be entered
+twice. With an emergency bill process in NetSuite alongside Ramp, the
+same invoice could come in both ways.</p>
+<p><strong>Ask:</strong> Please add two tests: the same vendor and
+reference number entered twice in NetSuite (duplicate number warning),
+and an emergency bill entered in NetSuite that later also comes through
+Ramp.</p>
+</blockquote>
+<p><strong>Note 10 · P2 (new) · Gap · Medium · Open</strong>
+(P2P-07)</p>
+<blockquote>
+<p><strong>Issue:</strong> Every P2P test runs in MinIO, Inc. MinIO Pvt.
+Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD) also buy, and nothing
+tests their bills or foreign currency.</p>
+<p><strong>Ask:</strong> Please add a bill, a vendor credit and a
+payment in each of the two subsidiaries, including a bill paid at a
+different exchange rate, so the realized gain or loss can be
+checked.</p>
+</blockquote>
+</section>
+<section id="p1-vendors-tab" class="level2">
+<h2>P1 Vendors tab</h2>
+<p><strong>P10 · P1-01 · Fix · Medium · Open</strong> (P2P-02)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Vendor Synced into
+NetSuite with correct information” doesn’t say which fields to check.
+Nothing tests that inactive or existing vendors are handled
+correctly.</p>
+<p><strong>Ask:</strong> Please list the fields to check after the sync:
+subsidiary, 1099 eligibility, terms, category, expense account and
+currency. Please also add two checks: a vendor marked Inactive in Ramp
+isn’t synced, and a vendor that already exists in NetSuite is matched
+rather than created again.</p>
+</blockquote>
+<p><strong>P11 · P1-02 · Fix · High · Open</strong> (P2P-01)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Vendors are created in Ramp and
+sync to NetSuite. A vendor created directly in NetSuite can’t be
+approved or paid in Ramp, and would be duplicated if it’s later added
+there.</p>
+<p><strong>Ask:</strong> Please mark this test N/A, unless the emergency
+vendor bill process needs a vendor that isn’t in Ramp yet. If it does,
+please test that case, including how the vendor is then added to Ramp
+without a duplicate.</p>
+</blockquote>
+</section>
+<section id="p2-procure-to-pay-tab" class="level2">
+<h2>P2 Procure to Pay tab</h2>
+<p><strong>P10 · P2-01 · Fix · Medium · Open</strong> (P2P-08)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Purchase Order is synced
+to NetSuite” doesn’t say what to check. Approval happens in Ramp, and
+the demo instance doesn’t have MinIO’s approval policy.</p>
+<p><strong>Ask:</strong> Please list what the synced PO should show:
+vendor, subsidiary, account, department, location and amount, all
+matching Ramp. Please also check that a PO still pending approval, or
+rejected, in Ramp doesn’t sync.</p>
+</blockquote>
+<p><strong>P11 · P2-02 · Fix · Medium · Open</strong> (P2P-04)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> POs come from Ramp. Entering a PO
+directly in NetSuite isn’t part of MinIO’s process.</p>
+<p><strong>Ask:</strong> Please mark this test N/A.</p>
+</blockquote>
+<p><strong>P12 · P2-03 · Fix · Medium · Open</strong> (P2P-04)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> POs are approved in Ramp, so a
+NetSuite PO approval won’t be used.</p>
+<p><strong>Ask:</strong> Please mark this test N/A, and cover approval
+in P2-01.</p>
+</blockquote>
+<p><strong>P13 · P2-04 · Confirm · Low · Open</strong> (P2P-04)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Most of MinIO’s spend is software
+and services, and we haven’t confirmed whether receipts will be recorded
+in Ramp.</p>
+<p><strong>Ask:</strong> We’ll confirm whether receipts will be used. If
+they are, please say what the synced receipt should show in NetSuite. If
+not, please mark this test N/A.</p>
+</blockquote>
+<p><strong>P14 · P2-05 · Fix · Medium · Open</strong> (P2P-04)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Receipts aren’t entered in
+NetSuite in MinIO’s process.</p>
+<p><strong>Ask:</strong> Please mark this test N/A.</p>
+</blockquote>
+<p><strong>P15 · P2-06 · Fix · Medium · Open</strong> (X-06)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Vendor bill is synced to
+NetSuite” doesn’t say what to check.</p>
+<p><strong>Ask:</strong> Please list what the synced bill should show:
+linked to the PO, with vendor, subsidiary, invoice number, dates,
+account, department, location and amount matching Ramp. The PO’s status
+should change to billed.</p>
+</blockquote>
+<p><strong>P16 · P2-07 · Fix · Medium · Open</strong> (X-06, P2P-09)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Vendor bill is synced to
+NetSuite” doesn’t say what to check. The scenario name has a typo
+(“Standaralone”).</p>
+<p><strong>Ask:</strong> Please list what the synced bill should show:
+vendor, subsidiary, invoice number, dates, account, department,
+location, amount and the invoice attachment, all matching Ramp. Please
+also correct the typo.</p>
+</blockquote>
+<p><strong>P17 · P2-08 · Fix · High · Open</strong> (P2P-05)</p>
+<blockquote>
+<p><strong>Issue (scenario, test steps):</strong> NetSuite-only bills
+are meant only for the emergency process, but the test reads as a normal
+way to enter bills. Step 3 uses Ramp navigation (Bill Pay &gt; Bills
+&gt; For Approval) in a NetSuite test. Nothing shows the bill reaching
+Ramp, so it could be paid twice.</p>
+<p><strong>Ask:</strong> Please make this the emergency vendor bill
+test: who may use the process and when, the NetSuite approval steps and
+limits, and that the person who entered the bill can’t approve it.
+Please also show how the bill and its payment are reflected in Ramp.</p>
+</blockquote>
+<p><strong>P18 · P2-09 · Fix · Medium · Open</strong> (X-06, P2P-09)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Vendor Credit is synced to
+NetSuite” doesn’t say what to check, or whether the credit is applied.
+Step 3 has a typo (“NetSutie”).</p>
+<p><strong>Ask:</strong> Please check that the credit syncs with the
+vendor, account, department and amount matching Ramp, and that it’s
+applied to the bill chosen in Ramp, reducing its balance in NetSuite.
+Please also correct the typo.</p>
+</blockquote>
+<p><strong>P19 · P2-10 · Fix · Medium · Open</strong> (P2P-04)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Vendor credits come from Ramp.
+Creating a credit directly in NetSuite isn’t part of MinIO’s
+process.</p>
+<p><strong>Ask:</strong> Please mark this test N/A.</p>
+</blockquote>
+<p><strong>P20 · P2-11 · Fix · Low · Open</strong> (P2P-09)</p>
+<blockquote>
+<p><strong>Issue (test steps, expected result):</strong> Step 2 includes
+Inventory/Items reports, which MinIO doesn’t use. “Report format is as
+expected” doesn’t say which reports or what’s expected. Step 3 prints
+POs and item receipts from NetSuite, which come from Ramp.</p>
+<p><strong>Ask:</strong> Please list the reports: A/P aging by
+subsidiary, vendor balances, open POs and the 1099 report, each checked
+against the test transactions. Please print only documents MinIO will
+produce from NetSuite.</p>
+</blockquote>
+</section>
+</section>
 <section id="design-to-build" class="level1">
 <h1>Design to Build</h1>
 <p><code>MinIO_Design_to_Build_Test_Scripts_UAT.xlsx</code>: 7 tests on
@@ -818,7 +1100,7 @@ one tab. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
 loaded, or the settings MinIO’s revenue depends on: the deferred revenue
 account, class, revenue recognition rules and the license fulfillment
 setting.</p>
-<section id="review-notes-tab-1" class="level2">
+<section id="review-notes-tab-2" class="level2">
 <h2>Review Notes tab</h2>
 <table>
 <colgroup>
@@ -957,7 +1239,7 @@ two tabs. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
 earns revenue: resellers, multi-year deals billed annually, revenue
 starting when the license key is issued, renewals, and the invoice
 customers see.</p>
-<section id="review-notes-tab-2" class="level2">
+<section id="review-notes-tab-3" class="level2">
 <h2>Review Notes tab</h2>
 <table>
 <colgroup>
@@ -1142,162 +1424,6 @@ Bill Sales Orders process.</p>
 </blockquote>
 <p>Note: the SuiteBilling decision is from sprint 006 (week of
 2026-11-16).</p>
-</section>
-</section>
-<section id="procure-to-pay" class="level1">
-<h1>Procure to Pay</h1>
-<p><code>MinIO_Procure_to_Pay_Test_Scripts_UAT.xlsx</code>: 13 tests on
-two tabs. SOA owners Tristan / Josh, MinIO owner Richard.</p>
-<p>Most steps are tested twice, once in Ramp and once in NetSuite.
-MinIO’s path is Ramp for purchase requests, POs, vendor bills and card
-purchases, with NetSuite used only for an emergency vendor bill process.
-The workbook also stops at the bill: payment, and Ramp and NetSuite
-agreeing on what’s paid, aren’t tested.</p>
-<section id="review-notes-tab-3" class="level2">
-<h2>Review Notes tab</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>SOA note</strong></th>
-<th><strong>Our reply</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>1</strong></td>
-<td>Bill payment, FISPAN and Ramp tests</td>
-<td>Agree, top priority. Snippet below</td>
-</tr>
-<tr class="even">
-<td><strong>2</strong></td>
-<td>1099 vendors and reporting</td>
-<td>Agree. Snippet below</td>
-</tr>
-<tr class="odd">
-<td><strong>3</strong></td>
-<td>Ramp card, amortization and fixed asset coding</td>
-<td>Agree. Card is covered in I8-07</td>
-</tr>
-<tr class="even">
-<td><strong>4</strong></td>
-<td>PO roles and approval limits</td>
-<td>Agree</td>
-</tr>
-<tr class="odd">
-<td><strong>5</strong></td>
-<td>Rename the P2-05 step</td>
-<td>Agree</td>
-</tr>
-<tr class="even">
-<td><strong>6</strong></td>
-<td>IDs renumbered</td>
-<td>Noted</td>
-</tr>
-<tr class="odd">
-<td><strong>7</strong></td>
-<td>Status mapped to Not Run</td>
-<td>Noted</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Reply to note 1</strong></p>
-<blockquote>
-<p>Agree, this is the top priority. Please test each payment path: Ramp
-Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and BofA
-(out of scope per the Nov 10 email). Please also test that a bill paid
-in one system shows as paid in the other, including emergency bills
-entered in NetSuite, so nothing is paid twice.</p>
-</blockquote>
-<p><strong>Reply to note 2</strong></p>
-<blockquote>
-<p>Agree. The vendor load set 1099 Eligible from Sage, and Ramp holds
-the tax classification. The test should check that 1099 status syncs
-from Ramp and that the 1099 report picks up the right vendors and
-amounts.</p>
-</blockquote>
-</section>
-<section id="p1-vendors-tab" class="level2">
-<h2>P1 Vendors tab</h2>
-<p><strong>P2P-01 · P1-02 · Fix · High · Open</strong></p>
-<blockquote>
-<p>Vendors are created in Ramp and sync to NetSuite. A vendor created in
-NetSuite can’t be approved or paid in Ramp, and is duplicated if it’s
-later added there. Please mark P1-02 N/A, unless the emergency vendor
-bill process needs a vendor that isn’t in Ramp yet. If it does, please
-test that case and how the vendor is then added to Ramp without a
-duplicate.</p>
-</blockquote>
-<p><strong>P2P-02 · P1-01 · Gap · Medium · Open</strong></p>
-<blockquote>
-<p>Please list the fields to check after the sync: subsidiary, Vendor ID
-and External ID (SYNCED FROM RAMP), Source System “Synced from Ramp”,
-1099 eligibility, terms, category, expense account and currency. Please
-also add two negative tests: a vendor marked Inactive in Ramp isn’t
-synced, and an existing NetSuite vendor is matched, not duplicated.</p>
-</blockquote>
-<p><strong>P2P-03 · P1 (new test) · Gap · Medium · Open</strong></p>
-<blockquote>
-<p>We loaded every vendor under MinIO, Inc. FISPAN pays India and
-Singapore vendors from those subsidiaries. How are India and Singapore
-vendors created: through a Ramp entity, or in NetSuite? Please add a
-vendor test for each.</p>
-</blockquote>
-</section>
-<section id="p2-procure-to-pay-tab" class="level2">
-<h2>P2 Procure to Pay tab</h2>
-<p><strong>P2P-04 · P2-02, P2-03, P2-04, P2-05, P2-10 · Fix · Medium ·
-Open</strong></p>
-<blockquote>
-<p>POs and vendor credits come from Ramp. Please mark the NetSuite PO,
-PO approval, receipt and vendor credit tests N/A (P2-02, P2-03, P2-05,
-P2-10), and state the Ramp PO approval limits in P2-01. Will MinIO use
-receipts in Ramp (P2-04)? Most of our spend is software and
-services.</p>
-</blockquote>
-<p><strong>P2P-05 · P2-08 · Fix · High · Open</strong></p>
-<blockquote>
-<p>Please make P2-08 the emergency vendor bill test: who may use the
-process and when, the NetSuite approval steps and limits (step 3 uses
-Ramp navigation), and that the person who entered the bill can’t approve
-it. Please also show how the bill and its payment are reflected in Ramp,
-so it can’t be paid twice.</p>
-</blockquote>
-<p><strong>P2P-06 · P2 (new test) · Gap · Medium · Open</strong></p>
-<blockquote>
-<p>Please add duplicate bill tests: the same vendor and reference number
-entered twice in NetSuite, and an emergency bill entered in NetSuite
-that later also comes through Ramp.</p>
-</blockquote>
-<p><strong>P2P-07 · P2 (new test) · Gap · Medium · Open</strong></p>
-<blockquote>
-<p>Please add a bill, a vendor credit and a payment in MinIO Pvt.
-Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD), including a bill paid at
-a different exchange rate, to check the realized gain or loss.</p>
-</blockquote>
-<p><strong>P2P-08 · P2-01, P2-06, P2-07 · Gap · Medium ·
-Open</strong></p>
-<blockquote>
-<p>Please make Ramp approval part of the expected result: the approver
-should match MinIO’s approval policy for the amount and department. Ramp
-routes approvals by the manager hierarchy, and we have seen them go to
-the wrong person when managers weren’t up to date.</p>
-</blockquote>
-<p><strong>P2P-09 · P2-07, P2-08, P2-09, P2-11 · Fix · Low ·
-Open</strong></p>
-<blockquote>
-<p>Small corrections:</p>
-<ul>
-<li>P2-11: the Inventory/Items reports don’t apply.</li>
-<li>Typos: “Standaralone” (P2-07), “NetSUite” (P2-08), “NetSutie”
-(P2-09).</li>
-</ul>
-</blockquote>
 </section>
 </section>
 <section id="integration-sandbox" class="level1">

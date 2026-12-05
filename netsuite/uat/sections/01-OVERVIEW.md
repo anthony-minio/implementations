@@ -7,7 +7,7 @@
 | **Tests** | 195 |
 | **Test data** | UAT uses test data. No opening balances or open transactions have been migrated |
 | **Ramp** | The NetSuite sandbox is connected to a Ramp demo instance with stock transactions. Ramp doesn't provide sandboxes copied from production |
-| **Our findings** | 94 open and 1 dropped, plus replies to SOA's 30 Review Notes |
+| **Our comments** | One per test cell or new Review Notes row, plus replies to SOA's own Review Notes |
 
 ## How to use this page
 
@@ -17,22 +17,22 @@
   - **AC Response column on Review Notes**, for our reply to one of SOA's notes.
   - **A new row on Review Notes**, for a new test or a point about a whole tab, with B (Test ID / Area), C (Type) and D (Observation) as given. Our types match SOA's Type column: Gap, Fix, Confirm, Info.
 - Each snippet has two parts. **Issue** says what's wrong, and which part of the test is affected (scenario, test steps, test data or expected result). **Ask** says what we want SOA to do.
-- Record to Report and the points across all workbooks are in this format, with cell references. The other workbooks will follow before their meetings.
+- Workbooks are converted to this format, with cell references, before their meetings. The Walkthrough order table shows which are done.
 - Finding IDs (X-01, D2B-01 and so on) are for our walkthrough. They don't need to be pasted.
 - Every finding starts as Open. As we go, it becomes Posted, Changed or Dropped, and the page is rebuilt.
 
 ## Walkthrough order
 
-| **Part** | **Tests** | **Our findings** |
+| **Part** | **Tests** | **Status** |
 |---|---|---|
-| **[Overall response](#overall-response)** | 195 | Cover note and 15 |
-| **[Record to Report](#record-to-report)** | 66 | 18 |
-| **[Design to Build](#design-to-build)** | 7 | 8 |
-| **[Order to Cash](#order-to-cash)** | 15 | 13 |
-| **[Procure to Pay](#procure-to-pay)** | 13 | 9 |
-| **[Integration Sandbox](#integration-sandbox)** | 94 | 31 |
+| **[Overall response](#overall-response)** | 195 | Issue and Ask format |
+| **[Record to Report](#record-to-report)** | 66 | Issue and Ask, with cells. First meeting |
+| **[Procure to Pay](#procure-to-pay)** | 13 | Issue and Ask, with cells. Second meeting |
+| **[Design to Build](#design-to-build)** | 7 | Not yet converted |
+| **[Order to Cash](#order-to-cash)** | 15 | Not yet converted |
+| **[Integration Sandbox](#integration-sandbox)** | 94 | Not yet converted |
 
-The order follows the UAT meetings: Record to Report is the first round. [TBC: order of the remaining meetings]
+The order follows the UAT meetings. [TBC: order of the remaining meetings]
 
 ## Check before posting
 
