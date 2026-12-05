@@ -708,12 +708,17 @@ synced agrees with the NetSuite balance.</p>
 <h2>R6 Journals &amp; Amort tab</h2>
 <p><strong>P10 · R6-01 · Fix · Medium · Open</strong> (R2R-08)</p>
 <blockquote>
-<p><strong>Issue (test data, test steps):</strong> “Cash at Bank” isn’t
-a MinIO account. JE approval, which MinIO needs, isn’t tested. Step 3
-tests deferred journals, which MinIO may not use.</p>
-<p><strong>Ask:</strong> Please use a MinIO account, add the JE approval
-workflow (approver and limit) and a JE CSV import, and drop step 3
-unless MinIO will use deferred journals.</p>
+<p><strong>Issue (test data, test steps, expected result):</strong>
+“Cash at Bank” isn’t a MinIO account, and JE approval, which MinIO
+needs, isn’t tested. Step 3’s note and expected result say Defer Entry
+delays the journal itself. As we understand it, the journal posts on its
+own date, and Defer Entry delays creating the reversing entry until the
+reversal date.</p>
+<p><strong>Ask:</strong> Please use a MinIO account, and add the JE
+approval workflow (approver and limit) and a JE CSV import. Please
+correct step 3’s expected result: the journal posts on its date, and the
+reversing entry is created on the reversal date rather than when the
+journal is saved.</p>
 </blockquote>
 <p><strong>P11 · R6-02 · Confirm · Low · Open</strong> (R2R-10)</p>
 <blockquote>

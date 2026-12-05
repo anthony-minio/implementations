@@ -139,9 +139,9 @@ Nothing to paste here. Covered by Review Notes note 12.
 
 **P10 · R6-01 · Fix · Medium · Open** (R2R-08)
 
-> **Issue (test data, test steps):** "Cash at Bank" isn't a MinIO account. JE approval, which MinIO needs, isn't tested. Step 3 tests deferred journals, which MinIO may not use.
+> **Issue (test data, test steps, expected result):** "Cash at Bank" isn't a MinIO account, and JE approval, which MinIO needs, isn't tested. Step 3's note and expected result say Defer Entry delays the journal itself. As we understand it, the journal posts on its own date, and Defer Entry delays creating the reversing entry until the reversal date.
 >
-> **Ask:** Please use a MinIO account, add the JE approval workflow (approver and limit) and a JE CSV import, and drop step 3 unless MinIO will use deferred journals.
+> **Ask:** Please use a MinIO account, and add the JE approval workflow (approver and limit) and a JE CSV import. Please correct step 3's expected result: the journal posts on its date, and the reversing entry is created on the reversal date rather than when the journal is saved.
 
 **P11 · R6-02 · Confirm · Low · Open** (R2R-10)
 
