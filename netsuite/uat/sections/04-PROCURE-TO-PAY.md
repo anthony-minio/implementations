@@ -40,7 +40,7 @@ Add as note 8, after note 7.
 
 > **Issue:** Nothing tests that the same invoice can't be recorded twice. With the emergency bill process alongside Ramp, it could come in both ways. As we understand it, NetSuite's Duplicate Number Warnings only warns a user entering a bill on screen, so it wouldn't stop a bill synced from Ramp that duplicates an emergency bill entered earlier.
 >
-> **Ask:** Please test the warning: the same vendor and reference number entered twice in NetSuite, including an emergency bill entered after the same invoice came through Ramp. Please also say how the reverse case is caught, for example a saved search of bills with the same vendor and reference number, reviewed as part of the emergency process.
+> **Ask:** Please test the warning: the same vendor and reference number entered twice in NetSuite, including an emergency bill entered after the same invoice came through Ramp. Please also say how the reverse case is caught. Ramp's documentation doesn't describe a duplicate bill check, so one option is a saved search of bills with the same vendor and reference number, reviewed as part of the emergency process.
 
 ## P1 Vendors tab
 
@@ -52,9 +52,9 @@ Add as note 8, after note 7.
 
 **P11 · P1-02 · Fix · Medium · Open** (P2P-01)
 
-> **Issue (scenario, expected result):** MinIO creates vendors in Ramp. A vendor would only be created in NetSuite for an emergency bill. The test doesn't show what happens when that vendor is later created in Ramp and syncs to NetSuite: it could become a second vendor record, splitting the vendor's bills and payments across two records.
+> **Issue (scenario, expected result):** MinIO creates vendors in Ramp. A vendor would only be created in NetSuite for an emergency bill. Ramp's documentation says that when a vendor created in Ramp has the same name as an existing NetSuite vendor, the sync fails and the Ramp vendor has to be linked to the NetSuite vendor by hand. If the names differ slightly, a second vendor record could be created instead. The test covers neither.
 >
-> **Ask:** Please limit this test to the emergency case and extend it: create the vendor in NetSuite, enter and pay an emergency bill, then create the same vendor in Ramp and sync. The expected result should be one vendor record in NetSuite, with the Ramp vendor linked to it. If the sync can't do that, please tell us how duplicates will be prevented.
+> **Ask:** Please limit this test to the emergency case and extend it: create the vendor in NetSuite, enter and pay an emergency bill, then create the same vendor in Ramp and sync. The expected result should be the sync error, resolved by linking the Ramp vendor to the existing NetSuite vendor, leaving one vendor record. Please also confirm whether Ramp's import of NetSuite vendors will be turned on, which would bring the vendor into Ramp first.
 
 ## P2 Procure to Pay tab
 
@@ -102,9 +102,9 @@ Add as note 8, after note 7.
 
 **P17 · P2-08 · Fix · High · Open** (P2P-05)
 
-> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Unless Ramp picks up bills entered in NetSuite, Ramp won't know about an emergency bill. It could then be paid again from Ramp, and if it's entered in Ramp, it would sync back as a second bill.
+> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Ramp's documentation says it can import unpaid bills from NetSuite, but not bills already paid, and that a bill in both systems shows as Paid in Ramp once it's paid in NetSuite. An emergency bill that never reaches Ramp could be paid again from Ramp, or entered in Ramp and synced back as a second bill.
 >
-> **Ask:** Please make this the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits, and that the person who entered the bill can't approve it. Please confirm whether Ramp picks up bills entered in NetSuite, and say how an emergency bill is paid and kept from being paid or entered again through Ramp.
+> **Ask:** Please make this the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits, and that the person who entered the bill can't approve it. Please also test bringing the emergency bill into Ramp before it's paid: import it from NetSuite, pay it in NetSuite, and check that Ramp shows it as Paid. If emergency bills won't go through Ramp, please say how they're kept from being paid or entered again there.
 
 **P18 · P2-09 · Fix · Medium · Open** (X-06, P2P-09)
 
