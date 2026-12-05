@@ -143,11 +143,11 @@ Nothing to paste here. Covered by Review Notes note 12.
 >
 > **Ask:** Please use a MinIO account, and add the JE approval workflow (approver and limit) and a JE CSV import. Please correct step 3's expected result: the journal posts on its date, and the reversing entry is created on the reversal date rather than when the journal is saved.
 
-**P11 · R6-02 · Confirm · Low · Open** (R2R-10)
+**P11 · R6-02 · Fix · Medium · Open** (R2R-10)
 
-> **Issue (scenario):** "9952 Headcount" comes from another client's template, and we haven't confirmed that MinIO allocates costs by statistical account.
+> **Issue (scenario, test data):** MinIO will allocate costs by headcount, with headcount coming from Rippling. The test uses "9952 Headcount" from another client's template, marks the dynamic allocation (step 4) as optional, and doesn't show how headcount gets into NetSuite.
 >
-> **Ask:** We'll confirm whether MinIO allocates costs this way. If not, please mark this test N/A. If it does, please say where headcount comes from: Rippling?
+> **Ask:** Please make step 4 required and use MinIO's headcount statistical account. Please add a step that brings headcount in from Rippling by department, through the integration or a statistical journal import. The expected result should show the allocation journal splitting cost in proportion to that headcount.
 
 **P12 · R6-03 · Gap · Medium · Open** (R2R-09)
 
