@@ -60,9 +60,9 @@ Add as note 8, after note 7.
 
 **P10 · P2-01 · Fix · Medium · Open** (P2P-08)
 
-> **Issue (expected result):** "Purchase Order is synced to NetSuite" doesn't say what to check. Approval happens in Ramp, and the demo instance doesn't have MinIO's approval policy.
+> **Issue (expected result):** "Purchase Order is synced to NetSuite" doesn't say what to check, and nothing checks that the NetSuite PO can be traced back to Ramp. Ramp's documentation says the Ramp PO number carries over as the NetSuite PO number only if Allow Override is on for PO numbers, and doesn't describe a link back to the PO in Ramp. Approval happens in Ramp, and the demo instance doesn't have MinIO's approval policy.
 >
-> **Ask:** Please list what the synced PO should show: vendor, subsidiary, account, department, location and amount, all matching Ramp. Please also check that a PO still pending approval, or rejected, in Ramp doesn't sync.
+> **Ask:** Please list what the synced PO should show: the Ramp PO number as the NetSuite PO number, with vendor, subsidiary, account, department, location and amount all matching Ramp. Please show how a user gets from the NetSuite PO back to the PO in Ramp; if the sync can't carry a link, please propose one, for example a custom field. Please also check that a PO still pending approval, or rejected, in Ramp doesn't sync.
 
 **P11 · P2-02 · Fix · Medium · Open** (P2P-04)
 
@@ -78,9 +78,9 @@ Add as note 8, after note 7.
 
 **P13 · P2-04 · Confirm · Low · Open** (P2P-04)
 
-> **Issue (scenario):** Most of MinIO's spend is software and services, and we haven't confirmed whether receipts will be recorded in Ramp.
+> **Issue (scenario):** Most of MinIO's spend is software and services, and we haven't confirmed whether receipts will be recorded in Ramp. Ramp's documentation says a bill matched to a PO that's still pending receipt in NetSuite fails to sync unless NetSuite's Bill in Advance of Receipt preference is on.
 >
-> **Ask:** We'll confirm whether receipts will be used. If they are, please say what the synced receipt should show in NetSuite. If not, please mark this test N/A.
+> **Ask:** We'll confirm whether receipts will be used. If they are, please say what the synced receipt should show in NetSuite. If not, please mark this test N/A and confirm Bill in Advance of Receipt is on, so PO-matched bills (P2-06) can sync.
 
 **P14 · P2-05 · Fix · Medium · Open** (P2P-04)
 
@@ -90,15 +90,15 @@ Add as note 8, after note 7.
 
 **P15 · P2-06 · Fix · Medium · Open** (X-06)
 
-> **Issue (expected result):** "Vendor bill is synced to NetSuite" doesn't say what to check.
+> **Issue (expected result):** "Vendor bill is synced to NetSuite" doesn't say what to check, and nothing checks that the NetSuite bill can be traced back to Ramp. Ramp's documentation doesn't describe a link back to the Ramp bill, or the invoice file, on the NetSuite bill.
 >
-> **Ask:** Please list what the synced bill should show: linked to the PO, with vendor, subsidiary, invoice number, dates, account, department, location and amount matching Ramp. The PO's status should change to billed.
+> **Ask:** Please list what the synced bill should show: posted against the NetSuite PO, with vendor, subsidiary, invoice number, dates, account, department, location and amount matching Ramp, and the PO's status changing to billed. Please show how a user gets from the NetSuite bill back to the bill and invoice in Ramp; if the sync can't carry a link, please propose one.
 
 **P16 · P2-07 · Fix · Medium · Open** (X-06, P2P-09)
 
-> **Issue (expected result):** "Vendor bill is synced to NetSuite" doesn't say what to check. The scenario name has a typo ("Standaralone").
+> **Issue (expected result):** "Vendor bill is synced to NetSuite" doesn't say what to check, and nothing checks that the NetSuite bill can be traced back to Ramp. Ramp's documentation doesn't describe a link back to the Ramp bill, or the invoice file, on the NetSuite bill. The scenario name has a typo ("Standaralone").
 >
-> **Ask:** Please list what the synced bill should show: vendor, subsidiary, invoice number, dates, account, department, location, amount and the invoice attachment, all matching Ramp. Please also correct the typo.
+> **Ask:** Please list what the synced bill should show: vendor, subsidiary, invoice number, dates, account, department, location and amount, all matching Ramp. Please show how a user gets from the NetSuite bill back to the bill and invoice in Ramp; if the sync can't carry a link, please propose one. Please also correct the typo.
 
 **P17 · P2-08 · Fix · High · Open** (P2P-05)
 
