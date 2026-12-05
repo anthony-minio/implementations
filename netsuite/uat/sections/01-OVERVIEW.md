@@ -6,6 +6,7 @@
 | **UAT** | 2026-12-08 to 2026-12-10 and the week of 2026-12-14 |
 | **Tests** | 195 |
 | **Test data** | UAT uses test data. No opening balances or open transactions have been migrated |
+| **India and Singapore** | MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. are accounted for by a separate team in a separate ERP |
 | **Ramp** | The NetSuite sandbox is connected to a Ramp demo instance with stock transactions. Ramp doesn't provide sandboxes copied from production |
 | **Our comments** | One per test cell or new Review Notes row, plus replies to SOA's own Review Notes |
 

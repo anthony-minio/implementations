@@ -108,11 +108,16 @@ SOA’s SharePoint; copies are in
 been migrated</td>
 </tr>
 <tr class="odd">
+<td><strong>India and Singapore</strong></td>
+<td>MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. are accounted for by a
+separate team in a separate ERP</td>
+</tr>
+<tr class="even">
 <td><strong>Ramp</strong></td>
 <td>The NetSuite sandbox is connected to a Ramp demo instance with stock
 transactions. Ramp doesn’t provide sandboxes copied from production</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Our comments</strong></td>
 <td>One per test cell or new Review Notes row, plus replies to SOA’s own
 Review Notes</td>
@@ -244,7 +249,10 @@ year and BAS report, UK and warehouse roles, inventory items. Please
 check each workbook against MinIO’s design.</li>
 <li>Please make the expected results specific: the accounts each
 transaction should hit, from MinIO’s chart of accounts.</li>
-<li>Please cover all three subsidiaries, including FX revaluation.</li>
+<li>MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. are accounted for in a
+separate ERP. Please confirm how their results reach NetSuite for
+consolidation, and test that rather than their day-to-day
+transactions.</li>
 <li>Purchase requests, POs, vendor bills and card purchases come from
 Ramp. Hotels and flights, and possibly rental cars and trains, come from
 Navan. The only NetSuite-only path is an emergency vendor bill process.
@@ -316,15 +324,18 @@ should hit, using MinIO’s chart of accounts. For example, a license
 invoice debits A/R and credits 23100 Deferred Revenue - ST, and revenue
 moves to 41100 when recognized.</p>
 </blockquote>
-<p><strong>X-07 · All workbooks · Gap · Medium · Open</strong></p>
+<p><strong>X-07 · All workbooks · Confirm · Medium · Open</strong></p>
 <blockquote>
-<p><strong>Issue:</strong> Most tests don’t name a subsidiary, so in
-practice everything will be tested in MinIO, Inc., and MinIO Pvt.
-Ltd. and MinIO Singapore Pte. Ltd. won’t be tested.</p>
-<p><strong>Ask:</strong> Please name the subsidiary on each test. Please
-also run P2P, period close, FX revaluation, Navan and bank
-reconciliation at least once in MinIO Pvt. Ltd. and once in MinIO
-Singapore Pte. Ltd.</p>
+<p><strong>Issue:</strong> MinIO Pvt. Ltd. and MinIO Singapore Pte.
+Ltd. are accounted for by a separate team in a separate ERP. Several
+integration tests (FISPAN, Navan, Rippling, Carta) assume their
+transactions run through NetSuite, and nothing shows how their results
+reach NetSuite for consolidated reporting.</p>
+<p><strong>Ask:</strong> Please confirm how India and Singapore results
+come into NetSuite, for example a monthly trial balance import, and add
+a test for it, including consolidated exchange rates and the CTA. Please
+keep transaction tests to MinIO, Inc. unless a process is confirmed to
+run in NetSuite for the other two.</p>
 </blockquote>
 <p><strong>X-08 · Record to Report, R1-03 · Gap · Medium ·
 Open</strong></p>
@@ -423,9 +434,9 @@ Office.</p>
 <p><code>MinIO_Record_to_Report_Test_Scripts_UAT.xlsx</code>: 66 tests
 on seven tabs. SOA owner Danna Bandales, MinIO owner Anthony C.</p>
 <p>This workbook has the most template content from other clients. Fixed
-assets have 45 of the 66 tests, while MinIO’s monthly close across three
-subsidiaries has one generic test. The fiscal year finding is the one
-that is hard to undo after go-live.</p>
+assets have 45 of the 66 tests, while MinIO’s monthly close has one
+generic test. The fiscal year finding is the one that is hard to undo
+after go-live.</p>
 <p>Snippets go in column P (Comments) on the test’s row, or in a new row
 on Review Notes. Each one says what the issue is and what we’re asking
 SOA to do.</p>
@@ -536,16 +547,16 @@ the table may need to move down a few rows.</p>
 <p><strong>Note 11 · R3 (new) · Gap · High · Open</strong> (R2R-03)</p>
 <blockquote>
 <p><strong>Issue:</strong> R3 tests the mechanics of closing a period,
-but nothing tests MinIO’s actual month-end close across three
-subsidiaries, including the deferred revenue reclass, FX revaluation,
-intercompany elimination and consolidation.</p>
+but nothing tests MinIO’s actual month-end close, including the deferred
+revenue reclass and consolidation.</p>
 <p><strong>Ask:</strong> Please add a mock month-end close of one period
-across all three subsidiaries, covering amortization and depreciation,
-the 23100 to 23200 deferred revenue reclass, FX revaluation,
-intercompany elimination, consolidated exchange rates and the CTA, the
-Avalara tax reconciliation, bank and Ramp card reconciliations, and
-locking and closing the period. The expected result should be a
-consolidated TB, P&amp;L and balance sheet for MinIO to review.</p>
+for MinIO, Inc., covering amortization and depreciation, the 23100 to
+23200 deferred revenue reclass, the Avalara tax reconciliation, bank and
+Ramp card reconciliations, and locking and closing the period. If India
+and Singapore results come into NetSuite, please include consolidation:
+consolidated exchange rates, the CTA and intercompany elimination. The
+expected result should be a TB, P&amp;L and balance sheet for MinIO to
+review.</p>
 </blockquote>
 <p><strong>Note 12 · R4 · Confirm · Medium · Open</strong> (R2R-16)</p>
 <blockquote>
@@ -606,14 +617,15 @@ each with Represents Subsidiary set.</p>
 <p><strong>P12 · R1-03 · Gap · Medium · Open</strong> (X-08)</p>
 <blockquote>
 <p><strong>Issue (test steps):</strong> The test covers setting up
-exchange rates only. MinIO’s INR and SGD subsidiaries also need
-month-end revaluation and consolidation, and nothing tests either. The
-expected result doesn’t say which currencies should update
+exchange rates only. India and Singapore are accounted for in a separate
+ERP, but if their results come into NetSuite for consolidated reporting,
+consolidated exchange rates and the cumulative translation adjustment
+need testing, and nothing tests them. The expected result doesn’t say
+which currencies should update automatically.</p>
+<p><strong>Ask:</strong> Please confirm how India and Singapore results
+reach NetSuite. If they do, please add steps for consolidated exchange
+rates and the CTA. Please also list the currencies that should update
 automatically.</p>
-<p><strong>Ask:</strong> Please add steps for revaluing open
-foreign-currency balances, consolidated exchange rates and the
-cumulative translation adjustment, and list the currencies that should
-update automatically.</p>
 </blockquote>
 </section>
 <section id="r2-intercompany-tab" class="level2">
@@ -643,16 +655,14 @@ transactions post.</p>
 and confirm the sandbox’s accounting periods follow the same calendar
 before any UAT transactions are entered.</p>
 </blockquote>
-<p><strong>P12 · R3-03 · Confirm · Medium · Open</strong> (R2R-01,
-R2R-17)</p>
+<p><strong>P12 · R3-03 · Fix · Low · Open</strong> (R2R-17)</p>
 <blockquote>
-<p><strong>Issue (test data, scenario):</strong> The year is set up as
-Australia’s, starting in July, but MinIO’s starts February 1. Tax
-reporting periods are needed only if India or Singapore GST is filed
-from NetSuite, and that hasn’t been confirmed.</p>
-<p><strong>Ask:</strong> Please change First Fiscal Month to February.
-Please confirm whether India GST and TDS and Singapore GST will be
-handled in NetSuite. If not, please mark this test N/A.</p>
+<p><strong>Issue (scenario, test data):</strong> Tax reporting periods
+are needed only if tax is filed from NetSuite. MinIO’s only tax in
+NetSuite is US sales tax through Avalara. India and Singapore tax is
+handled by their own accounting team in a separate ERP. The test also
+sets the year up as Australia’s, starting in July.</p>
+<p><strong>Ask:</strong> Please mark this test N/A.</p>
 </blockquote>
 <p><strong>P13 · R3-04 · Fix · Medium · Open</strong> (R2R-18)</p>
 <blockquote>
@@ -685,7 +695,7 @@ tested in production, but I10 is testing the BofA feed in the sandbox.
 R5-01 and R5-02 also largely repeat each other.</p>
 <p><strong>Ask:</strong> Please agree with us whether bank feeds are
 tested in the sandbox or in production, and merge R5-01 and R5-02 into
-one test per bank (BofA and JPMC).</p>
+one test per bank account connected to NetSuite.</p>
 </blockquote>
 <p><strong>P11 · R5-02 · Fix · Medium · Open</strong> (R2R-05)</p>
 <blockquote>
@@ -788,12 +798,11 @@ assets aren’t used.</p>
 <p><strong>P37 · R7-28 · Gap · Medium · Open</strong> (R2R-15)</p>
 <blockquote>
 <p><strong>Issue (test data, expected result):</strong> “Asset
-successfully depreciated” doesn’t say what the depreciation should be,
-and only a US asset is tested.</p>
+successfully depreciated” doesn’t say what the depreciation should
+be.</p>
 <p><strong>Ask:</strong> Please give the test asset’s cost, life, method
-and start date, and the accounts and period the journal should post to.
-Please also depreciate an India or Singapore asset in local
-currency.</p>
+and start date, and the accounts and period the journal should post
+to.</p>
 </blockquote>
 <p><strong>P50 · R7-41 · Gap · Medium · Open</strong> (R2R-12)</p>
 <blockquote>
@@ -827,8 +836,10 @@ NetSuite, and stops at the bill. Payment, and Ramp and NetSuite agreeing
 on what’s paid, aren’t tested. The sandbox is connected to a Ramp demo
 instance with stock transactions.</p>
 <p>Snippets go in column P (Comments) on the test’s row, in the AC
-Response column on Review Notes, or in a new row on Review Notes. Each
-one says what the issue is and what we’re asking SOA to do.</p>
+Response column on Review Notes, or in a new row on Review Notes. India
+and Singapore are accounted for in a separate ERP, so the comments cover
+MinIO, Inc. only. Each one says what the issue is and what we’re asking
+SOA to do.</p>
 <section id="review-notes-tab-1" class="level2">
 <h2>Review Notes tab</h2>
 <p>Replies for the <strong>AC Response</strong> column:</p>
@@ -889,10 +900,10 @@ be N/A</td>
 <p><strong>Reply to note 1 · Open</strong></p>
 <blockquote>
 <p>Agree, and this is the top priority. Please test each payment path:
-Ramp Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and
-BofA (out of scope per the Nov 10 email). Please also test that a bill
-paid in one system shows as paid in the other, including emergency bills
-entered in NetSuite, so nothing is paid twice.</p>
+Ramp Bill Pay, FISPAN-JPMC where it’s in scope (see our I9 comments),
+and BofA (out of scope per the Nov 10 email). Please also test that a
+bill paid in one system shows as paid in the other, including emergency
+bills entered in NetSuite, so nothing is paid twice.</p>
 </blockquote>
 <p><strong>Reply to note 2 · Open</strong></p>
 <blockquote>
@@ -901,8 +912,8 @@ the tax classification. The test should check that 1099 status syncs
 from Ramp, and that the 1099 report picks up the right vendors and
 amounts.</p>
 </blockquote>
-<p><strong>New rows</strong></p>
-<p>Add as notes 8 to 10, after note 7.</p>
+<p><strong>New row</strong></p>
+<p>Add as note 8, after note 7.</p>
 <table>
 <thead>
 <tr class="header">
@@ -915,35 +926,13 @@ amounts.</p>
 <tbody>
 <tr class="odd">
 <td><strong>8</strong></td>
-<td>P1 (new)</td>
-<td>Gap</td>
-<td>Snippet P2P-03 below</td>
-</tr>
-<tr class="even">
-<td><strong>9</strong></td>
 <td>P2 (new)</td>
 <td>Gap</td>
 <td>Snippet P2P-06 below</td>
 </tr>
-<tr class="odd">
-<td><strong>10</strong></td>
-<td>P2 (new)</td>
-<td>Gap</td>
-<td>Snippet P2P-07 below</td>
-</tr>
 </tbody>
 </table>
-<p><strong>Note 8 · P1 (new) · Gap · Medium · Open</strong> (P2P-03)</p>
-<blockquote>
-<p><strong>Issue:</strong> Every vendor in the vendor load is under
-MinIO, Inc., but FISPAN pays India and Singapore vendors from those
-subsidiaries (I9-06, I9-07). No test shows how a vendor for MinIO Pvt.
-Ltd. or MinIO Singapore Pte. Ltd. is set up.</p>
-<p><strong>Ask:</strong> Please add a vendor test for each of the two
-subsidiaries, showing where the vendor is created (a Ramp entity or
-NetSuite) and that it has the right subsidiary and currency.</p>
-</blockquote>
-<p><strong>Note 9 · P2 (new) · Gap · Medium · Open</strong> (P2P-06)</p>
+<p><strong>Note 8 · P2 (new) · Gap · Medium · Open</strong> (P2P-06)</p>
 <blockquote>
 <p><strong>Issue:</strong> Nothing tests that a bill can’t be entered
 twice. With an emergency bill process in NetSuite alongside Ramp, the
@@ -952,17 +941,6 @@ same invoice could come in both ways.</p>
 reference number entered twice in NetSuite (duplicate number warning),
 and an emergency bill entered in NetSuite that later also comes through
 Ramp.</p>
-</blockquote>
-<p><strong>Note 10 · P2 (new) · Gap · Medium · Open</strong>
-(P2P-07)</p>
-<blockquote>
-<p><strong>Issue:</strong> Every P2P test runs in MinIO, Inc. MinIO Pvt.
-Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD) also buy, and nothing
-tests their bills or foreign currency.</p>
-<p><strong>Ask:</strong> Please add a bill, a vendor credit and a
-payment in each of the two subsidiaries, including a bill paid at a
-different exchange rate, so the realized gain or loss can be
-checked.</p>
 </blockquote>
 </section>
 <section id="p1-vendors-tab" class="level2">
@@ -1437,6 +1415,9 @@ tests. The gaps are MinIO-specific: reseller and international tax,
 India and Singapore, which system pays a bill, and portal revenue.
 Testing has started: I7-01 and I10-01 pass, and I10-02 fails (see
 X-11).</p>
+<p>India and Singapore are accounted for in a separate ERP. INT-08,
+INT-12, INT-16, INT-20 and INT-27 assume their transactions run through
+NetSuite, and will be revised when this workbook is converted.</p>
 <section id="i7-avalara-tab" class="level2">
 <h2>I7 Avalara tab</h2>
 <p><strong>INT-01 · I7-03 · Fix · Medium · Open</strong></p>

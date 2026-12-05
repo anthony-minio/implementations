@@ -4,6 +4,8 @@
 
 This is the strongest of the five workbooks: each tab has connectivity, configuration, positive, negative and reconciliation tests. The gaps are MinIO-specific: reseller and international tax, India and Singapore, which system pays a bill, and portal revenue. Testing has started: I7-01 and I10-01 pass, and I10-02 fails (see X-11).
 
+India and Singapore are accounted for in a separate ERP. INT-08, INT-12, INT-16, INT-20 and INT-27 assume their transactions run through NetSuite, and will be revised when this workbook is converted.
+
 ## I7 Avalara tab
 
 **INT-01 · I7-03 · Fix · Medium · Open**

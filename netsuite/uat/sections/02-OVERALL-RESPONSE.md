@@ -11,7 +11,7 @@ Send by email or Teams when we start posting comments, or paste on the Summary t
 > 3. Please name the segregation of duties role each test runs under. Several tests still name Administrator or roles from other templates. Please also add negative tests that show the restrictions hold.
 > 4. Some steps come from other clients' templates: an Australian fiscal year and BAS report, UK and warehouse roles, inventory items. Please check each workbook against MinIO's design.
 > 5. Please make the expected results specific: the accounts each transaction should hit, from MinIO's chart of accounts.
-> 6. Please cover all three subsidiaries, including FX revaluation.
+> 6. MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. are accounted for in a separate ERP. Please confirm how their results reach NetSuite for consolidation, and test that rather than their day-to-day transactions.
 > 7. Purchase requests, POs, vendor bills and card purchases come from Ramp. Hotels and flights, and possibly rental cars and trains, come from Navan. The only NetSuite-only path is an emergency vendor bill process. Please align the P2P tests to this.
 
 ## Points across all workbooks
@@ -52,11 +52,11 @@ UAT uses test data, and SOA will share the cutover plan for opening balances and
 >
 > **Ask:** Please state the accounts each key transaction should hit, using MinIO's chart of accounts. For example, a license invoice debits A/R and credits 23100 Deferred Revenue - ST, and revenue moves to 41100 when recognized.
 
-**X-07 · All workbooks · Gap · Medium · Open**
+**X-07 · All workbooks · Confirm · Medium · Open**
 
-> **Issue:** Most tests don't name a subsidiary, so in practice everything will be tested in MinIO, Inc., and MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. won't be tested.
+> **Issue:** MinIO Pvt. Ltd. and MinIO Singapore Pte. Ltd. are accounted for by a separate team in a separate ERP. Several integration tests (FISPAN, Navan, Rippling, Carta) assume their transactions run through NetSuite, and nothing shows how their results reach NetSuite for consolidated reporting.
 >
-> **Ask:** Please name the subsidiary on each test. Please also run P2P, period close, FX revaluation, Navan and bank reconciliation at least once in MinIO Pvt. Ltd. and once in MinIO Singapore Pte. Ltd.
+> **Ask:** Please confirm how India and Singapore results come into NetSuite, for example a monthly trial balance import, and add a test for it, including consolidated exchange rates and the CTA. Please keep transaction tests to MinIO, Inc. unless a process is confirmed to run in NetSuite for the other two.
 
 **X-08 · Record to Report, R1-03 · Gap · Medium · Open**
 

@@ -4,7 +4,7 @@
 
 MinIO's path is Ramp for purchase requests, POs, vendor bills and card purchases, and Navan for hotels and flights (and possibly rental cars and trains). NetSuite is used on its own only for an emergency vendor bill process. The workbook tests most steps in both Ramp and NetSuite, and stops at the bill. Payment, and Ramp and NetSuite agreeing on what's paid, aren't tested. The sandbox is connected to a Ramp demo instance with stock transactions.
 
-Snippets go in column P (Comments) on the test's row, in the AC Response column on Review Notes, or in a new row on Review Notes. Each one says what the issue is and what we're asking SOA to do.
+Snippets go in column P (Comments) on the test's row, in the AC Response column on Review Notes, or in a new row on Review Notes. India and Singapore are accounted for in a separate ERP, so the comments cover MinIO, Inc. only. Each one says what the issue is and what we're asking SOA to do.
 
 ## Review Notes tab
 
@@ -22,39 +22,25 @@ Replies for the **AC Response** column:
 
 **Reply to note 1 · Open**
 
-> Agree, and this is the top priority. Please test each payment path: Ramp Bill Pay for US vendors, FISPAN-JPMC for India and Singapore, and BofA (out of scope per the Nov 10 email). Please also test that a bill paid in one system shows as paid in the other, including emergency bills entered in NetSuite, so nothing is paid twice.
+> Agree, and this is the top priority. Please test each payment path: Ramp Bill Pay, FISPAN-JPMC where it's in scope (see our I9 comments), and BofA (out of scope per the Nov 10 email). Please also test that a bill paid in one system shows as paid in the other, including emergency bills entered in NetSuite, so nothing is paid twice.
 
 **Reply to note 2 · Open**
 
 > Agree. The vendor load set 1099 Eligible from Sage, and Ramp holds the tax classification. The test should check that 1099 status syncs from Ramp, and that the 1099 report picks up the right vendors and amounts.
 
-**New rows**
+**New row**
 
-Add as notes 8 to 10, after note 7.
+Add as note 8, after note 7.
 
 | **#** | **Test ID / Area** | **Type** | **Observation** |
 |---|---|---|---|
-| **8** | P1 (new) | Gap | Snippet P2P-03 below |
-| **9** | P2 (new) | Gap | Snippet P2P-06 below |
-| **10** | P2 (new) | Gap | Snippet P2P-07 below |
+| **8** | P2 (new) | Gap | Snippet P2P-06 below |
 
-**Note 8 · P1 (new) · Gap · Medium · Open** (P2P-03)
-
-> **Issue:** Every vendor in the vendor load is under MinIO, Inc., but FISPAN pays India and Singapore vendors from those subsidiaries (I9-06, I9-07). No test shows how a vendor for MinIO Pvt. Ltd. or MinIO Singapore Pte. Ltd. is set up.
->
-> **Ask:** Please add a vendor test for each of the two subsidiaries, showing where the vendor is created (a Ramp entity or NetSuite) and that it has the right subsidiary and currency.
-
-**Note 9 · P2 (new) · Gap · Medium · Open** (P2P-06)
+**Note 8 · P2 (new) · Gap · Medium · Open** (P2P-06)
 
 > **Issue:** Nothing tests that a bill can't be entered twice. With an emergency bill process in NetSuite alongside Ramp, the same invoice could come in both ways.
 >
 > **Ask:** Please add two tests: the same vendor and reference number entered twice in NetSuite (duplicate number warning), and an emergency bill entered in NetSuite that later also comes through Ramp.
-
-**Note 10 · P2 (new) · Gap · Medium · Open** (P2P-07)
-
-> **Issue:** Every P2P test runs in MinIO, Inc. MinIO Pvt. Ltd. (INR) and MinIO Singapore Pte. Ltd. (SGD) also buy, and nothing tests their bills or foreign currency.
->
-> **Ask:** Please add a bill, a vendor credit and a payment in each of the two subsidiaries, including a bill paid at a different exchange rate, so the realized gain or loss can be checked.
 
 ## P1 Vendors tab
 

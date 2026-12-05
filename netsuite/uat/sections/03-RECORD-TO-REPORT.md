@@ -2,7 +2,7 @@
 
 `MinIO_Record_to_Report_Test_Scripts_UAT.xlsx`: 66 tests on seven tabs. SOA owner Danna Bandales, MinIO owner Anthony C.
 
-This workbook has the most template content from other clients. Fixed assets have 45 of the 66 tests, while MinIO's monthly close across three subsidiaries has one generic test. The fiscal year finding is the one that is hard to undo after go-live.
+This workbook has the most template content from other clients. Fixed assets have 45 of the 66 tests, while MinIO's monthly close has one generic test. The fiscal year finding is the one that is hard to undo after go-live.
 
 Snippets go in column P (Comments) on the test's row, or in a new row on Review Notes. Each one says what the issue is and what we're asking SOA to do.
 
@@ -35,9 +35,9 @@ Add as notes 11 to 13, after note 10. The reply text you placed below the table 
 
 **Note 11 · R3 (new) · Gap · High · Open** (R2R-03)
 
-> **Issue:** R3 tests the mechanics of closing a period, but nothing tests MinIO's actual month-end close across three subsidiaries, including the deferred revenue reclass, FX revaluation, intercompany elimination and consolidation.
+> **Issue:** R3 tests the mechanics of closing a period, but nothing tests MinIO's actual month-end close, including the deferred revenue reclass and consolidation.
 >
-> **Ask:** Please add a mock month-end close of one period across all three subsidiaries, covering amortization and depreciation, the 23100 to 23200 deferred revenue reclass, FX revaluation, intercompany elimination, consolidated exchange rates and the CTA, the Avalara tax reconciliation, bank and Ramp card reconciliations, and locking and closing the period. The expected result should be a consolidated TB, P&L and balance sheet for MinIO to review.
+> **Ask:** Please add a mock month-end close of one period for MinIO, Inc., covering amortization and depreciation, the 23100 to 23200 deferred revenue reclass, the Avalara tax reconciliation, bank and Ramp card reconciliations, and locking and closing the period. If India and Singapore results come into NetSuite, please include consolidation: consolidated exchange rates, the CTA and intercompany elimination. The expected result should be a TB, P&L and balance sheet for MinIO to review.
 
 **Note 12 · R4 · Confirm · Medium · Open** (R2R-16)
 
@@ -69,9 +69,9 @@ Check before posting: confirm the fiscal year with Finance.
 
 **P12 · R1-03 · Gap · Medium · Open** (X-08)
 
-> **Issue (test steps):** The test covers setting up exchange rates only. MinIO's INR and SGD subsidiaries also need month-end revaluation and consolidation, and nothing tests either. The expected result doesn't say which currencies should update automatically.
+> **Issue (test steps):** The test covers setting up exchange rates only. India and Singapore are accounted for in a separate ERP, but if their results come into NetSuite for consolidated reporting, consolidated exchange rates and the cumulative translation adjustment need testing, and nothing tests them. The expected result doesn't say which currencies should update automatically.
 >
-> **Ask:** Please add steps for revaluing open foreign-currency balances, consolidated exchange rates and the cumulative translation adjustment, and list the currencies that should update automatically.
+> **Ask:** Please confirm how India and Singapore results reach NetSuite. If they do, please add steps for consolidated exchange rates and the CTA. Please also list the currencies that should update automatically.
 
 ## R2 Intercompany tab
 
@@ -93,11 +93,11 @@ Check before posting: confirm the fiscal year with Finance.
 >
 > **Ask:** Please change First Fiscal Month to February, and confirm the sandbox's accounting periods follow the same calendar before any UAT transactions are entered.
 
-**P12 · R3-03 · Confirm · Medium · Open** (R2R-01, R2R-17)
+**P12 · R3-03 · Fix · Low · Open** (R2R-17)
 
-> **Issue (test data, scenario):** The year is set up as Australia's, starting in July, but MinIO's starts February 1. Tax reporting periods are needed only if India or Singapore GST is filed from NetSuite, and that hasn't been confirmed.
+> **Issue (scenario, test data):** Tax reporting periods are needed only if tax is filed from NetSuite. MinIO's only tax in NetSuite is US sales tax through Avalara. India and Singapore tax is handled by their own accounting team in a separate ERP. The test also sets the year up as Australia's, starting in July.
 >
-> **Ask:** Please change First Fiscal Month to February. Please confirm whether India GST and TDS and Singapore GST will be handled in NetSuite. If not, please mark this test N/A.
+> **Ask:** Please mark this test N/A.
 
 **P13 · R3-04 · Fix · Medium · Open** (R2R-18)
 
@@ -121,7 +121,7 @@ Nothing to paste here. Covered by Review Notes note 12.
 
 > **Issue (scenario):** This says bank feeds must be tested in production, but I10 is testing the BofA feed in the sandbox. R5-01 and R5-02 also largely repeat each other.
 >
-> **Ask:** Please agree with us whether bank feeds are tested in the sandbox or in production, and merge R5-01 and R5-02 into one test per bank (BofA and JPMC).
+> **Ask:** Please agree with us whether bank feeds are tested in the sandbox or in production, and merge R5-01 and R5-02 into one test per bank account connected to NetSuite.
 
 **P11 · R5-02 · Fix · Medium · Open** (R2R-05)
 
@@ -185,9 +185,9 @@ The tab-wide point is Review Notes note 13. Points on single tests:
 
 **P37 · R7-28 · Gap · Medium · Open** (R2R-15)
 
-> **Issue (test data, expected result):** "Asset successfully depreciated" doesn't say what the depreciation should be, and only a US asset is tested.
+> **Issue (test data, expected result):** "Asset successfully depreciated" doesn't say what the depreciation should be.
 >
-> **Ask:** Please give the test asset's cost, life, method and start date, and the accounts and period the journal should post to. Please also depreciate an India or Singapore asset in local currency.
+> **Ask:** Please give the test asset's cost, life, method and start date, and the accounts and period the journal should post to.
 
 **P50 · R7-41 · Gap · Medium · Open** (R2R-12)
 
