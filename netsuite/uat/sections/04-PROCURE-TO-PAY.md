@@ -102,9 +102,9 @@ Add as note 8, after note 7.
 
 **P17 · P2-08 · Fix · High · Open** (P2P-05)
 
-> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Nothing shows the bill reaching Ramp, so it could be paid twice.
+> **Issue (scenario, test steps):** NetSuite-only bills are meant only for the emergency process, but the test reads as a normal way to enter bills. Step 3 uses Ramp navigation (Bill Pay > Bills > For Approval) in a NetSuite test. Bills sync from Ramp to NetSuite, not the other way, so Ramp won't know about an emergency bill. It could be paid again from Ramp, and if it's then entered in Ramp, it would sync back as a second bill.
 >
-> **Ask:** Please make this the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits, and that the person who entered the bill can't approve it. Please also show how the bill and its payment are reflected in Ramp.
+> **Ask:** Please make this the emergency vendor bill test: who may use the process and when, the NetSuite approval steps and limits, and that the person who entered the bill can't approve it. Please also say how an emergency bill is paid, and how it's kept from being paid or entered again through Ramp.
 
 **P18 · P2-09 · Fix · Medium · Open** (X-06, P2P-09)
 
