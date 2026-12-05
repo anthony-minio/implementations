@@ -38,9 +38,9 @@ Add as note 8, after note 7.
 
 **Note 8 · P2 (new) · Gap · Medium · Open** (P2P-06)
 
-> **Issue:** Nothing tests that a bill can't be entered twice. With an emergency bill process in NetSuite alongside Ramp, the same invoice could come in both ways.
+> **Issue:** Nothing tests that the same invoice can't be recorded twice. With the emergency bill process alongside Ramp, it could come in both ways. As we understand it, NetSuite's Duplicate Number Warnings only warns a user entering a bill on screen, so it wouldn't stop a bill synced from Ramp that duplicates an emergency bill entered earlier.
 >
-> **Ask:** Please add two tests: the same vendor and reference number entered twice in NetSuite (duplicate number warning), and an emergency bill entered in NetSuite that later also comes through Ramp.
+> **Ask:** Please test the warning: the same vendor and reference number entered twice in NetSuite, including an emergency bill entered after the same invoice came through Ramp. Please also say how the reverse case is caught, for example a saved search of bills with the same vendor and reference number, reviewed as part of the emergency process.
 
 ## P1 Vendors tab
 
