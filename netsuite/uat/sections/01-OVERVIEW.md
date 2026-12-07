@@ -29,8 +29,8 @@
 | **[Overall response](#overall-response)** | 195 | Issue and Ask format |
 | **[Record to Report](#record-to-report)** | 66 | Issue and Ask, with cells. First meeting |
 | **[Procure to Pay](#procure-to-pay)** | 13 | Issue and Ask, with cells. Second meeting |
+| **[Order to Cash](#order-to-cash)** | 15 | Issue and Ask, with cells. Third meeting |
 | **[Design to Build](#design-to-build)** | 7 | Not yet converted |
-| **[Order to Cash](#order-to-cash)** | 15 | Not yet converted |
 | **[Integration Sandbox](#integration-sandbox)** | 94 | Not yet converted |
 
 The order follows the UAT meetings. [TBC: order of the remaining meetings]

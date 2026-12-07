@@ -75,7 +75,7 @@ blockquote button.copy.snip { position: absolute; top: .5rem; right: .5rem; back
     <p class="doc-sub">Walkthrough of our findings, with snippets to
 paste into SharePoint</p>
     <div class="doc-meta">
-      <span>Draft · updated 2026-12-05</span>
+      <span>Draft · updated 2026-12-07</span>
       <button type="button" class="copy" id="copy-all">Copy whole document</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -186,13 +186,13 @@ Report</a></strong></td>
 <td>Issue and Ask, with cells. Second meeting</td>
 </tr>
 <tr class="even">
-<td><strong><a href="#design-to-build">Design to Build</a></strong></td>
-<td>7</td>
-<td>Not yet converted</td>
-</tr>
-<tr class="odd">
 <td><strong><a href="#order-to-cash">Order to Cash</a></strong></td>
 <td>15</td>
+<td>Issue and Ask, with cells. Third meeting</td>
+</tr>
+<tr class="odd">
+<td><strong><a href="#design-to-build">Design to Build</a></strong></td>
+<td>7</td>
 <td>Not yet converted</td>
 </tr>
 <tr class="even">
@@ -1134,6 +1134,362 @@ produce from NetSuite.</p>
 </blockquote>
 </section>
 </section>
+<section id="order-to-cash" class="level1">
+<h1>Order to Cash</h1>
+<p><code>MinIO_Order_to_Cash_Test_Scripts_UAT.xlsx</code>: 15 tests on
+two tabs. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
+<p>The tests follow a generic sale. They don’t cover how MinIO sells and
+earns revenue: resellers, multi-year and ramp deals, revenue starting
+when the license key is delivered, renewals and amendments, and the
+invoice customers see. All customers are under MinIO, Inc.; India and
+Singapore are accounted for in a separate ERP.</p>
+<p>Several comments rely on MinIO’s draft revenue policy
+(<code>ad-hoc/ming/revenue-policy</code>, last updated 2026-10-16):
+license revenue at license key delivery, support recognized over the
+term, Chargebee sales recognized in full at key delivery, and SOA
+billing the reseller while tracking the end customer. The license and
+support split was still open with Ming at that date.</p>
+<p>Snippets go in column P (Comments) on the test’s row, in the AC
+Response column on Review Notes, or in a new row on Review Notes. Each
+one says what the issue is and what we’re asking SOA to do.</p>
+<section id="review-notes-tab-2" class="level2">
+<h2>Review Notes tab</h2>
+<p>Replies for the <strong>AC Response</strong> column:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Note</strong></th>
+<th><strong>SOA note</strong></th>
+<th><strong>Reply</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>O2-07 has no expected result</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>O2-11 has no expected result</td>
+<td>Agree</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Fulfillment role; N/A if no physical items</td>
+<td>Snippet below</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Amortization belongs in R2R</td>
+<td>Agree</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Revenue allocation (ARM) missing</td>
+<td>Snippet below</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Intercompany invoice and bill pairing</td>
+<td>Not needed: India and Singapore are accounted for in a separate ERP.
+See our R2R comment on R2-01</td>
+</tr>
+<tr class="odd">
+<td><strong>7</strong></td>
+<td>Tax is tested in I7</td>
+<td>Agree</td>
+</tr>
+<tr class="even">
+<td><strong>8</strong></td>
+<td>Reset O1-01 to Not Run</td>
+<td>Agree</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reply to note 3 · Open</strong></p>
+<blockquote>
+<p>Please don’t set O2-03 and O2-04 N/A yet. MinIO doesn’t ship goods,
+but a fulfillment may be how license key delivery is recorded, and
+license revenue starts at key delivery. Once the license delivery
+trigger is decided, these become key tests, run by the role that issues
+license keys, or N/A.</p>
+</blockquote>
+<p><strong>Reply to note 5 · Open</strong></p>
+<p>Check before posting: confirm with Ming that the license and support
+split is settled.</p>
+<blockquote>
+<p>Agree, and this is the highest priority in the workbook. The revenue
+tests should follow MinIO’s revenue policy: license recognized at
+license key delivery and support over the term, with the license and
+support split as Ming confirms it. Please cover a multi-year deal, a
+ramp deal, a renewal, an upsell, a cancellation and a Chargebee sale
+(new notes 10 to 14).</p>
+</blockquote>
+<p><strong>New rows</strong></p>
+<p>Add as notes 9 to 14, after note 8.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Test ID / Area</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Observation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>9</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-03 below</td>
+</tr>
+<tr class="even">
+<td><strong>10</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-04 below</td>
+</tr>
+<tr class="odd">
+<td><strong>11</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-06 below</td>
+</tr>
+<tr class="even">
+<td><strong>12</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-10 below</td>
+</tr>
+<tr class="odd">
+<td><strong>13</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-08 below</td>
+</tr>
+<tr class="even">
+<td><strong>14</strong></td>
+<td>O2 (new)</td>
+<td>Gap</td>
+<td>Snippet O2C-12 below</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note 9 · O2 (new) · Gap · High · Open</strong> (O2C-03)</p>
+<blockquote>
+<p><strong>Issue:</strong> The tests cover direct sales only. 205 Sage
+customers are billed to a reseller, such as Insight, and SOA’s design
+bills the reseller while tracking the end customer. Nothing tests that
+flow. Marketplace sales aren’t tested either.</p>
+<p><strong>Ask:</strong> Please add a reseller-billed order from sales
+order to payment, showing the reseller as the billed customer and the
+end customer on the order and invoice, the invoice going to the
+reseller’s invoice email, the reseller’s resale exemption in Avalara,
+and the reseller margin discount. Please add a marketplace sale once
+MinIO confirms how marketplace sales are billed.</p>
+</blockquote>
+<p><strong>Note 10 · O2 (new) · Gap · High · Open</strong> (O2C-04)</p>
+<blockquote>
+<p><strong>Issue:</strong> Nothing tests a multi-year deal. MinIO sells
+multi-year licenses with support, billed annually, and ramp deals with
+capacity increases in later years. The revenue policy treats a ramp deal
+as one license delivered at the start, so all years have to be on the
+first order.</p>
+<p><strong>Ask:</strong> Please add a 3-year license and support deal
+billed annually in advance: the first invoice and its deferred revenue,
+the period-end reclass from 23100 Deferred Revenue - ST to 23200
+Deferred Revenue - LT, and the year-2 invoice. Please add a ramp deal
+with all years on one order, checking the license is recognized at the
+start and billed by year. Please also confirm whether separate billed
+and unbilled deferred revenue accounts are needed.</p>
+</blockquote>
+<p><strong>Note 11 · O2 (new) · Gap · High · Open</strong> (O2C-06)</p>
+<blockquote>
+<p><strong>Issue:</strong> License revenue starts when the license key
+is delivered. Keys are issued by hand, and the delivery date is recorded
+in Subnet. Nothing tests that NetSuite starts license revenue on that
+date rather than the order date.</p>
+<p><strong>Ask:</strong> Please add a test for the license delivery
+trigger once it’s decided (a fulfillment, a custom revenue event, or a
+start date on the order line), showing license revenue starting on the
+key delivery date.</p>
+</blockquote>
+<p><strong>Note 12 · O2 (new) · Gap · High · Open</strong> (O2C-10)</p>
+<blockquote>
+<p><strong>Issue:</strong> Nothing tests renewals or mid-term changes.
+In Salesforce, renewals are separate opportunities and upsells are
+amendments that send only the added lines. SOA is weighing two ways to
+book an upsell in NetSuite: an add-on with a catch-up, or
+cancel-and-replace.</p>
+<p><strong>Ask:</strong> Please add a renewal, a mid-term capacity
+upsell co-termed to the existing end date, a plan upgrade (Enterprise
+Lite to Enterprise), and a cancellation with a credit. Each should check
+billing and revenue, using the upsell method MinIO and SOA agree.</p>
+</blockquote>
+<p><strong>Note 13 · O2 (new) · Gap · Medium · Open</strong>
+(O2C-08)</p>
+<blockquote>
+<p><strong>Issue:</strong> P2P and R2R test PDF outputs, but O2C
+doesn’t, and the invoice is the document customers see.</p>
+<p><strong>Ask:</strong> Please add a test of the invoice PDF and email:
+MinIO, Inc. name and address, remit-to bank details, customer PO number,
+terms and due date, tax by line, the end customer on reseller invoices,
+and delivery to the customer’s or reseller’s invoice email.</p>
+</blockquote>
+<p><strong>Note 14 · O2 (new) · Gap · Medium · Open</strong>
+(O2C-12)</p>
+<blockquote>
+<p><strong>Issue:</strong> Portal sales through Chargebee are tested
+only in I13. MinIO’s revenue policy recognizes them in full at license
+key delivery, since no support is included, which differs from every
+other sale.</p>
+<p><strong>Ask:</strong> Please cross-reference I13 here so the O2C
+sign-off covers the portal channel, and make sure a Chargebee sale
+doesn’t split out support or defer revenue.</p>
+</blockquote>
+</section>
+<section id="o1-customers-tab" class="level2">
+<h2>O1 Customers tab</h2>
+<p><strong>P10 · O1-01 · Fix · Medium · Open</strong> (O2C-01,
+O2C-02)</p>
+<blockquote>
+<p><strong>Issue (test steps, expected result):</strong> Step 2 says to
+pick the subsidiary with the most transactions, but every MinIO customer
+is under MinIO, Inc. The steps leave out fields from the customer load:
+Subnet ID, Salesforce Account ID, Sage Customer ID, invoice email and
+the reseller billing fields. Step 3 adds extra currencies, though almost
+every customer is billed in USD. “Customer is successfully Saved”
+doesn’t check anything.</p>
+<p><strong>Ask:</strong> Please use MinIO, Inc. and add those fields,
+with Status CUSTOMER-Closed Won and the agreed categories and terms.
+Please drop the extra currencies unless MinIO will invoice in another
+currency (we’ll confirm). Please also check that a second customer with
+the same name or email is flagged, and say how a duplicate Subnet ID
+would be caught.</p>
+</blockquote>
+</section>
+<section id="o2-order-to-cash-tab" class="level2">
+<h2>O2 Order to Cash tab</h2>
+<p><strong>P10 · O2-01 · Fix · Low · Open</strong> (O2C-04)</p>
+<blockquote>
+<p><strong>Issue (test data):</strong> The test creates one schedule
+called “Annual (or any preferred name)”, so it doesn’t check the
+schedules MinIO will use.</p>
+<p><strong>Ask:</strong> Please create and name the billing schedules
+MinIO needs, at least annual in advance for multi-year deals, and use
+them in note 10.</p>
+</blockquote>
+<p><strong>P11 · O2-02 · Fix · Medium · Open</strong> (O2C-05)</p>
+<blockquote>
+<p><strong>Issue (test data, expected result):</strong> The steps leave
+key values to the tester (“select the order type”, “enter the pro-rated
+amount”), and start and end dates are optional, though they drive
+support revenue. Salesforce IDs are typed by hand. “Transaction
+successfully Saved” doesn’t check anything.</p>
+<p><strong>Ask:</strong> Please give the test data (customer, items,
+quantities, prices, dates and billing schedule), and make start and end
+dates required on support lines. Please confirm whether sales orders
+will be entered by hand or created from Salesforce. The expected result
+should list the accounts each line should hit.</p>
+</blockquote>
+<p><strong>P12 · O2-03 · Confirm · Medium · Open</strong> (reply to note
+3)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> The test uses an Inventory Manager
+role and a location, as if shipping goods. MinIO ships nothing physical,
+but a fulfillment may be how license key delivery is recorded.</p>
+<p><strong>Ask:</strong> Please hold this test until the license
+delivery trigger is decided. If fulfillment is used, please run it with
+the role that issues license keys and check that license revenue starts
+on the fulfillment date. If not, please mark it N/A.</p>
+</blockquote>
+<p><strong>P13 · O2-04 · Confirm · Medium · Open</strong> (reply to note
+3)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Same as O2-03.</p>
+<p><strong>Ask:</strong> Please treat this test the same way as
+O2-03.</p>
+</blockquote>
+<p><strong>P14 · O2-05 · Fix · Medium · Open</strong> (X-06)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Correct GL entries have
+been created” doesn’t say what correct is.</p>
+<p><strong>Ask:</strong> Please state the expected entries: A/R debited,
+revenue deferred to 23100 Deferred Revenue - ST (the deferred revenue
+account on MinIO’s items), and sales tax payable per Avalara.</p>
+</blockquote>
+<p><strong>P15 · O2-06 · Confirm · Medium · Open</strong> (O2C-13)</p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> Billing Operations is a separate
+NetSuite feature, and Oracle’s help describes it alongside billing
+accounts and rating runs. It doesn’t say whether it works on ordinary
+sales orders with billing schedules. SuiteBilling has been deferred to a
+possible phase II. Oracle documents Bill Sales Orders as the way to
+invoice orders with billing schedules.</p>
+<p><strong>Ask:</strong> Please confirm Billing Operations is enabled
+and invoices MinIO’s sales orders without SuiteBilling. If not, please
+replace O2-06 and O2-07 with Bill Sales Orders.</p>
+</blockquote>
+<p><strong>P16 · O2-07 · Fix · Medium · Open</strong> (O2C-13)</p>
+<blockquote>
+<p><strong>Issue (scenario, expected result):</strong> Same question as
+O2-06, and the expected result is still blank (Review Note 1).</p>
+<p><strong>Ask:</strong> Please confirm as for O2-06, and add the
+expected result: invoices created on schedule, with the accounts each
+should hit.</p>
+</blockquote>
+<p><strong>P17 · O2-08 · Confirm · Low · Open</strong></p>
+<blockquote>
+<p><strong>Issue (scenario):</strong> The test creates an invoice
+without a sales order, but doesn’t say when MinIO would do that.</p>
+<p><strong>Ask:</strong> Please name the case MinIO will use standalone
+invoices for, for example a one-off fee, and give its test data and
+expected accounts. If every sale goes through a sales order, please mark
+this test N/A.</p>
+</blockquote>
+<p><strong>P18 · O2-09 · Fix · Medium · Open</strong> (O2C-07)</p>
+<blockquote>
+<p><strong>Issue (test steps):</strong> Step 4 says the A/R Account
+defaults to “Cash Account 10020 - BoA (operating) #5336”. The A/R
+Account should be A/R; the deposit goes to Undeposited Funds or the
+bank. Only a single full payment is tested.</p>
+<p><strong>Ask:</strong> Please correct step 4, and add a payment
+applied to several invoices, an international wire short-paid by bank
+fees, and an overpayment left as an unapplied credit.</p>
+</blockquote>
+<p><strong>P19 · O2-10 · Fix · Medium · Open</strong> (O2C-09)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Transaction successfully
+Saved” doesn’t check the tax or revenue effect of the credit. The steps
+ask for a location without saying which.</p>
+<p><strong>Ask:</strong> Please check that the credit reverses the tax
+(with a return document in Avalara, I7-08) and the deferred revenue or
+revenue for the credited line, and name the location to use.</p>
+</blockquote>
+<p><strong>P20 · O2-11 · Fix · Medium · Open</strong> (O2C-09)</p>
+<blockquote>
+<p><strong>Issue (test steps, expected result):</strong> The refund
+doesn’t name the bank account it’s paid from, and the expected result is
+blank (Review Note 2).</p>
+<p><strong>Ask:</strong> Please name the bank account, and add the
+expected entries to A/R and the bank.</p>
+</blockquote>
+<p><strong>P21 · O2-12 · Fix · Low · Open</strong> (O2C-11)</p>
+<blockquote>
+<p><strong>Issue (expected result):</strong> “Reports load successfully”
+doesn’t say which reports or what they should show.</p>
+<p><strong>Ask:</strong> Please name the reports and check each against
+the test transactions: A/R aging, customer statements, a deferred
+revenue roll-forward and revenue by class.</p>
+</blockquote>
+</section>
+</section>
 <section id="design-to-build" class="level1">
 <h1>Design to Build</h1>
 <p><code>MinIO_Design_to_Build_Test_Scripts_UAT.xlsx</code>: 7 tests on
@@ -1142,7 +1498,7 @@ one tab. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
 loaded, or the settings MinIO’s revenue depends on: the deferred revenue
 account, class, revenue recognition rules and the license fulfillment
 setting.</p>
-<section id="review-notes-tab-2" class="level2">
+<section id="review-notes-tab-3" class="level2">
 <h2>Review Notes tab</h2>
 <table>
 <colgroup>
@@ -1271,201 +1627,6 @@ portal design is decided (see I13).</p>
 Non-inventory Item for Sale. Will MinIO use Service items, for example
 for Professional Services SKUs? If not, please mark D1-02 N/A.</p>
 </blockquote>
-</section>
-</section>
-<section id="order-to-cash" class="level1">
-<h1>Order to Cash</h1>
-<p><code>MinIO_Order_to_Cash_Test_Scripts_UAT.xlsx</code>: 15 tests on
-two tabs. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
-<p>The tests follow a generic sale. They don’t cover how MinIO sells and
-earns revenue: resellers, multi-year deals billed annually, revenue
-starting when the license key is issued, renewals, and the invoice
-customers see.</p>
-<section id="review-notes-tab-3" class="level2">
-<h2>Review Notes tab</h2>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>SOA note</strong></th>
-<th><strong>Our reply</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>1</strong></td>
-<td>O2-07 has no expected result</td>
-<td>Agree</td>
-</tr>
-<tr class="even">
-<td><strong>2</strong></td>
-<td>O2-11 has no expected result</td>
-<td>Agree</td>
-</tr>
-<tr class="odd">
-<td><strong>3</strong></td>
-<td>Fulfillment role; N/A if no physical items</td>
-<td>Partly agree. Snippet below</td>
-</tr>
-<tr class="even">
-<td><strong>4</strong></td>
-<td>Amortization belongs in R2R</td>
-<td>Agree</td>
-</tr>
-<tr class="odd">
-<td><strong>5</strong></td>
-<td>Revenue allocation (ARM) missing</td>
-<td>Agree, top priority. Snippet below</td>
-</tr>
-<tr class="even">
-<td><strong>6</strong></td>
-<td>Intercompany invoice and bill pairing</td>
-<td>Agree, if MinIO bills between entities</td>
-</tr>
-<tr class="odd">
-<td><strong>7</strong></td>
-<td>Tax is tested in I7</td>
-<td>Agree</td>
-</tr>
-<tr class="even">
-<td><strong>8</strong></td>
-<td>Reset O1-01 to Not Run</td>
-<td>Agree</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Reply to note 3</strong></p>
-<blockquote>
-<p>Please don’t set these N/A yet. MinIO doesn’t ship goods, but a
-fulfillment may be how license delivery is recorded. If that option is
-chosen, O2-03 and O2-04 become key tests, run by the role that issues
-license keys.</p>
-</blockquote>
-<p><strong>Reply to note 5</strong></p>
-<blockquote>
-<p>Agree. This is the highest priority in the workbook. Please include a
-multi-year license and support deal billed annually, revenue starting on
-the license key issue date, a renewal, a co-termed upsell and a
-cancellation.</p>
-</blockquote>
-</section>
-<section id="o1-customers-tab" class="level2">
-<h2>O1 Customers tab</h2>
-<p><strong>O2C-01 · O1-01 · Fix · Medium · Open</strong></p>
-<blockquote>
-<p>Please line up O1-01 with the customer design we loaded:</p>
-<ul>
-<li>subsidiary MinIO, Inc. for every customer, rather than “the
-subsidiary with the most transactions”;</li>
-<li>Status CUSTOMER-Closed Won;</li>
-<li>the agreed categories and terms;</li>
-<li>Subnet ID, Salesforce Account ID (18-character), Sage Customer ID,
-invoice email and the reseller billing fields.</li>
-</ul>
-<p>Please also test that a second customer with the same Subnet ID, name
-or email is caught.</p>
-</blockquote>
-<p><strong>O2C-02 · O1-01 · Confirm · Low · Open</strong></p>
-<blockquote>
-<p>Step 3 adds extra currencies. Almost every Sage customer is USD or
-has no currency set. Will MinIO invoice in any other currency? If not,
-please drop the step. If it will, please add a foreign-currency invoice
-and payment test.</p>
-</blockquote>
-</section>
-<section id="o2-order-to-cash-tab" class="level2">
-<h2>O2 Order to Cash tab</h2>
-<p><strong>O2C-03 · O2 (new test) · Gap · High · Open</strong></p>
-<blockquote>
-<p>Please add a reseller-billed order from sales order to payment. 205
-Sage customers are billed to a reseller, such as Insight. The test
-should show where the end customer and the reseller sit on the
-transaction, the invoice going to the reseller, the resale exemption in
-Avalara, and the reseller margin discount.</p>
-</blockquote>
-<p><strong>O2C-04 · O2-01, O2-02 · Gap · High · Open</strong></p>
-<blockquote>
-<p>Please add a 3-year license and support deal billed annually in
-advance. It should cover the first invoice and its deferred revenue, the
-period-end reclass from 23100 Deferred Revenue - ST to 23200 Deferred
-Revenue - LT, and the year-2 invoice. Please also confirm whether the
-Unbilled, Billed and Paid accounts under 23200 are still needed.</p>
-</blockquote>
-<p><strong>O2C-05 · O2-02 · Fix · Medium · Open</strong></p>
-<blockquote>
-<p>Please give the test data: customer, items, quantities, prices, dates
-and billing schedule. Start and end dates drive revenue on support
-lines, so they should be required, not optional. “Transaction
-successfully saved” should be replaced with the accounts each line
-should hit.</p>
-</blockquote>
-<p><strong>O2C-06 · O2 (new test) · Gap · High · Open</strong></p>
-<blockquote>
-<p>Please add a test for the license delivery trigger. License keys are
-issued by hand, and the issue date (from Subnet, in BigQuery) should
-drive invoicing and the start of license revenue. Whichever option is
-chosen (fulfillment, a custom event, or a start date on the order line),
-the test should show revenue starting on the issue date.</p>
-</blockquote>
-<p><strong>O2C-07 · O2-09 · Fix · Medium · Open</strong></p>
-<blockquote>
-<p>Step 4 says the A/R Account defaults to “Cash Account 10020 - BoA
-(operating) #5336”. The A/R Account should be A/R, and the deposit goes
-to Undeposited Funds or the bank. Please correct it, and add:</p>
-<ul>
-<li>a payment applied to several invoices;</li>
-<li>an international wire short-paid by bank fees;</li>
-<li>an overpayment left as an unapplied credit.</li>
-</ul>
-</blockquote>
-<p><strong>O2C-08 · O2 (new test) · Gap · Medium · Open</strong></p>
-<blockquote>
-<p>Please add a test of the invoice PDF and email: MinIO entity and
-address, remit-to bank details for the right subsidiary, customer PO
-number, terms and due date, tax by line, and delivery to the customer or
-reseller invoice email.</p>
-</blockquote>
-<p><strong>O2C-09 · O2-10, O2-11 · Fix · Medium · Open</strong></p>
-<blockquote>
-<p>For the credit memo, please include the tax reversal (and the return
-document in Avalara, I7-08) and the deferred revenue or revenue
-reversed. For the refund, please name the bank account and the expected
-entries to A/R and the bank.</p>
-</blockquote>
-<p><strong>O2C-10 · O2 (new test) · Gap · High · Open</strong></p>
-<blockquote>
-<p>Please add a renewal, a mid-term upsell co-termed to the existing end
-date, and a downgrade or cancellation with a credit. Each should check
-billing and, once ARM is in place, revenue.</p>
-</blockquote>
-<p><strong>O2C-11 · O2-12 · Fix · Low · Open</strong></p>
-<blockquote>
-<p>Please name the reports and what each is checked against. Please add
-A/R aging by subsidiary, customer statements, a deferred revenue
-roll-forward and revenue by class.</p>
-</blockquote>
-<p><strong>O2C-12 · O2 (new test) · Info · Low · Open</strong></p>
-<blockquote>
-<p>Portal sales through Chargebee are tested in I13. Please
-cross-reference I13 here, so the O2C sign-off covers the portal
-channel.</p>
-</blockquote>
-<p><strong>O2C-13 · O2-01, O2-06, O2-07 · Confirm · Medium ·
-Open</strong></p>
-<blockquote>
-<p>Billing Operations, and the Billing &gt; Billing &gt; Setup path,
-look like SuiteBilling features, and SuiteBilling has been deferred to a
-possible phase II. Please confirm these steps work in our account
-without SuiteBilling. If they don’t, please change them to the standard
-Bill Sales Orders process.</p>
-</blockquote>
-<p>Note: the SuiteBilling decision is from sprint 006 (week of
-2026-11-16).</p>
 </section>
 </section>
 <section id="integration-sandbox" class="level1">
