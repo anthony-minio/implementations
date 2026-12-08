@@ -75,7 +75,7 @@ blockquote button.copy.snip { position: absolute; top: .5rem; right: .5rem; back
     <p class="doc-sub">Walkthrough of our findings, with snippets to
 paste into SharePoint</p>
     <div class="doc-meta">
-      <span>Draft · updated 2026-12-07</span>
+      <span>Draft · updated 2026-12-08</span>
       <button type="button" class="copy" id="copy-all">Copy whole document</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -193,7 +193,7 @@ Report</a></strong></td>
 <tr class="odd">
 <td><strong><a href="#design-to-build">Design to Build</a></strong></td>
 <td>7</td>
-<td>Not yet converted</td>
+<td>Issue and Ask, with cells. Fourth meeting</td>
 </tr>
 <tr class="even">
 <td><strong><a href="#integration-sandbox">Integration
@@ -1494,12 +1494,17 @@ revenue roll-forward and revenue by class.</p>
 <h1>Design to Build</h1>
 <p><code>MinIO_Design_to_Build_Test_Scripts_UAT.xlsx</code>: 7 tests on
 one tab. SOA owner Danna Bandales, MinIO owner Tory Li.</p>
-<p>The tests build generic items. They don’t check the 11 items we
-loaded, or the settings MinIO’s revenue depends on: the deferred revenue
-account, class, revenue recognition rules and the license fulfillment
-setting.</p>
+<p>The tests build generic items. They don’t check the 11 items in
+MinIO’s item load file (five support SLA items, three training items,
+and the AIStor, AIStor OEM and MemKV licenses), or the item settings
+MinIO’s revenue depends on: class, deferred revenue account, revenue
+recognition rules and the license fulfillment setting.</p>
+<p>Snippets go in column P (Comments) on the test’s row, in the AC
+Response column on Review Notes, or in a new row on Review Notes. Each
+one says what the issue is and what we’re asking SOA to do.</p>
 <section id="review-notes-tab-3" class="level2">
 <h2>Review Notes tab</h2>
+<p>Replies for the <strong>AC Response</strong> column:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1508,124 +1513,190 @@ setting.</p>
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>#</strong></th>
+<th><strong>Note</strong></th>
 <th><strong>SOA note</strong></th>
-<th><strong>Our reply</strong></th>
+<th><strong>Reply</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>1</strong></td>
 <td>Add a kit item test</td>
-<td>Agree. Snippet below</td>
+<td>Snippet below</td>
 </tr>
 <tr class="even">
 <td><strong>2</strong></td>
 <td>Avalara tax code check</td>
-<td>Agree. Snippet below</td>
+<td>Snippet below</td>
 </tr>
 <tr class="odd">
 <td><strong>3</strong></td>
 <td>MD02 should be P1-02</td>
-<td>Agree</td>
+<td>Agree, though D1-06 may be N/A (see our comment on D1-05)</td>
 </tr>
 <tr class="even">
 <td><strong>4</strong></td>
 <td>Revenue settings, add once design is final</td>
-<td>Agree with the gap, not with waiting. Snippet below</td>
+<td>Snippet below</td>
 </tr>
 <tr class="odd">
 <td><strong>5</strong></td>
 <td>Fixed asset items are in R7</td>
-<td>Agree</td>
+<td>Agree. If assets come in through Ramp bills coded to the fixed asset
+account (our R2R comment on R7-12), the R7-10 item may not be
+needed</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Reply to note 1</strong></p>
+<p><strong>Reply to note 1 · Open</strong></p>
 <blockquote>
-<p>Agree. The kit (license and support, with fair values) should exist
-before UAT and be the item used in the O2C revenue tests.</p>
+<p>Agree. As we understand it, SOA’s design splits the AIStor license
+into license and support behind the scenes. That kit or bundle should
+exist before UAT and be the item used in the O2C revenue tests.
+Chargebee sales include no support, so they need to be sold without the
+split (see O2C note 14).</p>
 </blockquote>
-<p><strong>Reply to note 2</strong></p>
+<p><strong>Reply to note 2 · Open</strong></p>
 <blockquote>
-<p>Agree. The approved tax code for each item group (License, Support,
-Training, later Professional Services) should come from MinIO’s tax
-advisor. Software and maintenance are taxed differently from state to
-state.</p>
+<p>Agree. The approved tax code for each item group (license, support,
+training, and later Professional Services) should come from MinIO’s tax
+advisor, because software licenses, support and training are taxed
+differently from state to state.</p>
 </blockquote>
-<p><strong>Reply to note 4</strong></p>
+<p><strong>Reply to note 4 · Open</strong></p>
 <blockquote>
-<p>Agree it’s a gap, but it shouldn’t wait. The 11 loaded items have no
-revenue recognition rule yet and need one before they’re used on
-transactions. Please have rules set up, and loaded with an update import
-keyed on External ID, before UAT.</p>
+<p>Agree it’s a gap, but it shouldn’t wait for UAT to start. None of the
+11 items has a revenue recognition rule yet, and each needs one before
+it’s used on a transaction: license at license key delivery and support
+over the term, per MinIO’s revenue policy. The rules for training, the
+OEM license, MemKV and the platform subscription need confirming with
+Ming. Please set them up and load them with an update import keyed on
+External ID before UAT.</p>
+</blockquote>
+<p><strong>New rows</strong></p>
+<p>Add as notes 6 to 8, after note 5.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Test ID / Area</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Observation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td>D1 (new)</td>
+<td>Gap</td>
+<td>Snippet D2B-03 below</td>
+</tr>
+<tr class="even">
+<td><strong>7</strong></td>
+<td>D1 (new)</td>
+<td>Gap</td>
+<td>Snippet D2B-06 below</td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td>D1 (new)</td>
+<td>Gap</td>
+<td>Snippet D2B-07 below</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note 6 · D1 (new) · Gap · High · Open</strong> (D2B-03)</p>
+<blockquote>
+<p><strong>Issue:</strong> The tests only build new test items. Nothing
+checks MinIO’s 11 items, which O2C will sell, or the update import that
+will add their revenue rules.</p>
+<p><strong>Ask:</strong> Please confirm the 11 items are in the sandbox
+and check each against the item load file: class, income account,
+deferred revenue account and subsidiary. Please then run the update
+import that adds the revenue recognition and forecast rules, keyed on
+External ID, and check the rules on each item.</p>
+</blockquote>
+<p><strong>Note 7 · D1 (new) · Gap · Medium · Open</strong> (D2B-06)</p>
+<blockquote>
+<p><strong>Issue:</strong> The Show Display Name with Item Codes
+preference (Setup &gt; Company &gt; General Preferences) hasn’t been
+decided. If it’s turned on, later CSV imports that reference items also
+need the display name, or they fail with Invalid Parent Reference
+Key.</p>
+<p><strong>Ask:</strong> Please add a check of this preference once
+MinIO decides, before the sales order and invoice loads.</p>
+</blockquote>
+<p><strong>Note 8 · D1 (new) · Gap · Medium · Open</strong> (D2B-07)</p>
+<blockquote>
+<p><strong>Issue:</strong> MinIO’s revenue policy recognizes Chargebee
+sales in full at license key delivery, since no support is included. The
+AIStor license item is split into license and support, which would defer
+part of a Chargebee sale.</p>
+<p><strong>Ask:</strong> Please add a test of the item or rule Chargebee
+sales will use: either a license-only item or a rule that skips the
+support split, so 100% is recognized at key delivery.</p>
 </blockquote>
 </section>
 <section id="d1-item-master-tab" class="level2">
 <h2>D1 Item Master tab</h2>
-<p><strong>D2B-01 · D1-01, D1-02, D1-03, D1-05 · Fix · Medium ·
-Open</strong></p>
+<p><strong>P10 · D1-01 · Fix · High · Open</strong> (D2B-01, D2B-02)</p>
 <blockquote>
-<p>Please replace the placeholders with MinIO’s values:</p>
-<ul>
-<li>Subsidiary: MinIO, Inc. with Include Children.</li>
-<li>Class: License, Support or Training.</li>
-<li>Income account: 41100, 41200 or 42200.</li>
-<li>Deferred Revenue account: 23100 Deferred Revenue - ST.</li>
-</ul>
-<p>D1-01 should also check Class and Deferred Revenue Account, which
-every MinIO item for sale carries.</p>
+<p><strong>Issue (test data, test steps):</strong> Placeholders such as
+“[MinIO subsidiary]” and “[revenue account per design]” leave values to
+the tester. The test doesn’t check Class or Deferred Revenue Account,
+which every MinIO item for sale carries. Step 3 unchecks Can Be
+Fulfilled/Received, which is still open for license items: if license
+key delivery is recorded as a fulfillment, it has to be checked.</p>
+<p><strong>Ask:</strong> Please use MinIO’s values: MinIO, Inc. with
+Include Children; Class License, Support or Training; income account
+41100, 41200 or 42200; Deferred Revenue account 23100 Deferred Revenue -
+ST. Please check Class and Deferred Revenue Account in the expected
+result. Please leave Can Be Fulfilled/Received out until the license
+delivery trigger is decided, and confirm whether it can be changed after
+an item has been used on transactions.</p>
 </blockquote>
-<p><strong>D2B-02 · D1-01 · Confirm · High · Open</strong></p>
+<p><strong>P11 · D1-02 · Confirm · Low · Open</strong> (D2B-08)</p>
 <blockquote>
-<p>Step 3 unchecks Can Be Fulfilled/Received. For license items this is
-still open: if license key issuance drives revenue through a
-fulfillment, the box must be checked. Please leave it out of the test
-until the license delivery trigger is decided. Please also confirm
-whether it can be changed after the item has been used on
-transactions.</p>
+<p><strong>Issue (scenario):</strong> All 11 of MinIO’s items for sale,
+including support and training, are Non-inventory Items for Sale. The
+test builds a Service item, which MinIO may not use.</p>
+<p><strong>Ask:</strong> Please confirm whether MinIO will use Service
+items, for example for Professional Services SKUs. If not, please mark
+this test N/A.</p>
 </blockquote>
-<p><strong>D2B-03 · D1 (new test) · Gap · High · Open</strong></p>
+<p><strong>P12 · D1-03 · Fix · Medium · Open</strong> (D2B-04)</p>
 <blockquote>
-<p>Please add a test on the 11 items we loaded: spot-check class, income
-account, deferred revenue account and subsidiary against the load file.
-Then run the update import that adds revenue recognition and forecast
-rules, keyed on External ID.</p>
+<p><strong>Issue (scenario, test data):</strong> The test builds a
+generic 50% discount with “[discount account per design]”. The discount
+MinIO needs is the reseller margin shown as a discount, still TBD on
+SOA’s Items tab, and the account isn’t named.</p>
+<p><strong>Ask:</strong> Please base the test on the reseller margin
+discount and name the account it posts to. Once ARM is in place, please
+also test a discount on a license and support order, since it changes
+how revenue is allocated between the lines.</p>
 </blockquote>
-<p><strong>D2B-04 · D1-03 · Gap · Medium · Open</strong></p>
+<p><strong>P13 · D1-04 · Fix · Low · Open</strong> (reply to note 1)</p>
 <blockquote>
-<p>The discount MinIO needs is the reseller margin shown as a discount,
-still TBD on the Items tab. Please base D1-03 on it and name the account
-it posts to. Once ARM is in place, please test a discount on a license
-and support order, because it changes how revenue is allocated.</p>
+<p><strong>Issue (scenario):</strong> An item group just expands into
+its member lines. It isn’t how MinIO’s license and support split
+works.</p>
+<p><strong>Ask:</strong> Please replace this test with the kit or bundle
+in Review Note 1, or mark it N/A.</p>
 </blockquote>
-<p><strong>D2B-05 · D1-05, D1-06 · Confirm · Low · Open</strong></p>
+<p><strong>P14 · D1-05 · Fix · Low · Open</strong> (D2B-05)</p>
 <blockquote>
-<p>MinIO buys through Ramp, coded to GL accounts. Will items for
-purchase be used, apart from the fixed asset item in R7-10? If not,
-please mark D1-05 and D1-06 N/A rather than set up purchase items and
-the Multiple Vendors feature.</p>
+<p><strong>Issue (scenario):</strong> SOA’s Ramp steps (P2-01, P2-06,
+P2-07) code purchases to a NetSuite account, not an item, and POs and
+bills come from Ramp. Items for purchase may not be used at all.</p>
+<p><strong>Ask:</strong> Please mark this test N/A, unless a Ramp flow
+or the fixed asset process (R7-10) needs a purchase item.</p>
 </blockquote>
-<p><strong>D2B-06 · D1 (new test) · Gap · Medium · Open</strong></p>
+<p><strong>P15 · D1-06 · Fix · Low · Open</strong> (D2B-05)</p>
 <blockquote>
-<p>Please add a check of Show Display Name with Item Codes (Setup &gt;
-Company &gt; General Preferences). If it’s turned on, later CSV imports
-that reference items need the display name too, or they fail with
-Invalid Parent Reference Key. We’d like it decided before the sales
-order and invoice loads.</p>
-</blockquote>
-<p><strong>D2B-07 · D1 (new test) · Gap · Low · Open</strong></p>
-<blockquote>
-<p>Portal sales are recognized immediately. If portal invoices reach
-NetSuite line by line, they need a portal item with Direct Revenue
-Posting and no deferred revenue account. Please add that test once the
-portal design is decided (see I13).</p>
-</blockquote>
-<p><strong>D2B-08 · D1-02 · Confirm · Low · Open</strong></p>
-<blockquote>
-<p>We loaded all 11 items, including Support and Training, as
-Non-inventory Item for Sale. Will MinIO use Service items, for example
-for Professional Services SKUs? If not, please mark D1-02 N/A.</p>
+<p><strong>Issue (scenario):</strong> Purchase prices and preferred
+vendors on items, and the Multiple Vendors feature, only matter if items
+for purchase are used (see D1-05).</p>
+<p><strong>Ask:</strong> Please mark this test N/A along with D1-05.</p>
 </blockquote>
 </section>
 </section>

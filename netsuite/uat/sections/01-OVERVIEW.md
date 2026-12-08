@@ -30,7 +30,7 @@
 | **[Record to Report](#record-to-report)** | 66 | Issue and Ask, with cells. First meeting |
 | **[Procure to Pay](#procure-to-pay)** | 13 | Issue and Ask, with cells. Second meeting |
 | **[Order to Cash](#order-to-cash)** | 15 | Issue and Ask, with cells. Third meeting |
-| **[Design to Build](#design-to-build)** | 7 | Not yet converted |
+| **[Design to Build](#design-to-build)** | 7 | Issue and Ask, with cells. Fourth meeting |
 | **[Integration Sandbox](#integration-sandbox)** | 94 | Not yet converted |
 
 The order follows the UAT meetings. [TBC: order of the remaining meetings]
