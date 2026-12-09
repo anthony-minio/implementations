@@ -49,3 +49,41 @@ Working draft. Each question in the combined program, with its proposed title an
 | **Suggested edit** | Rate bullet: "Rate (price per unit; per billing period if recurring)". Without it, someone may enter a year's cost as a monthly rate. |
 | **Why** | Approvers see the recurring amount and the total for the term without doing the maths. |
 | **To confirm** | [TBC: one-time fees on a recurring request. Every line's rate is multiplied by the number of periods, so a setup fee entered as a line would be counted every period. Check the line item menu for a one-time option; otherwise one-time fees need their own request or a note] [TBC: end date counting. The test counted 364 days for Dec 1 to Nov 30; check a monthly or annual request counts 12 months or 1 year as expected] |
+
+## Part A. Decision summary: request category
+
+### 4. Request category
+
+Drafted 2026-12-09 from Anthony's list. Only categories that would get a PO. Each should map to an expense account in the new chart of accounts (COA Draft v1, not yet cross-referenced). Single select.
+
+| **Category** | **Covers** | **From** | **Expense account** |
+|---|---|---|---|
+| **Software & subscriptions** | New software, renewals, added seats | Anthony's list | [TBC] |
+| **Cloud platform & hosting** | Cloud, hosting, infrastructure services | Anthony's list | [TBC] |
+| **Professional services** | Consultants, contractors, implementation | Anthony's list ("Contractor or consultant"); PS program | 62600 Consultants (from the vendor load mapping) [TBC: confirm] |
+| **Marketing services & advertising** | Agencies, advertising, creative and design | Added: PS description lists creative, design and marketing services | [TBC] |
+| **Event, sponsorship & conference** | Sponsorships, booths, venues, conference fees | Anthony's list; merges "Event & conference", "Marketing event / sponsorship", "Conference / trade show" | [TBC] |
+| **Team event or offsite** | Venue and catering contracts for internal events | Anthony's list; merges "Internal meeting / team event" | [TBC] |
+| **Swag & branded merchandise** | Giveaways, branded items | Anthony's list | [TBC] |
+| **Training & enablement** | Vendor-led training, courses | Anthony's list | [TBC] |
+| **Laptops & IT equipment** | Laptops, monitors, peripherals | Anthony's list | [TBC: expense or fixed asset above the capitalization threshold] |
+| **Servers & hardware** | Servers, lab and data centre hardware | Anthony's list | [TBC: expense or fixed asset above the capitalization threshold] |
+| **Shipping & logistics** | Freight, courier contracts | Anthony's list ("Shipping & postage") | [TBC] |
+| **Legal, audit & tax** | Outside counsel, auditors, tax advisers | Added: usually separate professional fee accounts | [TBC] |
+| **Recruiting & contingent workforce** | Agencies, contingent staff | Added: FS-141 routes these POs to Erik Berg | [TBC] |
+| **Facilities & office** | Maintenance, operational services, supplies, furniture | Added: GP description lists maintenance and operational services | [TBC] |
+| **Other** | Anything else; explain | Anthony's list | n/a |
+
+Removed: paid by card or reimbursed, not by PO.
+
+| **Category** | **Reason** |
+|---|---|
+| **Meals while traveling** | Travel expense |
+| **Taxi, rideshare, train, parking & mileage** | Travel expense |
+| **Daily travel allowance (per diem)** | Travel expense |
+| **Customer or partner meal** | Card or reimbursement |
+| **Team meal** | Card or reimbursement |
+| **Customer-facing sales meeting / dinner** | Card or reimbursement |
+| **Phone & internet** | [TBC: keep if MinIO has carrier contracts billed to the company; drop if reimbursed] |
+
+[TBC: further candidates to check against the COA: benefits (FS-141 routes benefits POs to Tamara), insurance, dues and memberships, research and data services]
