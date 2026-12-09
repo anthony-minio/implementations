@@ -9,6 +9,7 @@ Working draft. Each question in the combined program, with its proposed title an
 | **First three questions** | Request name, Frequency and Amount always come first, in that order. Their titles can be changed and descriptions added. |
 | **Frequency** | Requesters pick a **Frequency** (default "Does not repeat"; options include Daily) and a **Start date** and **End date**. The dates are required for a recurring frequency. |
 | **Amount** | Requesters enter line items (**Description**, **Quantity**, **Rate**; **Amount** is calculated) in a chosen currency. For a recurring purchase the rate is per billing period: the line shows **Amount per day** (or per period), and Ramp shows the **Recurring amount** and a **Total** for the term. Test 2026-12-09: Daily, Dec 1, 2026 to Nov 30, 2027, $20 a day gave Total $7,280.00 (364 days) and Recurring amount $20.00 / day. |
+| **Line item dates** | Each line item can have its own **Start & end dates**, separate from the request's (test 2026-12-09). [TBC: how Ramp counts a line whose start and end date are the same day] |
 | **Sections** | Questions can be grouped into sections, each with its own conditions. A section can be shown only for certain answers, instead of setting a condition on every question in it. |
 | **Other defaults** | Vendor and the message for approvers are suggestions: they can be moved, changed or deleted. |
 
