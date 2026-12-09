@@ -145,3 +145,19 @@ Expense accounts with no category, and why.
 | **66050 Remote Work Reimbursement, 66070 Office Meals** | Reimbursed or card |
 | **51000 Direct Product Costs, 52100 Rebates and Royalties, 52200 Marketplace Fees** | Cost of revenue [TBC: any bought by PO] |
 | **68010, 68030 to 68050, 69000 to 69999** | Bank charges, bad debt, fines, donations, depreciation, allocations: not purchased [TBC: donations] |
+
+## Part A. Decision summary: business justification
+
+### 6. Business justification
+
+Agreed with Anthony 2026-12-09: one question replaces four.
+
+| | |
+|---|---|
+| **Replaces** | D4.2 business purpose / need (GP7, PS8, SW8, SW9); D4.3 primary expected outcome (GP10); D4.4 expected business impact (GP11, PS10, SW10); D4.5 success measures (PS11) |
+| **Anthony's draft** | "Provide a business justification for this request." Bullets: explain what happens if this request is approved (business impact); what happens if this request is NOT approved; how specifically will success be measured? |
+| **Proposed title** | Business justification |
+| **Proposed description** | Cover: why it's needed, the impact if approved, the impact if not, and how you'll measure success. |
+| **Type** | Paragraph, required, everyone |
+| **Why** | Approvers get the case in one place. "If not approved" shows the cost of saying no, which none of today's questions ask. |
+| **Knock-on** | D4.3 (GP10) is the condition for the ROI and pipeline question (D6.2, GP13). With D4.3 gone, that question needs a new condition, such as a marketing or event category, if it is kept. SW9's "number of users" moves to the software questions (D10.1). |
