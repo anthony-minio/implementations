@@ -2349,10 +2349,11 @@ event”</td>
 <p>Draft 2026-12-09. One name per expense account, so the category can
 set the account. Sorted A to Z, Other last. <strong>Group</strong> is
 for a two-level layout: requesters pick a group, then a follow-up shows
-that group’s categories. Where one name still lists two accounts, the
-second depends on an accounting judgment Finance makes, not on what is
-bought. <strong>Original</strong> is the category from Anthony’s list or
-the GP request type list it replaces.</p>
+that group’s categories. Purchases Finance capitalizes have their own
+name ending “over $5,000 per item”, set to the fixed asset account
+(Anthony, 2026-12-09). [TBC: confirm $5,000 per item is the
+capitalization threshold] <strong>Original</strong> is the category from
+Anthony’s list or the GP request type list it replaces.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -2388,54 +2389,66 @@ the GP request type list it replaces.</p>
 <td>None (new)</td>
 </tr>
 <tr class="even">
+<td><strong>Building operating costs (CAM)</strong></td>
+<td>Facilities</td>
+<td>66020 CAM &amp; Operating Expense Recoveries</td>
+<td>None (new) [TBC: as for Rent]</td>
+</tr>
+<tr class="odd">
 <td><strong>Cloud infrastructure</strong></td>
 <td>Technology</td>
 <td>63400 Hosting</td>
 <td>Cloud platform or hosting</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Conferences &amp; seminars</strong></td>
 <td>Marketing</td>
 <td>64080 Seminars &amp; Conferences</td>
 <td>Event &amp; conference; Conference / trade show; Marketing event /
 sponsorship</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Consulting</strong></td>
 <td>Professional services</td>
 <td>62600 Consultants</td>
 <td>Contractor or consultant</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Content &amp; syndication</strong></td>
 <td>Marketing</td>
 <td>64060 Content &amp; Syndication</td>
 <td>None (new)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Contingent workforce</strong></td>
 <td>People</td>
 <td>62700 Staff Augmentation (Finance splits 62710 to 62750)</td>
 <td>Contractor or consultant</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Customer &amp; partner events</strong></td>
 <td>Events</td>
 <td>65730 Customer &amp; Partner Events &amp; Meetings</td>
 <td>Customer-facing sales meeting / dinner; Customer or partner meal
 (contracted events only)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Data center &amp; colocation</strong></td>
 <td>Technology</td>
 <td>63500 Data Center Fees</td>
 <td>Cloud platform or hosting</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Employee benefits</strong></td>
 <td>People</td>
 <td>61310 Employee Benefits - General</td>
 <td>None (new) [TBC: by PO]</td>
+</tr>
+<tr class="odd">
+<td><strong>Furniture &amp; fixtures over $5,000 per item</strong></td>
+<td>Facilities</td>
+<td>15120 Furniture &amp; Fixtures (fixed asset)</td>
+<td>None (new)</td>
 </tr>
 <tr class="even">
 <td><strong>Insurance</strong></td>
@@ -2446,128 +2459,132 @@ sponsorship</td>
 <tr class="odd">
 <td><strong>IT equipment &amp; hardware</strong></td>
 <td>Technology</td>
-<td>63300 Technology &amp; Equipment (Hardware); 15110 Equipment if
-capitalized (Finance decides)</td>
+<td>63300 Technology &amp; Equipment (Hardware)</td>
 <td>Laptop &amp; IT equipment; Servers &amp; Hardware</td>
 </tr>
 <tr class="even">
+<td><strong>IT equipment &amp; hardware over $5,000 per
+item</strong></td>
+<td>Technology</td>
+<td>15110 Equipment (fixed asset)</td>
+<td>Laptop &amp; IT equipment; Servers &amp; Hardware</td>
+</tr>
+<tr class="odd">
 <td><strong>Legal services</strong></td>
 <td>Professional services</td>
 <td>62100 Prof Fees - Legal (Outside Counsel)</td>
 <td>None (new)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Licenses &amp; permits</strong></td>
 <td>Business operations</td>
 <td>67200 License &amp; Permits</td>
 <td>None (new) [TBC: by PO]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Maintenance &amp; repairs</strong></td>
 <td>Facilities</td>
 <td>66040 Office Maintenance &amp; Repairs</td>
 <td>None (new)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Medical benefits</strong></td>
 <td>People</td>
 <td>61330 Medical Benefits</td>
 <td>None (new) [TBC: by PO]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Memberships &amp; research</strong></td>
 <td>Business operations</td>
 <td>68020 Dues &amp; Subscriptions</td>
 <td>None (new) [TBC: by PO]</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Office supplies &amp; furniture</strong></td>
 <td>Facilities</td>
-<td>66090 Office Supplies - Misc; 15120 Furniture &amp; Fixtures if
-capitalized (Finance decides)</td>
+<td>66090 Office Supplies - Misc</td>
 <td>None (new)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Promotional items &amp; swag</strong></td>
 <td>Marketing</td>
 <td>64100 Promotional Goods (Swag)</td>
 <td>Swag &amp; giveaways</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Recruiting</strong></td>
 <td>People</td>
 <td>61430 External Recruiting</td>
 <td>None (new)</td>
 </tr>
-<tr class="even">
-<td><strong>Rent &amp; building costs</strong></td>
-<td>Facilities</td>
-<td>66010 Rent; 66020 CAM &amp; Operating Expense Recoveries (Finance
-splits)</td>
-<td>None (new)</td>
-</tr>
 <tr class="odd">
+<td><strong>Rent</strong></td>
+<td>Facilities</td>
+<td>66010 Rent</td>
+<td>None (new) [TBC: rent paid by PO, or under the lease]</td>
+</tr>
+<tr class="even">
 <td><strong>Shipping &amp; logistics</strong></td>
 <td>Business operations</td>
 <td>66080 Postage &amp; Delivery</td>
 <td>Shipping &amp; postage</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Software subscriptions</strong></td>
 <td>Technology</td>
 <td>63100 Software License &amp; Platform Fees</td>
 <td>Software &amp; subscriptions</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Tax services</strong></td>
 <td>Professional services</td>
 <td>62200 Prof Fees - Tax</td>
 <td>None (new)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Team events &amp; offsites</strong></td>
 <td>Events</td>
 <td>65710 Team Events</td>
 <td>Team event or offsite; Internal meeting / team event</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Trade shows</strong></td>
 <td>Marketing</td>
 <td>64040 Trade Shows</td>
 <td>Event &amp; conference; Conference / trade show; Marketing event /
 sponsorship</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Training &amp; development</strong></td>
 <td>People</td>
 <td>61410 Training &amp; Professional Development</td>
 <td>Training / enablement</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Usage-based software</strong></td>
 <td>Technology</td>
 <td>63200 Software Usage Fees</td>
 <td>Software &amp; subscriptions</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Utilities &amp; telecom</strong></td>
 <td>Facilities</td>
 <td>66030 Utilities</td>
 <td>Phone &amp; internet (company lines)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Webinars &amp; podcasts</strong></td>
 <td>Marketing</td>
 <td>64050 Webinars &amp; Podcasts</td>
 <td>None (new)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Website</strong></td>
 <td>Marketing</td>
 <td>64020 Company Websites</td>
 <td>None (new)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Other</strong></td>
 <td>None</td>
 <td>68060 Misc. Expense</td>
