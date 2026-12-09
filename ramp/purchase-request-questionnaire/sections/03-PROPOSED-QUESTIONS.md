@@ -54,36 +54,51 @@ Working draft. Each question in the combined program, with its proposed title an
 
 ### 4. Request category
 
-Drafted 2026-12-09 from Anthony's list. Only categories that would get a PO. Each should map to an expense account in the new chart of accounts (COA Draft v1, not yet cross-referenced). Single select.
+Drafted 2026-12-09 from Anthony's list and cross-referenced to the NetSuite chart of accounts (`COA-EXPENSE-ACCOUNTS.md`). Only categories that would get a PO. Single select.
 
-| **Category** | **Covers** | **From** | **Expense account** |
+| **Category** | **Covers** | **Expense account** | **Note** |
 |---|---|---|---|
-| **Software & subscriptions** | New software, renewals, added seats | Anthony's list | [TBC] |
-| **Cloud platform & hosting** | Cloud, hosting, infrastructure services | Anthony's list | [TBC] |
-| **Professional services** | Consultants, contractors, implementation | Anthony's list ("Contractor or consultant"); PS program | 62600 Consultants (from the vendor load mapping) [TBC: confirm] |
-| **Marketing services & advertising** | Agencies, advertising, creative and design | Added: PS description lists creative, design and marketing services | [TBC] |
-| **Event, sponsorship & conference** | Sponsorships, booths, venues, conference fees | Anthony's list; merges "Event & conference", "Marketing event / sponsorship", "Conference / trade show" | [TBC] |
-| **Team event or offsite** | Venue and catering contracts for internal events | Anthony's list; merges "Internal meeting / team event" | [TBC] |
-| **Swag & branded merchandise** | Giveaways, branded items | Anthony's list | [TBC] |
-| **Training & enablement** | Vendor-led training, courses | Anthony's list | [TBC] |
-| **Laptops & IT equipment** | Laptops, monitors, peripherals | Anthony's list | [TBC: expense or fixed asset above the capitalization threshold] |
-| **Servers & hardware** | Servers, lab and data centre hardware | Anthony's list | [TBC: expense or fixed asset above the capitalization threshold] |
-| **Shipping & logistics** | Freight, courier contracts | Anthony's list ("Shipping & postage") | [TBC] |
-| **Legal, audit & tax** | Outside counsel, auditors, tax advisers | Added: usually separate professional fee accounts | [TBC] |
-| **Recruiting & contingent workforce** | Agencies, contingent staff | Added: FS-141 routes these POs to Erik Berg | [TBC] |
-| **Facilities & office** | Maintenance, operational services, supplies, furniture | Added: GP description lists maintenance and operational services | [TBC] |
-| **Other** | Anything else; explain | Anthony's list | n/a |
+| **Software & subscriptions** | New software, renewals, added seats | 63100 Software License & Platform Fees; 63200 Software Usage Fees | [TBC: marketing software to 64030 Marketing Technology, perhaps by department] |
+| **Cloud platform & hosting** | Cloud, hosting, data centre | 63400 Hosting; 63500 Data Center Fees | |
+| **Professional services** | Consultants, implementation | 62600 Consultants | Was "Contractor or consultant" |
+| **Contingent workforce** | Contractors working as staff | 62700 Staff Augmentation (62710 to 62750) | Added. FS-141 routes these POs to Erik Berg |
+| **Recruiting** | Recruiting agencies and fees | 61430 External Recruiting | Added. FS-141 routes these POs to Erik Berg |
+| **Legal** | Outside counsel | 62100 Prof Fees - Legal (Outside Counsel) | Added |
+| **Tax & accounting** | Tax advisers, auditors, accountants | 62200 Prof Fees - Tax; 62300 Prof Fees - Accounting | Added |
+| **Marketing & advertising** | Ads, agencies and PR, content, websites, webinars | 64010 Advertising - General; 64090 Agency Fees & PR; 64060 Content & Syndication; 64020 Company Websites; 64050 Webinars & Podcasts | Added |
+| **Trade show or conference** | Booths, sponsorships, conference fees | 64040 Trade Shows; 64080 Seminars & Conferences | Merges "Event & conference", "Marketing event / sponsorship", "Conference / trade show" |
+| **Customer or partner event** | Venues and catering for customer or partner events | 65730 Customer & Partner Events & Meetings | From "Customer-facing sales meeting / dinner", for events under contract rather than a meal on a card |
+| **Team event or offsite** | Venues and catering for internal events | 65710 Team Events | Merges "Internal meeting / team event" |
+| **Swag & branded merchandise** | Giveaways, branded items | 64100 Promotional Goods (Swag) | |
+| **Training & development** | Courses, vendor-led training | 61410 Training & Professional Development | Was "Training / enablement" |
+| **IT equipment & hardware** | Laptops, peripherals, servers, lab hardware | 63300 Technology & Equipment (Hardware); 15110 Equipment above the capitalization threshold | Merges "Laptop & IT equipment" and "Servers & Hardware". [TBC: capitalization threshold] |
+| **Shipping & logistics** | Freight, courier contracts | 66080 Postage & Delivery | Was "Shipping & postage" |
+| **Facilities & office** | Rent, utilities, maintenance, supplies, furniture | 66010 to 66040, 66090, 66100; 15120 Furniture & Fixtures above the threshold | Added. Company phone and internet lines go to 66030 Utilities |
+| **Employee benefits** | Benefits providers | 61310 Employee Benefits - General; 61330 Medical Benefits | Added. FS-141 routes benefits POs to Tamara. [TBC: are benefits bought by PO] |
+| **Insurance, licenses & permits** | Business insurance, licences, permits | 67100 Insurance Expense; 67200 License & Permits | Added. [TBC: by PO] |
+| **Memberships & research** | Industry memberships, analyst research | 68020 Dues & Subscriptions | Added. [TBC: by PO] |
+| **Other** | Anything else; explain | 68060 Misc. Expense | |
 
 Removed: paid by card or reimbursed, not by PO.
 
-| **Category** | **Reason** |
+| **Category** | **Expense account** |
 |---|---|
-| **Meals while traveling** | Travel expense |
-| **Taxi, rideshare, train, parking & mileage** | Travel expense |
-| **Daily travel allowance (per diem)** | Travel expense |
-| **Customer or partner meal** | Card or reimbursement |
-| **Team meal** | Card or reimbursement |
-| **Customer-facing sales meeting / dinner** | Card or reimbursement |
-| **Phone & internet** | [TBC: keep if MinIO has carrier contracts billed to the company; drop if reimbursed] |
+| **Meals while traveling** | 65700 Meals & Entertainment |
+| **Taxi, rideshare, train, parking & mileage** | 65300 Local Transportation |
+| **Daily travel allowance (per diem)** | 65400 Per Diem |
+| **Customer or partner meal** | 65730 Customer & Partner Events & Meetings |
+| **Team meal** | 65720 Team Meetings |
+| **Phone & internet** | 66060 Cell Phone Reimbursement (reimbursed); company lines go to Facilities & office |
 
-[TBC: further candidates to check against the COA: benefits (FS-141 routes benefits POs to Tamara), insurance, dues and memberships, research and data services]
+Expense accounts with no category, and why.
+
+| **Account** | **Reason** |
+|---|---|
+| **61100 to 61330, 61500 to 61900** | Payroll, taxes, commissions, stock compensation: not purchased |
+| **61420 Relocation Expense** | Usually reimbursed [TBC: relocation vendors by PO] |
+| **64030 Marketing Technology** | Covered by Software & subscriptions, see note |
+| **64070 Partner Incentive Programs** | Referral partners, out of scope |
+| **65100 Airfare, 65200 Hotels & Lodging, 65600 Travel - Other** | Travel, booked through Navan |
+| **66050 Remote Work Reimbursement, 66070 Office Meals** | Reimbursed or card |
+| **51000 Direct Product Costs, 52100 Rebates and Royalties, 52200 Marketplace Fees** | Cost of revenue [TBC: any bought by PO] |
+| **68010, 68030 to 68050, 69000 to 69999** | Bank charges, bad debt, fines, donations, depreciation, allocations: not purchased [TBC: donations] |

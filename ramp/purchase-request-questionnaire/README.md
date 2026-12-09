@@ -58,6 +58,7 @@ The final draft proposal also covers, for each program:
 |---|---|
 | `PROGRAMS.md` | Current Ramp procurement programs: the paths being combined |
 | `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. `sections/03-PROPOSED-QUESTIONS.md` is written by hand; the other sections are generated. Never edit `output/` by hand |
+| `COA-EXPENSE-ACCOUNTS.md` | Expense, cost of revenue and fixed asset accounts from the NetSuite chart of accounts, for mapping request categories |
 | `CATEGORIES.md` | Every in-scope question grouped into categories, with a proposed category flow. The working list for the review |
 | `GENERAL-PROCUREMENT.md` | General Procurement Request as it is set up in Ramp today |
 | `PROFESSIONAL-SERVICES.md` | Professional Services Purchase Request as it is set up in Ramp today |
@@ -125,3 +126,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-09 | Recurring amount test: rate is per billing period; Ramp shows the recurring amount and the total for the term. Amount description updated |
 | 2026-12-09 | First three questions built in Ramp by Anthony; recorded in `sections/03-PROPOSED-QUESTIONS.md` with suggested edits |
 | 2026-12-09 | Request category drafted from Anthony's list (PO categories only); expense accounts TBC pending COA Draft v1 |
+| 2026-12-09 | Chart of accounts received; request categories mapped to expense accounts |

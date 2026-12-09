@@ -2189,9 +2189,9 @@ a monthly or annual request counts 12 months or 1 year as expected]</td>
 <h2>Part A. Decision summary: request category</h2>
 <section id="request-category" class="level3">
 <h3>4. Request category</h3>
-<p>Drafted 2026-12-09 from Anthony’s list. Only categories that would
-get a PO. Each should map to an expense account in the new chart of
-accounts (COA Draft v1, not yet cross-referenced). Single select.</p>
+<p>Drafted 2026-12-09 from Anthony’s list and cross-referenced to the
+NetSuite chart of accounts (<code>COA-EXPENSE-ACCOUNTS.md</code>). Only
+categories that would get a PO. Single select.</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -2203,105 +2203,140 @@ accounts (COA Draft v1, not yet cross-referenced). Single select.</p>
 <tr class="header">
 <th><strong>Category</strong></th>
 <th><strong>Covers</strong></th>
-<th><strong>From</strong></th>
 <th><strong>Expense account</strong></th>
+<th><strong>Note</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Software &amp; subscriptions</strong></td>
 <td>New software, renewals, added seats</td>
-<td>Anthony’s list</td>
-<td>[TBC]</td>
+<td>63100 Software License &amp; Platform Fees; 63200 Software Usage
+Fees</td>
+<td>[TBC: marketing software to 64030 Marketing Technology, perhaps by
+department]</td>
 </tr>
 <tr class="even">
 <td><strong>Cloud platform &amp; hosting</strong></td>
-<td>Cloud, hosting, infrastructure services</td>
-<td>Anthony’s list</td>
-<td>[TBC]</td>
+<td>Cloud, hosting, data centre</td>
+<td>63400 Hosting; 63500 Data Center Fees</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td><strong>Professional services</strong></td>
-<td>Consultants, contractors, implementation</td>
-<td>Anthony’s list (“Contractor or consultant”); PS program</td>
-<td>62600 Consultants (from the vendor load mapping) [TBC: confirm]</td>
+<td>Consultants, implementation</td>
+<td>62600 Consultants</td>
+<td>Was “Contractor or consultant”</td>
 </tr>
 <tr class="even">
-<td><strong>Marketing services &amp; advertising</strong></td>
-<td>Agencies, advertising, creative and design</td>
-<td>Added: PS description lists creative, design and marketing
-services</td>
-<td>[TBC]</td>
+<td><strong>Contingent workforce</strong></td>
+<td>Contractors working as staff</td>
+<td>62700 Staff Augmentation (62710 to 62750)</td>
+<td>Added. FS-141 routes these POs to Erik Berg</td>
 </tr>
 <tr class="odd">
-<td><strong>Event, sponsorship &amp; conference</strong></td>
-<td>Sponsorships, booths, venues, conference fees</td>
-<td>Anthony’s list; merges “Event &amp; conference”, “Marketing event /
-sponsorship”, “Conference / trade show”</td>
-<td>[TBC]</td>
+<td><strong>Recruiting</strong></td>
+<td>Recruiting agencies and fees</td>
+<td>61430 External Recruiting</td>
+<td>Added. FS-141 routes these POs to Erik Berg</td>
 </tr>
 <tr class="even">
+<td><strong>Legal</strong></td>
+<td>Outside counsel</td>
+<td>62100 Prof Fees - Legal (Outside Counsel)</td>
+<td>Added</td>
+</tr>
+<tr class="odd">
+<td><strong>Tax &amp; accounting</strong></td>
+<td>Tax advisers, auditors, accountants</td>
+<td>62200 Prof Fees - Tax; 62300 Prof Fees - Accounting</td>
+<td>Added</td>
+</tr>
+<tr class="even">
+<td><strong>Marketing &amp; advertising</strong></td>
+<td>Ads, agencies and PR, content, websites, webinars</td>
+<td>64010 Advertising - General; 64090 Agency Fees &amp; PR; 64060
+Content &amp; Syndication; 64020 Company Websites; 64050 Webinars &amp;
+Podcasts</td>
+<td>Added</td>
+</tr>
+<tr class="odd">
+<td><strong>Trade show or conference</strong></td>
+<td>Booths, sponsorships, conference fees</td>
+<td>64040 Trade Shows; 64080 Seminars &amp; Conferences</td>
+<td>Merges “Event &amp; conference”, “Marketing event / sponsorship”,
+“Conference / trade show”</td>
+</tr>
+<tr class="even">
+<td><strong>Customer or partner event</strong></td>
+<td>Venues and catering for customer or partner events</td>
+<td>65730 Customer &amp; Partner Events &amp; Meetings</td>
+<td>From “Customer-facing sales meeting / dinner”, for events under
+contract rather than a meal on a card</td>
+</tr>
+<tr class="odd">
 <td><strong>Team event or offsite</strong></td>
-<td>Venue and catering contracts for internal events</td>
-<td>Anthony’s list; merges “Internal meeting / team event”</td>
-<td>[TBC]</td>
+<td>Venues and catering for internal events</td>
+<td>65710 Team Events</td>
+<td>Merges “Internal meeting / team event”</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Swag &amp; branded merchandise</strong></td>
 <td>Giveaways, branded items</td>
-<td>Anthony’s list</td>
-<td>[TBC]</td>
-</tr>
-<tr class="even">
-<td><strong>Training &amp; enablement</strong></td>
-<td>Vendor-led training, courses</td>
-<td>Anthony’s list</td>
-<td>[TBC]</td>
+<td>64100 Promotional Goods (Swag)</td>
+<td></td>
 </tr>
 <tr class="odd">
-<td><strong>Laptops &amp; IT equipment</strong></td>
-<td>Laptops, monitors, peripherals</td>
-<td>Anthony’s list</td>
-<td>[TBC: expense or fixed asset above the capitalization
-threshold]</td>
+<td><strong>Training &amp; development</strong></td>
+<td>Courses, vendor-led training</td>
+<td>61410 Training &amp; Professional Development</td>
+<td>Was “Training / enablement”</td>
 </tr>
 <tr class="even">
-<td><strong>Servers &amp; hardware</strong></td>
-<td>Servers, lab and data centre hardware</td>
-<td>Anthony’s list</td>
-<td>[TBC: expense or fixed asset above the capitalization
-threshold]</td>
+<td><strong>IT equipment &amp; hardware</strong></td>
+<td>Laptops, peripherals, servers, lab hardware</td>
+<td>63300 Technology &amp; Equipment (Hardware); 15110 Equipment above
+the capitalization threshold</td>
+<td>Merges “Laptop &amp; IT equipment” and “Servers &amp; Hardware”.
+[TBC: capitalization threshold]</td>
 </tr>
 <tr class="odd">
 <td><strong>Shipping &amp; logistics</strong></td>
 <td>Freight, courier contracts</td>
-<td>Anthony’s list (“Shipping &amp; postage”)</td>
-<td>[TBC]</td>
-</tr>
-<tr class="even">
-<td><strong>Legal, audit &amp; tax</strong></td>
-<td>Outside counsel, auditors, tax advisers</td>
-<td>Added: usually separate professional fee accounts</td>
-<td>[TBC]</td>
-</tr>
-<tr class="odd">
-<td><strong>Recruiting &amp; contingent workforce</strong></td>
-<td>Agencies, contingent staff</td>
-<td>Added: FS-141 routes these POs to Erik Berg</td>
-<td>[TBC]</td>
+<td>66080 Postage &amp; Delivery</td>
+<td>Was “Shipping &amp; postage”</td>
 </tr>
 <tr class="even">
 <td><strong>Facilities &amp; office</strong></td>
-<td>Maintenance, operational services, supplies, furniture</td>
-<td>Added: GP description lists maintenance and operational
-services</td>
-<td>[TBC]</td>
+<td>Rent, utilities, maintenance, supplies, furniture</td>
+<td>66010 to 66040, 66090, 66100; 15120 Furniture &amp; Fixtures above
+the threshold</td>
+<td>Added. Company phone and internet lines go to 66030 Utilities</td>
 </tr>
 <tr class="odd">
+<td><strong>Employee benefits</strong></td>
+<td>Benefits providers</td>
+<td>61310 Employee Benefits - General; 61330 Medical Benefits</td>
+<td>Added. FS-141 routes benefits POs to Tamara. [TBC: are benefits
+bought by PO]</td>
+</tr>
+<tr class="even">
+<td><strong>Insurance, licenses &amp; permits</strong></td>
+<td>Business insurance, licences, permits</td>
+<td>67100 Insurance Expense; 67200 License &amp; Permits</td>
+<td>Added. [TBC: by PO]</td>
+</tr>
+<tr class="odd">
+<td><strong>Memberships &amp; research</strong></td>
+<td>Industry memberships, analyst research</td>
+<td>68020 Dues &amp; Subscriptions</td>
+<td>Added. [TBC: by PO]</td>
+</tr>
+<tr class="even">
 <td><strong>Other</strong></td>
 <td>Anything else; explain</td>
-<td>Anthony’s list</td>
-<td>n/a</td>
+<td>68060 Misc. Expense</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -2314,44 +2349,88 @@ services</td>
 <thead>
 <tr class="header">
 <th><strong>Category</strong></th>
-<th><strong>Reason</strong></th>
+<th><strong>Expense account</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>Meals while traveling</strong></td>
-<td>Travel expense</td>
+<td>65700 Meals &amp; Entertainment</td>
 </tr>
 <tr class="even">
 <td><strong>Taxi, rideshare, train, parking &amp; mileage</strong></td>
-<td>Travel expense</td>
+<td>65300 Local Transportation</td>
 </tr>
 <tr class="odd">
 <td><strong>Daily travel allowance (per diem)</strong></td>
-<td>Travel expense</td>
+<td>65400 Per Diem</td>
 </tr>
 <tr class="even">
 <td><strong>Customer or partner meal</strong></td>
-<td>Card or reimbursement</td>
+<td>65730 Customer &amp; Partner Events &amp; Meetings</td>
 </tr>
 <tr class="odd">
 <td><strong>Team meal</strong></td>
-<td>Card or reimbursement</td>
+<td>65720 Team Meetings</td>
 </tr>
 <tr class="even">
-<td><strong>Customer-facing sales meeting / dinner</strong></td>
-<td>Card or reimbursement</td>
-</tr>
-<tr class="odd">
 <td><strong>Phone &amp; internet</strong></td>
-<td>[TBC: keep if MinIO has carrier contracts billed to the company;
-drop if reimbursed]</td>
+<td>66060 Cell Phone Reimbursement (reimbursed); company lines go to
+Facilities &amp; office</td>
 </tr>
 </tbody>
 </table>
-<p>[TBC: further candidates to check against the COA: benefits (FS-141
-routes benefits POs to Tamara), insurance, dues and memberships,
-research and data services]</p>
+<p>Expense accounts with no category, and why.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Account</strong></th>
+<th><strong>Reason</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>61100 to 61330, 61500 to 61900</strong></td>
+<td>Payroll, taxes, commissions, stock compensation: not purchased</td>
+</tr>
+<tr class="even">
+<td><strong>61420 Relocation Expense</strong></td>
+<td>Usually reimbursed [TBC: relocation vendors by PO]</td>
+</tr>
+<tr class="odd">
+<td><strong>64030 Marketing Technology</strong></td>
+<td>Covered by Software &amp; subscriptions, see note</td>
+</tr>
+<tr class="even">
+<td><strong>64070 Partner Incentive Programs</strong></td>
+<td>Referral partners, out of scope</td>
+</tr>
+<tr class="odd">
+<td><strong>65100 Airfare, 65200 Hotels &amp; Lodging, 65600 Travel -
+Other</strong></td>
+<td>Travel, booked through Navan</td>
+</tr>
+<tr class="even">
+<td><strong>66050 Remote Work Reimbursement, 66070 Office
+Meals</strong></td>
+<td>Reimbursed or card</td>
+</tr>
+<tr class="odd">
+<td><strong>51000 Direct Product Costs, 52100 Rebates and Royalties,
+52200 Marketplace Fees</strong></td>
+<td>Cost of revenue [TBC: any bought by PO]</td>
+</tr>
+<tr class="even">
+<td><strong>68010, 68030 to 68050, 69000 to 69999</strong></td>
+<td>Bank charges, bad debt, fines, donations, depreciation, allocations:
+not purchased [TBC: donations]</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 </section>
