@@ -57,7 +57,7 @@ The final draft proposal also covers, for each program:
 | File | Purpose |
 |---|---|
 | `PROGRAMS.md` | Current Ramp procurement programs: the paths being combined |
-| `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. Never edit `output/` or `sections/` by hand |
+| `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. `sections/03-PROPOSED-QUESTIONS.md` is written by hand; the other sections are generated. Never edit `output/` by hand |
 | `CATEGORIES.md` | Every in-scope question grouped into categories, with a proposed category flow. The working list for the review |
 | `GENERAL-PROCUREMENT.md` | General Procurement Request as it is set up in Ramp today |
 | `PROFESSIONAL-SERVICES.md` | Professional Services Purchase Request as it is set up in Ramp today |
@@ -121,3 +121,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-11-24 | Review document published: summary of distinct questions and all 100 questions, each with programs |
 | 2026-12-09 | Ramp default questions recorded: request name, frequency and amount are fixed at the top; vendor and approval message are defaults that can move. Marked in the review document |
 | 2026-12-09 | Correction: the five default questions are suggestions and can be moved, changed or deleted. Review approach set: (a) order, (b) unified question set, (c) phrasing; order to follow what approvers need first |
+| 2026-12-09 | Request name, Frequency and Amount must come first, in that order; titles and descriptions can change. Frequency has start and end dates; Amount uses line items. Sections with their own conditions are available. Proposed wording for the first three added as `sections/03-PROPOSED-QUESTIONS.md` |

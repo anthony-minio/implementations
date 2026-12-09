@@ -30,7 +30,7 @@ A distinct question is one asked in substance the same way, whatever the wording
 
 ## Ramp default questions
 
-Every new Ramp program starts with five questions (screenshot `screenshots/20261209-default-questions.png`): Give this request a descriptive name (Request name, D1.1), Is it one-time or recurring? (Frequency, D1.2), How much? (Amount, D1.3), Add a message for approvers to review (Text, DO.2) and Specify the vendor for this request (Vendor, D3.1). They are suggestions: each can be moved, changed or deleted (Anthony, 2026-12-09). The first three show no drag handle and the tooltip "This question type cannot be changed" in the editor, but that does not stop them being moved or removed.
+Every new Ramp program starts with five questions (screenshot `screenshots/20261209-default-questions.png`): Give this request a descriptive name (Request name, D1.1), Is it one-time or recurring? (Frequency, D1.2), How much? (Amount, D1.3), Add a message for approvers to review (Text, DO.2) and Specify the vendor for this request (Vendor, D3.1). Request name, Frequency and Amount must come first, in that order; their titles can be changed and descriptions added (Anthony, 2026-12-09). Vendor and the message for approvers are suggestions that can be moved, changed or deleted.
 
 ## Ramp question types
 
