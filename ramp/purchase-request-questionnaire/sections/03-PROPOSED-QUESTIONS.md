@@ -79,6 +79,46 @@ Drafted 2026-12-09 from Anthony's list and cross-referenced to the NetSuite char
 | **Training & development** | Courses, vendor-led training | 61410 Training & Professional Development | Was "Training / enablement" |
 | **Other** | Anything else; explain | 68060 Misc. Expense | Always last |
 
+### Proposed names, one per account
+
+Draft 2026-12-09. One name per expense account, so the category can set the account. Sorted A to Z, Other last. **Group** is for a two-level layout: requesters pick a group, then a follow-up shows that group's categories. Where one name still lists two accounts, the second depends on an accounting judgment Finance makes, not on what is bought. **Original** is the category from Anthony's list or the GP request type list it replaces.
+
+| **Proposed name** | **Group** | **Expense account** | **Original** |
+|---|---|---|---|
+| **Accounting & audit** | Professional services | 62300 Prof Fees - Accounting | None (new) |
+| **Advertising** | Marketing | 64010 Advertising - General | None (new) |
+| **Agency & PR** | Marketing | 64090 Agency Fees & PR | None (new) |
+| **Cloud infrastructure** | Technology | 63400 Hosting | Cloud platform or hosting |
+| **Conferences & seminars** | Marketing | 64080 Seminars & Conferences | Event & conference; Conference / trade show; Marketing event / sponsorship |
+| **Consulting** | Professional services | 62600 Consultants | Contractor or consultant |
+| **Content & syndication** | Marketing | 64060 Content & Syndication | None (new) |
+| **Contingent workforce** | People | 62700 Staff Augmentation (Finance splits 62710 to 62750) | Contractor or consultant |
+| **Customer & partner events** | Events | 65730 Customer & Partner Events & Meetings | Customer-facing sales meeting / dinner; Customer or partner meal (contracted events only) |
+| **Data center & colocation** | Technology | 63500 Data Center Fees | Cloud platform or hosting |
+| **Employee benefits** | People | 61310 Employee Benefits - General | None (new) [TBC: by PO] |
+| **Insurance** | Business operations | 67100 Insurance Expense | None (new) [TBC: by PO] |
+| **IT equipment & hardware** | Technology | 63300 Technology & Equipment (Hardware); 15110 Equipment if capitalized (Finance decides) | Laptop & IT equipment; Servers & Hardware |
+| **Legal services** | Professional services | 62100 Prof Fees - Legal (Outside Counsel) | None (new) |
+| **Licenses & permits** | Business operations | 67200 License & Permits | None (new) [TBC: by PO] |
+| **Maintenance & repairs** | Facilities | 66040 Office Maintenance & Repairs | None (new) |
+| **Medical benefits** | People | 61330 Medical Benefits | None (new) [TBC: by PO] |
+| **Memberships & research** | Business operations | 68020 Dues & Subscriptions | None (new) [TBC: by PO] |
+| **Office supplies & furniture** | Facilities | 66090 Office Supplies - Misc; 15120 Furniture & Fixtures if capitalized (Finance decides) | None (new) |
+| **Promotional items & swag** | Marketing | 64100 Promotional Goods (Swag) | Swag & giveaways |
+| **Recruiting** | People | 61430 External Recruiting | None (new) |
+| **Rent & building costs** | Facilities | 66010 Rent; 66020 CAM & Operating Expense Recoveries (Finance splits) | None (new) |
+| **Shipping & logistics** | Business operations | 66080 Postage & Delivery | Shipping & postage |
+| **Software subscriptions** | Technology | 63100 Software License & Platform Fees | Software & subscriptions |
+| **Tax services** | Professional services | 62200 Prof Fees - Tax | None (new) |
+| **Team events & offsites** | Events | 65710 Team Events | Team event or offsite; Internal meeting / team event |
+| **Trade shows** | Marketing | 64040 Trade Shows | Event & conference; Conference / trade show; Marketing event / sponsorship |
+| **Training & development** | People | 61410 Training & Professional Development | Training / enablement |
+| **Usage-based software** | Technology | 63200 Software Usage Fees | Software & subscriptions |
+| **Utilities & telecom** | Facilities | 66030 Utilities | Phone & internet (company lines) |
+| **Webinars & podcasts** | Marketing | 64050 Webinars & Podcasts | None (new) |
+| **Website** | Marketing | 64020 Company Websites | None (new) |
+| **Other** | None | 68060 Misc. Expense | Other |
+
 Removed: paid by card or reimbursed, not by PO.
 
 | **Category** | **Expense account** |

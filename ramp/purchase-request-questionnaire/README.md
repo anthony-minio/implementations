@@ -127,3 +127,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-09 | First three questions built in Ramp by Anthony; recorded in `sections/03-PROPOSED-QUESTIONS.md` with suggested edits |
 | 2026-12-09 | Request category drafted from Anthony's list (PO categories only); expense accounts TBC pending COA Draft v1 |
 | 2026-12-09 | Chart of accounts received; request categories mapped to expense accounts |
+| 2026-12-09 | Proposed category names added: one per expense account, with group and original category |
