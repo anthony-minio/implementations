@@ -2006,15 +2006,20 @@ Their titles can be changed and descriptions added.</td>
 <tr class="even">
 <td><strong>Frequency</strong></td>
 <td>Requesters pick a <strong>Frequency</strong> (default “Does not
-repeat”) and can enter a <strong>Start date</strong> and <strong>End
-date</strong>.</td>
+repeat”; options include Daily) and a <strong>Start date</strong> and
+<strong>End date</strong>. The dates are required for a recurring
+frequency.</td>
 </tr>
 <tr class="odd">
 <td><strong>Amount</strong></td>
 <td>Requesters enter line items (<strong>Description</strong>,
 <strong>Quantity</strong>, <strong>Rate</strong>;
-<strong>Amount</strong> is calculated) in a chosen currency, and Ramp
-shows the <strong>Total</strong>.</td>
+<strong>Amount</strong> is calculated) in a chosen currency. For a
+recurring purchase the rate is per billing period: the line shows
+<strong>Amount per day</strong> (or per period), and Ramp shows the
+<strong>Recurring amount</strong> and a <strong>Total</strong> for the
+term. Test 2026-12-09: Daily, Dec 1, 2026 to Nov 30, 2027, $20 a day
+gave Total $7,280.00 (364 days) and Recurring amount $20.00 / day.</td>
 </tr>
 <tr class="even">
 <td><strong>Sections</strong></td>
@@ -2092,9 +2097,7 @@ which a title alone doesn’t ask for.</td>
 </tr>
 <tr class="odd">
 <td><strong>To confirm</strong></td>
-<td>[TBC: the Frequency options other than “Does not repeat”] [TBC:
-whether Start date and End date apply to one-time purchases, or only
-appear as optional fields]</td>
+<td>[TBC: the full list of Frequency options]</td>
 </tr>
 </tbody>
 </table>
@@ -2118,21 +2121,22 @@ is the expected spend amount?” (SW); Ramp’s default is “How much?”</td>
 </tr>
 <tr class="odd">
 <td><strong>Proposed description</strong></td>
-<td>One line per item, from the vendor’s quote. List one-time fees
-(setup, shipping) separately. [TBC: add “per billing period” or “for the
-full term” once confirmed]</td>
+<td>One line per item from the vendor’s quote. Recurring: enter the
+price per billing period; Ramp totals the term.</td>
 </tr>
 <tr class="even">
 <td><strong>Why</strong></td>
-<td>Line items let an approver see upfront costs apart from the
-recurring cost, which a single amount hides.</td>
+<td>Approvers see the recurring amount and the total for the term
+without doing the maths.</td>
 </tr>
 <tr class="odd">
 <td><strong>To confirm</strong></td>
-<td>[TBC: for a recurring Frequency, whether Ramp treats the line item
-total as the amount per period or for the whole term] [TBC: how to
-request a purchase that mixes a one-time fee with a recurring
-subscription]</td>
+<td>[TBC: one-time fees on a recurring request. Every line’s rate is
+multiplied by the number of periods, so a setup fee entered as a line
+would be counted every period. Check the line item menu for a one-time
+option; otherwise one-time fees need their own request or a note] [TBC:
+end date counting. The test counted 364 days for Dec 1 to Nov 30; check
+a monthly or annual request counts 12 months or 1 year as expected]</td>
 </tr>
 </tbody>
 </table>

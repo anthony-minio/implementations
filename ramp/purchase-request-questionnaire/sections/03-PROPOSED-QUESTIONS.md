@@ -7,8 +7,8 @@ Working draft. Each question in the combined program, with its proposed title an
 | | |
 |---|---|
 | **First three questions** | Request name, Frequency and Amount always come first, in that order. Their titles can be changed and descriptions added. |
-| **Frequency** | Requesters pick a **Frequency** (default "Does not repeat") and can enter a **Start date** and **End date**. |
-| **Amount** | Requesters enter line items (**Description**, **Quantity**, **Rate**; **Amount** is calculated) in a chosen currency, and Ramp shows the **Total**. |
+| **Frequency** | Requesters pick a **Frequency** (default "Does not repeat"; options include Daily) and a **Start date** and **End date**. The dates are required for a recurring frequency. |
+| **Amount** | Requesters enter line items (**Description**, **Quantity**, **Rate**; **Amount** is calculated) in a chosen currency. For a recurring purchase the rate is per billing period: the line shows **Amount per day** (or per period), and Ramp shows the **Recurring amount** and a **Total** for the term. Test 2026-12-09: Daily, Dec 1, 2026 to Nov 30, 2027, $20 a day gave Total $7,280.00 (364 days) and Recurring amount $20.00 / day. |
 | **Sections** | Questions can be grouped into sections, each with its own conditions. A section can be shown only for certain answers, instead of setting a condition on every question in it. |
 | **Other defaults** | Vendor and the message for approvers are suggestions: they can be moved, changed or deleted. |
 
@@ -31,7 +31,7 @@ Working draft. Each question in the combined program, with its proposed title an
 | **Proposed title** | Is this a one-time purchase or recurring? |
 | **Proposed description** | Recurring: billing frequency and contract start and end dates. One-time: date needed. |
 | **Why** | Approvers want to know whether this is a single charge or an ongoing commitment, and for how long. The start and end dates give the term, which a title alone doesn't ask for. |
-| **To confirm** | [TBC: the Frequency options other than "Does not repeat"] [TBC: whether Start date and End date apply to one-time purchases, or only appear as optional fields] |
+| **To confirm** | [TBC: the full list of Frequency options] |
 
 ### 3. Amount
 
@@ -39,6 +39,6 @@ Working draft. Each question in the combined program, with its proposed title an
 |---|---|
 | **Today** | "SPEND – What is the spend amount?" (GP, PS), "SPEND DETAILS – What is the expected spend amount?" (SW); Ramp's default is "How much?" |
 | **Proposed title** | What will this cost? |
-| **Proposed description** | One line per item, from the vendor's quote. List one-time fees (setup, shipping) separately. [TBC: add "per billing period" or "for the full term" once confirmed] |
-| **Why** | Line items let an approver see upfront costs apart from the recurring cost, which a single amount hides. |
-| **To confirm** | [TBC: for a recurring Frequency, whether Ramp treats the line item total as the amount per period or for the whole term] [TBC: how to request a purchase that mixes a one-time fee with a recurring subscription] |
+| **Proposed description** | One line per item from the vendor's quote. Recurring: enter the price per billing period; Ramp totals the term. |
+| **Why** | Approvers see the recurring amount and the total for the term without doing the maths. |
+| **To confirm** | [TBC: one-time fees on a recurring request. Every line's rate is multiplied by the number of periods, so a setup fee entered as a line would be counted every period. Check the line item menu for a one-time option; otherwise one-time fees need their own request or a note] [TBC: end date counting. The test counted 364 days for Dec 1 to Nov 30; check a monthly or annual request counts 12 months or 1 year as expected] |

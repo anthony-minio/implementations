@@ -122,3 +122,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-09 | Ramp default questions recorded: request name, frequency and amount are fixed at the top; vendor and approval message are defaults that can move. Marked in the review document |
 | 2026-12-09 | Correction: the five default questions are suggestions and can be moved, changed or deleted. Review approach set: (a) order, (b) unified question set, (c) phrasing; order to follow what approvers need first |
 | 2026-12-09 | Request name, Frequency and Amount must come first, in that order; titles and descriptions can change. Frequency has start and end dates; Amount uses line items. Sections with their own conditions are available. Proposed wording for the first three added as `sections/03-PROPOSED-QUESTIONS.md` |
+| 2026-12-09 | Recurring amount test: rate is per billing period; Ramp shows the recurring amount and the total for the term. Amount description updated |
