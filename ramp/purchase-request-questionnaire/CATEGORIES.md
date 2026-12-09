@@ -28,6 +28,20 @@ A distinct question is one asked in substance the same way, whatever the wording
 | Other | Other | 2 | 4 | - |
 | | Total | 49 | 100 | |
 
+## Ramp default questions
+
+Every new Ramp program starts with five questions (screenshot `screenshots/20261209-default-questions.png`, 2026-12-09):
+
+| Default question | Distinct question | Can it move? |
+|---|---|---|
+| Give this request a descriptive name (Request name) | D1.1 | No. No drag handle; "This question type cannot be changed" |
+| Is it one-time or recurring? (Frequency) | D1.2 | No. No drag handle |
+| How much? (Amount) | D1.3 | No. No drag handle |
+| Add a message for approvers to review (Text) | DO.2 | Yes. Drag handle; fourth by default, before Vendor |
+| Specify the vendor for this request (Vendor) | D3.1 | Yes. Drag handle |
+
+So the three request basics stay at the top of any combined form.
+
 ## Ramp question types
 
 From Ramp's public docs, checked 2026-11-24 (https://support.ramp.com/global-question-library, https://support.ramp.com/configuring-procurement-workflows). Not confirmed in our account.

@@ -23,15 +23,15 @@ Program codes: **GP** General Procurement (28 questions), **PS** Professional Se
 | **ID** | **Question** | **Programs** | **Asked in** | **Response type** | **Dependency** |
 |---|---|---|---|---|---|
 | **1. Request basics** | | | | | |
-| **D1.1** | Give this request a name | All three | GP1, PS1, SW1 | Free response | None |
-| **D1.2** | Is it one-time or recurring? (Frequency) | All three | GP2, PS2, SW2 | Multiple choice | None |
-| **D1.3** | What is the spend amount? (Amount) | All three | GP3, PS3, SW3 | Number | None |
+| **D1.1** | Give this request a name *(Ramp default, fixed)* | All three | GP1, PS1, SW1 | Free response | None |
+| **D1.2** | Is it one-time or recurring? (Frequency) *(Ramp default, fixed)* | All three | GP2, PS2, SW2 | Multiple choice | None |
+| **D1.3** | What is the spend amount? (Amount) *(Ramp default, fixed)* | All three | GP3, PS3, SW3 | Number | None |
 | **2. Request type** | | | | | |
 | **D2.1** | What best describes this request? (event types plus Other) | GP | GP8 | Multiple choice | Shows D2.2, D4.4, D6.1, D6.2, D6.3, D6.4, DO.1 |
 | **D2.2** | If other, please explain | GP | GP9 | Free response; conditional | None |
 | **D2.3** | What type of request is this? (new, renewal, amendment, trial or pilot) | SW | SW4 | Multiple choice | Shows D5.3 |
 | **3. Vendor and negotiations** | | | | | |
-| **D3.1** | Specify the vendor for this request | All three | GP4, PS4, SW5 | Vendor picker | Shows D3.4, D3.5 |
+| **D3.1** | Specify the vendor for this request *(Ramp default)* | All three | GP4, PS4, SW5 | Vendor picker | Shows D3.4, D3.5 |
 | **D3.2** | Have you already engaged in discussions or negotiations with the vendor? | All three | GP5, PS5, SW6 | Yes/No | Shows D3.3 |
 | **D3.3** | If yes, provide justification and describe what was discussed or negotiated | All three | GP6, PS6, SW7 | Free response; conditional | None |
 | **D3.4** | Vendor contact (new vendor) | All three | GP26, PS30, SW38 | Contact; conditional | None |
@@ -81,4 +81,4 @@ Program codes: **GP** General Procurement (28 questions), **PS** Professional Se
 | **D10.3** | Please specify which SSO providers are supported | SW | SW36 | Free response; conditional | None |
 | **Other** | | | | | |
 | **DO.1** | What is the current status of our relationship with this vendor? | GP | GP16 | Free response; conditional | None |
-| **DO.2** | Add a message for approvers to review | All three | GP28, PS32, SW40 | Free response | None |
+| **DO.2** | Add a message for approvers to review *(Ramp default)* | All three | GP28, PS32, SW40 | Free response | None |

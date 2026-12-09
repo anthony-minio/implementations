@@ -1,20 +1,20 @@
 # All questions
 
-Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.
+Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. *Ramp default* and *fixed* are as in the summary. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.
 
 ## 1. Request basics
 
 | **ID** | **Question** | **Program** | **Response type** | **Required** | **Shown when** | **Dependency** |
 |---|---|---|---|---|---|---|
-| **GP1** | REQUEST DETAILS – Give this request a name | GP | Free response (Ramp Request name field) | Yes | Always | None |
-| **PS1** | REQUEST DETAILS – Give this request a name | PS | Free response (Ramp Request name field) | Yes | Always | None |
-| **SW1** | REQUEST DETAILS – Give this request a name | SW | Free response (Ramp Request name field) | Yes | Always | None |
-| **GP2** | REQUEST DETAILS – Is it one-time or recurring? | GP | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **PS2** | REQUEST DETAILS – Is it one-time or recurring? | PS | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **SW2** | REQUEST DETAILS – Is this a one-time or recurring request? | SW | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **GP3** | SPEND – What is the spend amount? | GP | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
-| **PS3** | SPEND – What is the spend amount? | PS | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
-| **SW3** | SPEND DETAILS – What is the expected spend amount? | SW | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **GP1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | GP | Free response (Ramp Request name field) | Yes | Always | None |
+| **PS1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | PS | Free response (Ramp Request name field) | Yes | Always | None |
+| **SW1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | SW | Free response (Ramp Request name field) | Yes | Always | None |
+| **GP2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default, fixed)* | GP | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **PS2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default, fixed)* | PS | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **SW2** | REQUEST DETAILS – Is this a one-time or recurring request? *(Ramp default, fixed)* | SW | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **GP3** | SPEND – What is the spend amount? *(Ramp default, fixed)* | GP | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **PS3** | SPEND – What is the spend amount? *(Ramp default, fixed)* | PS | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **SW3** | SPEND DETAILS – What is the expected spend amount? *(Ramp default, fixed)* | SW | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
 
 ## 2. Request type
 
@@ -28,9 +28,9 @@ Every question as it is in Ramp today, by category. Rows are in the order of the
 
 | **ID** | **Question** | **Program** | **Response type** | **Required** | **Shown when** | **Dependency** |
 |---|---|---|---|---|---|---|
-| **GP4** | VENDOR – Specify the vendor for this request | GP | Vendor picker (Ramp Vendor field) | Yes | Always | Shows GP26, GP27 |
-| **PS4** | VENDOR- Specify the vendor for this request | PS | Vendor picker (Ramp Vendor field) | Yes | Always | Shows PS30, PS31 |
-| **SW5** | VENDOR – Specify the vendor for this request | SW | Vendor picker (Ramp Vendor field) | Yes | Always | Shows SW38, SW39 |
+| **GP4** | VENDOR – Specify the vendor for this request *(Ramp default)* | GP | Vendor picker (Ramp Vendor field) | Yes | Always | Shows GP26, GP27 |
+| **PS4** | VENDOR- Specify the vendor for this request *(Ramp default)* | PS | Vendor picker (Ramp Vendor field) | Yes | Always | Shows PS30, PS31 |
+| **SW5** | VENDOR – Specify the vendor for this request *(Ramp default)* | SW | Vendor picker (Ramp Vendor field) | Yes | Always | Shows SW38, SW39 |
 | **GP5** | NEGOTIATIONS – Have you already engaged in discussions or negotiations with the vendor? | GP | Yes/No (multi select) | Yes | Always | Shows GP6 |
 | **PS5** | NEGOTIATIONS- Have you already engaged in discussions or negotiations with the vendor? | PS | Yes/No (multi select) | Yes | Always | Shows PS6 |
 | **SW6** | NEGOTIATIONS – Have you already engaged in discussions or negotiations with the vendor? | SW | Yes/No (multi select) | Yes | Always | Shows SW7 |
@@ -153,6 +153,6 @@ Every question as it is in Ramp today, by category. Rows are in the order of the
 | **ID** | **Question** | **Program** | **Response type** | **Required** | **Shown when** | **Dependency** |
 |---|---|---|---|---|---|---|
 | **GP16** | VENDOR RELATIONSHIP – What is the current status of our relationship with this vendor? | GP | Free response (long) | No | Shown if GP8 is any event type (any option except "Other") | None |
-| **GP28** | APPROVAL NOTES – Add a message for approvers to review | GP | Free response (short) | No | Always | None |
-| **PS32** | APPROVAL NOTES – Add a message for approvers to review | PS | Free response (long) | No | Always | None |
-| **SW40** | APPROVAL NOTES – Add a message for approvers to review | SW | Free response (long) | No | Always | None |
+| **GP28** | APPROVAL NOTES – Add a message for approvers to review *(Ramp default)* | GP | Free response (short) | No | Always | None |
+| **PS32** | APPROVAL NOTES – Add a message for approvers to review *(Ramp default)* | PS | Free response (long) | No | Always | None |
+| **SW40** | APPROVAL NOTES – Add a message for approvers to review *(Ramp default)* | SW | Free response (long) | No | Always | None |
