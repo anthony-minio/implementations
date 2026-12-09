@@ -101,17 +101,13 @@ def dependency(i):
 
 
 # Ramp's default questions on a new program (screenshot 20261209-default-questions.png).
-# The first three have no drag handle and their type cannot be changed.
-DEFAULT_FIXED = {"GP1", "GP2", "GP3", "PS1", "PS2", "PS3", "SW1", "SW2", "SW3"}
-DEFAULT_MOVABLE = {"GP4", "PS4", "SW5", "GP28", "PS32", "SW40"}
+# Suggestions only: Anthony confirmed 2026-12-09 they can be moved, changed and deleted.
+DEFAULTS = {"GP1", "GP2", "GP3", "PS1", "PS2", "PS3", "SW1", "SW2", "SW3",
+            "GP4", "PS4", "SW5", "GP28", "PS32", "SW40"}
 
 
 def default_tag(ids):
-    if all(i in DEFAULT_FIXED for i in ids):
-        return " *(Ramp default, fixed)*"
-    if all(i in DEFAULT_MOVABLE for i in ids):
-        return " *(Ramp default)*"
-    return ""
+    return " *(Ramp default)*" if all(i in DEFAULTS for i in ids) else ""
 
 
 # Categories and distinct questions from CATEGORIES.md
@@ -175,7 +171,7 @@ L.append("")
 open("sections/01-SUMMARY.md", "w").write("\n".join(L))
 
 L = ["# All questions", ""]
-L.append("Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. *Ramp default* and *fixed* are as in the summary. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.")
+L.append("Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. *Ramp default* is as in the summary. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.")
 L.append("")
 for num, name, qs in cats:
     L.append(f"## {num}. {name}" if num != "Other" else "## Other")

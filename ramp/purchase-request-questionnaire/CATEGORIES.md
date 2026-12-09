@@ -30,17 +30,7 @@ A distinct question is one asked in substance the same way, whatever the wording
 
 ## Ramp default questions
 
-Every new Ramp program starts with five questions (screenshot `screenshots/20261209-default-questions.png`, 2026-12-09):
-
-| Default question | Distinct question | Can it move? |
-|---|---|---|
-| Give this request a descriptive name (Request name) | D1.1 | No. No drag handle; "This question type cannot be changed" |
-| Is it one-time or recurring? (Frequency) | D1.2 | No. No drag handle |
-| How much? (Amount) | D1.3 | No. No drag handle |
-| Add a message for approvers to review (Text) | DO.2 | Yes. Drag handle; fourth by default, before Vendor |
-| Specify the vendor for this request (Vendor) | D3.1 | Yes. Drag handle |
-
-So the three request basics stay at the top of any combined form.
+Every new Ramp program starts with five questions (screenshot `screenshots/20261209-default-questions.png`): Give this request a descriptive name (Request name, D1.1), Is it one-time or recurring? (Frequency, D1.2), How much? (Amount, D1.3), Add a message for approvers to review (Text, DO.2) and Specify the vendor for this request (Vendor, D3.1). They are suggestions: each can be moved, changed or deleted (Anthony, 2026-12-09). The first three show no drag handle and the tooltip "This question type cannot be changed" in the editor, but that does not stop them being moved or removed.
 
 ## Ramp question types
 
@@ -51,24 +41,26 @@ Text, Paragraph, Number, Date, Boolean (yes/no), Email, Link, File upload, Singl
 Relevant to the review: Boolean exists, so Yes/No questions currently set up as Multi select can become true yes/no questions; Number exists for counts such as users.
 
 
-## Proposed category flow
+## Proposed question order
 
-For discussion. Who sees each category in a combined form, if Request type becomes the main branch.
+Draft for discussion, 2026-12-09. The form order is also the order approvers read, so the top of the form answers what an approver needs first (Anthony): the cost, what is being bought, and why it benefits the company. Due diligence and documents follow.
 
-| Order | Category | Who sees it |
-|---|---|---|
-| 1 | Request basics | Everyone |
-| 2 | Request type | Everyone. Drives the rest of the form |
-| 3 | Vendor and negotiations | Everyone. New vendor details straight after Vendor |
-| 4 | Owner, department and timing | Everyone |
-| 5 | Business need and impact | Everyone, with follow-ups by request type |
-| 6 | Alternatives and existing tools | New software (and perhaps trials) |
-| 7 | Software and IT | Software |
-| 8 | Revenue and GTM | Customer-facing events, if kept |
-| 9 | Contract and commercial terms | Everyone |
-| 10 | Security and compliance | Software and services; perhaps any new vendor |
-| 11 | Approval notes | Everyone, optional |
-
+| Part | Order | Questions | Who answers |
+|---|---|---|---|
+| A. Decision summary | 1 | Request name | Everyone |
+| | 2 | Request type (what are you buying) | Everyone. Drives the rest of the form |
+| | 3 | Cost: amount and frequency (one-time or recurring) | Everyone |
+| | 4 | Vendor | Everyone |
+| | 5 | What is being bought | Everyone |
+| | 6 | Why, and how it benefits the company | Everyone, with follow-ups by request type (for example pipeline for customer-facing events, success measures for services) |
+| | 7 | Deadline, and the message for approvers | Everyone, optional |
+| B. Ownership | 8 | On behalf of someone else (user picker), department | Everyone |
+| C. Due diligence | 9 | Negotiations with the vendor | Everyone |
+| | 10 | Alternatives and existing tools | New software |
+| | 11 | Software and IT (users, SSO) | Software |
+| | 12 | New vendor details (contact, address) | New vendors |
+| D. Documents and terms | 13 | Purchase method, contract or links, payment terms | Everyone |
+| E. Security and compliance | 14 | Data, integration, subcontractors, SOC 2 | Software and services; perhaps any new vendor |
 
 # Distinct questions by category
 

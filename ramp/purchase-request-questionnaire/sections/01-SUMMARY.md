@@ -23,9 +23,9 @@ Program codes: **GP** General Procurement (28 questions), **PS** Professional Se
 | **ID** | **Question** | **Programs** | **Asked in** | **Response type** | **Dependency** |
 |---|---|---|---|---|---|
 | **1. Request basics** | | | | | |
-| **D1.1** | Give this request a name *(Ramp default, fixed)* | All three | GP1, PS1, SW1 | Free response | None |
-| **D1.2** | Is it one-time or recurring? (Frequency) *(Ramp default, fixed)* | All three | GP2, PS2, SW2 | Multiple choice | None |
-| **D1.3** | What is the spend amount? (Amount) *(Ramp default, fixed)* | All three | GP3, PS3, SW3 | Number | None |
+| **D1.1** | Give this request a name *(Ramp default)* | All three | GP1, PS1, SW1 | Free response | None |
+| **D1.2** | Is it one-time or recurring? (Frequency) *(Ramp default)* | All three | GP2, PS2, SW2 | Multiple choice | None |
+| **D1.3** | What is the spend amount? (Amount) *(Ramp default)* | All three | GP3, PS3, SW3 | Number | None |
 | **2. Request type** | | | | | |
 | **D2.1** | What best describes this request? (event types plus Other) | GP | GP8 | Multiple choice | Shows D2.2, D4.4, D6.1, D6.2, D6.3, D6.4, DO.1 |
 | **D2.2** | If other, please explain | GP | GP9 | Free response; conditional | None |

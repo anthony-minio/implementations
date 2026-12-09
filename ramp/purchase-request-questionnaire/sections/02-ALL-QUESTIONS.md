@@ -1,20 +1,20 @@
 # All questions
 
-Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. *Ramp default* and *fixed* are as in the summary. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.
+Every question as it is in Ramp today, by category. Rows are in the order of the distinct questions in the summary. **Program**: GP General Procurement, PS Professional Services, SW Software / SaaS. Titles are copied from Ramp; `...` means the title was cut off in the screenshot. *Ramp default* is as in the summary. **Response type** shows Ramp's own type in brackets. **Shown when** says whether the question is conditional. **Dependency**: *Approval* means Ramp uses the answer in approval conditions; *Shows* lists the questions that appear only for certain answers to it.
 
 ## 1. Request basics
 
 | **ID** | **Question** | **Program** | **Response type** | **Required** | **Shown when** | **Dependency** |
 |---|---|---|---|---|---|---|
-| **GP1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | GP | Free response (Ramp Request name field) | Yes | Always | None |
-| **PS1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | PS | Free response (Ramp Request name field) | Yes | Always | None |
-| **SW1** | REQUEST DETAILS – Give this request a name *(Ramp default, fixed)* | SW | Free response (Ramp Request name field) | Yes | Always | None |
-| **GP2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default, fixed)* | GP | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **PS2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default, fixed)* | PS | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **SW2** | REQUEST DETAILS – Is this a one-time or recurring request? *(Ramp default, fixed)* | SW | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
-| **GP3** | SPEND – What is the spend amount? *(Ramp default, fixed)* | GP | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
-| **PS3** | SPEND – What is the spend amount? *(Ramp default, fixed)* | PS | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
-| **SW3** | SPEND DETAILS – What is the expected spend amount? *(Ramp default, fixed)* | SW | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **GP1** | REQUEST DETAILS – Give this request a name *(Ramp default)* | GP | Free response (Ramp Request name field) | Yes | Always | None |
+| **PS1** | REQUEST DETAILS – Give this request a name *(Ramp default)* | PS | Free response (Ramp Request name field) | Yes | Always | None |
+| **SW1** | REQUEST DETAILS – Give this request a name *(Ramp default)* | SW | Free response (Ramp Request name field) | Yes | Always | None |
+| **GP2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default)* | GP | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **PS2** | REQUEST DETAILS – Is it one-time or recurring? *(Ramp default)* | PS | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **SW2** | REQUEST DETAILS – Is this a one-time or recurring request? *(Ramp default)* | SW | Multiple choice (Ramp Frequency field) | Yes (Ramp field) | Always | None |
+| **GP3** | SPEND – What is the spend amount? *(Ramp default)* | GP | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **PS3** | SPEND – What is the spend amount? *(Ramp default)* | PS | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
+| **SW3** | SPEND DETAILS – What is the expected spend amount? *(Ramp default)* | SW | Number (Ramp Amount field) | Yes (Ramp field) | Always | None |
 
 ## 2. Request type
 

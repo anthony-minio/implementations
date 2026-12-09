@@ -120,3 +120,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-11-24 | `CATEGORIES.md` de-duplicated: 100 questions come down to 49 distinct questions; full list kept as an appendix. Corrected: Ramp has a user picker question (Anthony's test) |
 | 2026-11-24 | Review document published: summary of distinct questions and all 100 questions, each with programs |
 | 2026-12-09 | Ramp default questions recorded: request name, frequency and amount are fixed at the top; vendor and approval message are defaults that can move. Marked in the review document |
+| 2026-12-09 | Correction: the five default questions are suggestions and can be moved, changed or deleted. Review approach set: (a) order, (b) unified question set, (c) phrasing; order to follow what approvers need first |
