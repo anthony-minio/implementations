@@ -22,6 +22,8 @@ Working draft. Each question in the combined program, with its proposed title an
 | **Today** | "REQUEST DETAILS – Give this request a name" (all three programs); Ramp's default is "Provide a name for your request" |
 | **Proposed title** | Name this request |
 | **Proposed description** | Vendor – item – term. E.g. Figma – 10 seats – annual renewal. |
+| **In Ramp (2026-12-09)** | Title: "Title". Description: "Name this request. *Please use the format 'Vendor – what you're buying'. For example: "Figma – 10 Professional seats" or "AWS re:Invent 2027 – booth sponsorship".*" |
+| **Suggested edit** | Title "Request name" instead of "Title", so approvers know what the field is. |
 | **Why** | Approvers decide from the queue, where the name is often all they see. A set pattern puts the vendor and the purchase in the name every time, and makes requests easy to find later. |
 
 ### 2. Frequency
@@ -31,6 +33,8 @@ Working draft. Each question in the combined program, with its proposed title an
 | **Today** | "REQUEST DETAILS – Is it one-time or recurring?" (GP, PS), "REQUEST DETAILS – Is this a one-time or recurring request?" (SW) |
 | **Proposed title** | Is this a one-time purchase or recurring? |
 | **Proposed description** | Recurring: billing frequency and contract start and end dates. One-time: date needed. |
+| **In Ramp (2026-12-09)** | Title: "Frequency". Description: "Will this be one time or one-time or recurring?" |
+| **Suggested edit** | Description: "One-time or recurring? If recurring, enter the contract start and end dates." Fixes the repeated "one time or one-time" and asks for the term. |
 | **Why** | Approvers want to know whether this is a single charge or an ongoing commitment, and for how long. The start and end dates give the term, which a title alone doesn't ask for. |
 | **To confirm** | [TBC: the full list of Frequency options] |
 
@@ -41,5 +45,7 @@ Working draft. Each question in the combined program, with its proposed title an
 | **Today** | "SPEND – What is the spend amount?" (GP, PS), "SPEND DETAILS – What is the expected spend amount?" (SW); Ramp's default is "How much?" |
 | **Proposed title** | What will this cost? |
 | **Proposed description** | One line per item from the vendor's quote. Recurring: enter the price per billing period; Ramp totals the term. |
+| **In Ramp (2026-12-09)** | Title: "Purchase Request Detail". Description: "What items and how much will this cost?" then "*Add a line for each item, use the vendor's quote (if you have one). Provide the following: Description (item name), Quantity (how many), Rate (how much $$)*" as a bulleted list. |
+| **Suggested edit** | Rate bullet: "Rate (price per unit; per billing period if recurring)". Without it, someone may enter a year's cost as a monthly rate. |
 | **Why** | Approvers see the recurring amount and the total for the term without doing the maths. |
 | **To confirm** | [TBC: one-time fees on a recurring request. Every line's rate is multiplied by the number of periods, so a setup fee entered as a line would be counted every period. Check the line item menu for a one-time option; otherwise one-time fees need their own request or a note] [TBC: end date counting. The test counted 364 days for Dec 1 to Nov 30; check a monthly or annual request counts 12 months or 1 year as expected] |
