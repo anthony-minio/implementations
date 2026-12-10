@@ -161,3 +161,34 @@ Agreed with Anthony 2026-12-09: one question replaces four.
 | **Type** | Paragraph, required, everyone |
 | **Why** | Approvers get the case in one place. "If not approved" shows the cost of saying no, which none of today's questions ask. |
 | **Knock-on** | D4.3 (GP10) is the condition for the ROI and pipeline question (D6.2, GP13). With D4.3 gone, that question needs a new condition, such as a marketing or event category, if it is kept. SW9's "number of users" moves to the software questions (D10.1). |
+
+## Part A. Decision summary: revenue impact
+
+Recommendation 2026-12-10, for Anthony's decision. Four questions today (D6.1 to D6.4) become two, shown only for revenue-generating categories.
+
+| **Today** | **Recommendation** | **Why** |
+|---|---|---|
+| **D6.1 Pipeline impact (GP12)** | Merge into *Expected pipeline* | Asks for the same pipeline $ as D6.2. Its description ("with this partner", "deal registrations") comes from the referral partner program |
+| **D6.2 Expected ROI / pipeline impact (GP13)** | Merge into *Expected pipeline* | Its fallback, "how success will be evaluated", is now in Business justification |
+| **D6.3 Target accounts (GP14, PS9)** | Keep as *Target accounts* | The only one that asks for something specific and checkable: named accounts |
+| **D6.4 GTM alignment (GP15)** | Drop | Covered by Business justification ("why it's needed"); invites a generic answer |
+
+### 7. Expected pipeline
+
+| | |
+|---|---|
+| **Today** | GP12: "BUSINESS IMPACT – What pipeline impact is expected (net-new, expansion, or renewal)?" with "(Include current active pipeline with this partner, expected incremental pipeline $, and expected number of deal registrations or influenced deals." GP13: "BUSINESS IMPACT –EXPECTED ROI / PIPELINE IMPACT – What is the anticipated financial retu..." with "For revenue-generating activities, include projected pipeline value, expected opportunities, conversion assumptions, and historical or comparable performance. If financial ROI cannot be quantified, describe the expected measurable business value and how success will be evaluated." |
+| **Proposed title** | Expected pipeline |
+| **Proposed description** | New pipeline $ expected (net-new, expansion or renewal), and results from similar past spend. |
+| **Type** | Paragraph, required |
+| **Shown for** | Trade shows, Conferences & seminars, Customer & partner events, Advertising, Content & syndication, Webinars & podcasts |
+
+### 8. Target accounts
+
+| | |
+|---|---|
+| **Today** | GP14: "CUSTOMERS / TARGET ACCOUNTS – Which priority customers or target accounts are expect..." PS9: "CUSTOMERS / TARGET ACCOUNTS – Which priority customers, partners, or target accounts w..." No descriptions. |
+| **Proposed title** | Target accounts |
+| **Proposed description** | Named customers, prospects or partners this should reach. Write "None yet" if unknown. |
+| **Type** | Paragraph, required |
+| **Shown for** | Trade shows, Conferences & seminars, Customer & partner events |

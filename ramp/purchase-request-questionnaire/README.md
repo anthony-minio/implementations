@@ -130,3 +130,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-09 | Proposed category names added: one per expense account, with group and original category |
 | 2026-12-09 | Capitalized purchases get their own category (over $5,000 per item, fixed asset account); rent and CAM split |
 | 2026-12-09 | Business purpose, outcome, impact and success measures (D4.2 to D4.5) combined into one Business justification question |
+| 2026-12-10 | Recommendation for revenue questions (D6.1 to D6.4): two questions, Expected pipeline and Target accounts; GTM alignment dropped. Pending Anthony's decision |
