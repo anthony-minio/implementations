@@ -2878,6 +2878,174 @@ events</td>
 </table>
 </section>
 </section>
+<section id="part-e.-security-and-compliance" class="level2">
+<h2>Part E. Security and compliance</h2>
+<p>Recommendation 2026-12-10, for Anthony’s decision. Twelve questions
+today (D9.1 to D9.12) become eight, most of them shown only when the
+vendor will touch MinIO data or systems. Plain language, fixed choices
+where possible.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Today</strong></th>
+<th><strong>Recommendation</strong></th>
+<th><strong>Why</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>D9.2 Sensitive data access (PS20, SW24)</strong> and
+<strong>D9.4 Integrates with MinIO systems (PS21, SW26)</strong></td>
+<td>Combine into S1, a yes/no gate</td>
+<td>Both ask “will the vendor touch our data or systems?” and both feed
+approval conditions. [TBC: whether the two approval conditions route to
+the same people]</td>
+</tr>
+<tr class="even">
+<td><strong>D9.12 Access, process, store or integrate
+(SW34)</strong></td>
+<td>Cut</td>
+<td>Repeats D9.2 and D9.4 in one question and drives nothing</td>
+</tr>
+<tr class="odd">
+<td><strong>D9.1 Type of data (SW23)</strong>, <strong>D9.3 Describe
+access or data (PS19, SW25)</strong>, <strong>D9.5 Which systems (PS22,
+SW27)</strong></td>
+<td>Combine into S2, a checklist</td>
+<td>A list of choices is easier for a new requester than a blank box,
+and Security can route and report on it</td>
+</tr>
+<tr class="even">
+<td><strong>D9.6 Type of access, integration or connection (PS25,
+SW30)</strong></td>
+<td>Keep as S3, one describe box</td>
+<td>One place for the detail the checklist can’t hold</td>
+</tr>
+<tr class="odd">
+<td><strong>D9.7 and D9.8 Subcontractors (PS23, SW28; PS24,
+SW29)</strong></td>
+<td>Keep as S4 and S5, reworded</td>
+<td>Plain wording; adds “Not sure”</td>
+</tr>
+<tr class="even">
+<td><strong>D9.9 SOC 2 (PS26, SW31)</strong></td>
+<td>Keep as S6, reworded</td>
+<td>Used in approval conditions. Explains what SOC 2 is; adds “Not
+sure”; drops SW’s description “If Yes → triggers Legal … review”, which
+reads backwards</td>
+</tr>
+<tr class="odd">
+<td><strong>D9.10 Upload SOC 2 (PS27, SW32)</strong></td>
+<td>Keep as S7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>D9.11 If no, explain why (PS28, SW33)</strong></td>
+<td>Reword as S8</td>
+<td>Asks for what the vendor can provide instead, not why it has
+nothing</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Proposed title</strong></th>
+<th><strong>Proposed description</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S1</strong></td>
+<td>Will this vendor or tool see, store or connect to any MinIO data or
+systems?</td>
+<td>For example: customer or employee information, internal documents,
+source code, or a login to a MinIO system.</td>
+<td>Yes / No / Not sure, required. Used in approvals</td>
+<td>Security section shown</td>
+</tr>
+<tr class="even">
+<td><strong>S2</strong></td>
+<td>What will it have access to?</td>
+<td>Tick all that apply.</td>
+<td>Multiple choice: Customer data; Employee or personal data; Financial
+data; Source code; Internal documents; A MinIO system or account (for
+example Okta, Google Workspace, Salesforce, GitHub); Other</td>
+<td>S1 is Yes or Not sure</td>
+</tr>
+<tr class="odd">
+<td><strong>S3</strong></td>
+<td>How will it connect, and what will it do with the data?</td>
+<td>For example: “Reads Salesforce opportunities through an API to build
+reports.”</td>
+<td>Paragraph, required</td>
+<td>S1 is Yes or Not sure</td>
+</tr>
+<tr class="even">
+<td><strong>S4</strong></td>
+<td>Will the vendor use other companies to deliver this?</td>
+<td>Subcontractors or other service providers who would do part of the
+work or handle our data.</td>
+<td>Yes / No / Not sure, required</td>
+<td>Security section shown</td>
+</tr>
+<tr class="odd">
+<td><strong>S5</strong></td>
+<td>Which companies, and what will they do?</td>
+<td></td>
+<td>Paragraph, required</td>
+<td>S4 is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>S6</strong></td>
+<td>Does the vendor have a SOC 2 Type II report?</td>
+<td>An independent audit of the vendor’s security. Vendors usually share
+it on request or through a trust page.</td>
+<td>Yes / No / Not sure, required. Used in approvals</td>
+<td>S1 is Yes or Not sure</td>
+</tr>
+<tr class="odd">
+<td><strong>S7</strong></td>
+<td>Upload the SOC 2 Type II report</td>
+<td></td>
+<td>File upload, required</td>
+<td>S6 is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>S8</strong></td>
+<td>What security proof can the vendor give instead?</td>
+<td>For example: ISO 27001 certificate, a completed security
+questionnaire, or a penetration test summary.</td>
+<td>Paragraph, required</td>
+<td>S6 is No or Not sure</td>
+</tr>
+</tbody>
+</table>
+<p>[TBC: which request categories show the security section; for example
+Technology and Professional services categories, and any new vendor]</p>
+<p>[TBC: changes to approval conditions. D9.2, D9.4 and D9.9 are used in
+approval conditions today; the rules must be updated to use S1 and
+S6]</p>
+<p>Optional addition for Security to decide: “Will the vendor use our
+data to train AI models?” (Yes / No / Not sure), shown when S1 is Yes.
+Today’s D9.1 example list includes “prompts”, so AI tools are already in
+scope.</p>
+</section>
 </section>
 </main>
 

@@ -193,3 +193,35 @@ Agreed with Anthony 2026-12-10: four questions today (D6.1 to D6.4) become two, 
 | **Proposed description** | Name the companies you expect to meet or reach, and whether each is a customer, prospect or partner. Example: "Acme (customer), Globex (prospect)". If you don't know yet, write "Not known yet". |
 | **Type** | Paragraph, required |
 | **Shown for** | Trade shows, Conferences & seminars, Customer & partner events |
+
+## Part E. Security and compliance
+
+Recommendation 2026-12-10, for Anthony's decision. Twelve questions today (D9.1 to D9.12) become eight, most of them shown only when the vendor will touch MinIO data or systems. Plain language, fixed choices where possible.
+
+| **Today** | **Recommendation** | **Why** |
+|---|---|---|
+| **D9.2 Sensitive data access (PS20, SW24)** and **D9.4 Integrates with MinIO systems (PS21, SW26)** | Combine into S1, a yes/no gate | Both ask "will the vendor touch our data or systems?" and both feed approval conditions. [TBC: whether the two approval conditions route to the same people] |
+| **D9.12 Access, process, store or integrate (SW34)** | Cut | Repeats D9.2 and D9.4 in one question and drives nothing |
+| **D9.1 Type of data (SW23)**, **D9.3 Describe access or data (PS19, SW25)**, **D9.5 Which systems (PS22, SW27)** | Combine into S2, a checklist | A list of choices is easier for a new requester than a blank box, and Security can route and report on it |
+| **D9.6 Type of access, integration or connection (PS25, SW30)** | Keep as S3, one describe box | One place for the detail the checklist can't hold |
+| **D9.7 and D9.8 Subcontractors (PS23, SW28; PS24, SW29)** | Keep as S4 and S5, reworded | Plain wording; adds "Not sure" |
+| **D9.9 SOC 2 (PS26, SW31)** | Keep as S6, reworded | Used in approval conditions. Explains what SOC 2 is; adds "Not sure"; drops SW's description "If Yes → triggers Legal ... review", which reads backwards |
+| **D9.10 Upload SOC 2 (PS27, SW32)** | Keep as S7 | |
+| **D9.11 If no, explain why (PS28, SW33)** | Reword as S8 | Asks for what the vendor can provide instead, not why it has nothing |
+
+| **#** | **Proposed title** | **Proposed description** | **Type** | **Shown when** |
+|---|---|---|---|---|
+| **S1** | Will this vendor or tool see, store or connect to any MinIO data or systems? | For example: customer or employee information, internal documents, source code, or a login to a MinIO system. | Yes / No / Not sure, required. Used in approvals | Security section shown |
+| **S2** | What will it have access to? | Tick all that apply. | Multiple choice: Customer data; Employee or personal data; Financial data; Source code; Internal documents; A MinIO system or account (for example Okta, Google Workspace, Salesforce, GitHub); Other | S1 is Yes or Not sure |
+| **S3** | How will it connect, and what will it do with the data? | For example: "Reads Salesforce opportunities through an API to build reports." | Paragraph, required | S1 is Yes or Not sure |
+| **S4** | Will the vendor use other companies to deliver this? | Subcontractors or other service providers who would do part of the work or handle our data. | Yes / No / Not sure, required | Security section shown |
+| **S5** | Which companies, and what will they do? | | Paragraph, required | S4 is Yes |
+| **S6** | Does the vendor have a SOC 2 Type II report? | An independent audit of the vendor's security. Vendors usually share it on request or through a trust page. | Yes / No / Not sure, required. Used in approvals | S1 is Yes or Not sure |
+| **S7** | Upload the SOC 2 Type II report | | File upload, required | S6 is Yes |
+| **S8** | What security proof can the vendor give instead? | For example: ISO 27001 certificate, a completed security questionnaire, or a penetration test summary. | Paragraph, required | S6 is No or Not sure |
+
+[TBC: which request categories show the security section; for example Technology and Professional services categories, and any new vendor]
+
+[TBC: changes to approval conditions. D9.2, D9.4 and D9.9 are used in approval conditions today; the rules must be updated to use S1 and S6]
+
+Optional addition for Security to decide: "Will the vendor use our data to train AI models?" (Yes / No / Not sure), shown when S1 is Yes. Today's D9.1 example list includes "prompts", so AI tools are already in scope.

@@ -132,3 +132,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-09 | Business purpose, outcome, impact and success measures (D4.2 to D4.5) combined into one Business justification question |
 | 2026-12-10 | Recommendation for revenue questions (D6.1 to D6.4): two questions, Expected pipeline and Target accounts; GTM alignment dropped. Pending Anthony's decision |
 | 2026-12-10 | Revenue questions agreed as two; reworded in plain language for junior sales and marketing staff. Business justification as built recorded |
+| 2026-12-10 | Recommendation for security and compliance (D9.1 to D9.12): twelve questions to eight. Pending Anthony's decision |
