@@ -51,6 +51,60 @@ Review of the combined program as built by Anthony, from the full-page capture a
 
 Program settings seen in the capture: approval policy "Modular PR Flow" (11 steps) starting with manager approval; **Use the same approval workflow for change orders** on; **Track contracts and receive renewal reminders** on; **Invoice matching** 3-way match; **Purchase order virtual cards** can be issued per request; **Allow requestors to input savings in the request form** off; change order form and **AI instructions** not shown expanded.
 
+## Logic
+
+The combined program uses three kinds of logic, which the original programs did not: section conditions, answer limits ("Set available answers"), and amount thresholds. Rules as built, 2026-12-11.
+
+### Section conditions
+
+| **Section** | **Shown when** |
+|---|---|
+| **GTM Specifics** | Ramp department is any of 2500 Sales - Partners, 2100 Sales - Leadership, 2300 Sales - Commercial, 2400 Sales - Field Architects, 2200 Sales - Global Enterprise, 2700 Sales - Ops (Revenue Ops), 3600 Marketing - Design, 3800 Marketing - Partner, 3100 Marketing - Leadership, 3300 Marketing - Demand Generation, 3700 Marketing - Product Marketing, 3500 Marketing - Website & Operations, 3200 Marketing - Corporate Communications, 3400 Marketing - Strategic Events & Field Mktg **and** Expense Category is any of Trade shows, Conferences & seminars, Customer & partner events, Advertising, Content & syndication, Webinars & podcasts |
+| **IT Specifics** | Expense Category is any of IT equipment & hardware, Software subscriptions, Usage-based software |
+| **Request Information, Vendor Information, Compliance Specifics, Purchase Information** | Always |
+
+### Answer limits
+
+Rules are checked top to bottom; the first match applies.
+
+| **Question** | **If** | **Allowed answers** |
+|---|---|---|
+| **Request Type** | Vendor is New vendor | New Purchase; Pilot, Proof of Concept, Trial |
+| | Vendor is Existing vendor | Renewal; Amendment |
+| **Software Classification** | Request Type is Renewal | Add a new feature(s) or function(s) from the same vendor as existing tool; Renew existing tool, no features or functionality added |
+| | Request Type is Amendment | Add a new feature(s) or function(s) from the same vendor as existing tool |
+| | Request Type is Pilot, Proof of Concept, Trial or New Purchase | New tool; Replacement for existing tool; Add a new feature(s) or function(s) from the same vendor as existing tool; Add a new plugin(s) for an existing tool from a different vendor |
+
+### Amount thresholds
+
+| **Question** | **Shown when** |
+|---|---|
+| **Business Justification** | Amount (total) is greater than or equal to 1,000 USD |
+| **Vendor Selection Process** | Amount (total) is greater than or equal to 10,000 USD |
+
+### Question conditions
+
+| **Question** | **Shown when** |
+|---|---|
+| **Different Requestor** | On Behalf of is "I'm NOT the requestor, it's someone else in my department" or "I'm NOT the requestor, it's someone else in a different department" |
+| **Different Department** | On Behalf of is "I'm the requestor - different department will be charged" or "I'm NOT the requestor, it's someone else in a different department" |
+| **Vendor Details** | Vendor Interaction is Yes |
+| **Vendor Negotiation** | Vendor Interaction is Yes |
+| **Hardware Classification** | Expense Category is IT equipment & hardware |
+| **Helpdesk Reviewed** | Hardware Classification is "Replace existing laptop(s) or other hardware" |
+| **Existing hardware in inventory** | Expense Category is IT equipment & hardware |
+| **Software Classification** | Expense Category is Software subscriptions or Usage-based software |
+| **New Feature, Function, Plugin** | Software Classification is "Add a new feature(s) or function(s) from the same vendor as existing tool" or "Add a new plugin(s) for an existing tool from a different vendor" |
+| **Existing Alternatives** | Software Classification is New tool or Replacement for existing tool |
+| **Tool Comparisson** | Existing Alternatives is "Yes, I've checked with IT, an existing tool(s) can satisfy or can be configured to satisfy this request" |
+| **Number of Users** | Software Classification is New tool, a new feature or function, or a new plugin |
+| **Single Sign-on (SSO) Supported** | Software Classification is New tool or Replacement for existing tool |
+| **Data Classification, AI Utilization, Connectivity and Actions, Third Party Involvement** | Data Visibility and Processing is Yes |
+| **AI Training** | AI Utilization is Yes |
+| **Third Party Connectivity and Actions** | Third Party Involvement is Yes |
+
+Descriptions tell requesters who are unsure to answer "Yes" on Data Visibility and Processing, AI Utilization and Third Party Involvement, so the follow-up questions still appear when the requester doesn't know.
+
 ## Coverage: the 49 distinct questions
 
 | **Distinct question** | **In the combined program** | **Status** |

@@ -3345,6 +3345,224 @@ cards</strong> can be issued per request; <strong>Allow requestors to
 input savings in the request form</strong> off; change order form and
 <strong>AI instructions</strong> not shown expanded.</p>
 </section>
+<section id="logic" class="level2">
+<h2>Logic</h2>
+<p>The combined program uses three kinds of logic, which the original
+programs did not: section conditions, answer limits (“Set available
+answers”), and amount thresholds. Rules as built, 2026-12-11.</p>
+<section id="section-conditions" class="level3">
+<h3>Section conditions</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Section</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GTM Specifics</strong></td>
+<td>Ramp department is any of 2500 Sales - Partners, 2100 Sales -
+Leadership, 2300 Sales - Commercial, 2400 Sales - Field Architects, 2200
+Sales - Global Enterprise, 2700 Sales - Ops (Revenue Ops), 3600
+Marketing - Design, 3800 Marketing - Partner, 3100 Marketing -
+Leadership, 3300 Marketing - Demand Generation, 3700 Marketing - Product
+Marketing, 3500 Marketing - Website &amp; Operations, 3200 Marketing -
+Corporate Communications, 3400 Marketing - Strategic Events &amp; Field
+Mktg <strong>and</strong> Expense Category is any of Trade shows,
+Conferences &amp; seminars, Customer &amp; partner events, Advertising,
+Content &amp; syndication, Webinars &amp; podcasts</td>
+</tr>
+<tr class="even">
+<td><strong>IT Specifics</strong></td>
+<td>Expense Category is any of IT equipment &amp; hardware, Software
+subscriptions, Usage-based software</td>
+</tr>
+<tr class="odd">
+<td><strong>Request Information, Vendor Information, Compliance
+Specifics, Purchase Information</strong></td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="answer-limits" class="level3">
+<h3>Answer limits</h3>
+<p>Rules are checked top to bottom; the first match applies.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Question</strong></th>
+<th><strong>If</strong></th>
+<th><strong>Allowed answers</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Request Type</strong></td>
+<td>Vendor is New vendor</td>
+<td>New Purchase; Pilot, Proof of Concept, Trial</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Vendor is Existing vendor</td>
+<td>Renewal; Amendment</td>
+</tr>
+<tr class="odd">
+<td><strong>Software Classification</strong></td>
+<td>Request Type is Renewal</td>
+<td>Add a new feature(s) or function(s) from the same vendor as existing
+tool; Renew existing tool, no features or functionality added</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Request Type is Amendment</td>
+<td>Add a new feature(s) or function(s) from the same vendor as existing
+tool</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Request Type is Pilot, Proof of Concept, Trial or New Purchase</td>
+<td>New tool; Replacement for existing tool; Add a new feature(s) or
+function(s) from the same vendor as existing tool; Add a new plugin(s)
+for an existing tool from a different vendor</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="amount-thresholds" class="level3">
+<h3>Amount thresholds</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Question</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Business Justification</strong></td>
+<td>Amount (total) is greater than or equal to 1,000 USD</td>
+</tr>
+<tr class="even">
+<td><strong>Vendor Selection Process</strong></td>
+<td>Amount (total) is greater than or equal to 10,000 USD</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="question-conditions" class="level3">
+<h3>Question conditions</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Question</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Different Requestor</strong></td>
+<td>On Behalf of is “I’m NOT the requestor, it’s someone else in my
+department” or “I’m NOT the requestor, it’s someone else in a different
+department”</td>
+</tr>
+<tr class="even">
+<td><strong>Different Department</strong></td>
+<td>On Behalf of is “I’m the requestor - different department will be
+charged” or “I’m NOT the requestor, it’s someone else in a different
+department”</td>
+</tr>
+<tr class="odd">
+<td><strong>Vendor Details</strong></td>
+<td>Vendor Interaction is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>Vendor Negotiation</strong></td>
+<td>Vendor Interaction is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>Hardware Classification</strong></td>
+<td>Expense Category is IT equipment &amp; hardware</td>
+</tr>
+<tr class="even">
+<td><strong>Helpdesk Reviewed</strong></td>
+<td>Hardware Classification is “Replace existing laptop(s) or other
+hardware”</td>
+</tr>
+<tr class="odd">
+<td><strong>Existing hardware in inventory</strong></td>
+<td>Expense Category is IT equipment &amp; hardware</td>
+</tr>
+<tr class="even">
+<td><strong>Software Classification</strong></td>
+<td>Expense Category is Software subscriptions or Usage-based
+software</td>
+</tr>
+<tr class="odd">
+<td><strong>New Feature, Function, Plugin</strong></td>
+<td>Software Classification is “Add a new feature(s) or function(s) from
+the same vendor as existing tool” or “Add a new plugin(s) for an
+existing tool from a different vendor”</td>
+</tr>
+<tr class="even">
+<td><strong>Existing Alternatives</strong></td>
+<td>Software Classification is New tool or Replacement for existing
+tool</td>
+</tr>
+<tr class="odd">
+<td><strong>Tool Comparisson</strong></td>
+<td>Existing Alternatives is “Yes, I’ve checked with IT, an existing
+tool(s) can satisfy or can be configured to satisfy this request”</td>
+</tr>
+<tr class="even">
+<td><strong>Number of Users</strong></td>
+<td>Software Classification is New tool, a new feature or function, or a
+new plugin</td>
+</tr>
+<tr class="odd">
+<td><strong>Single Sign-on (SSO) Supported</strong></td>
+<td>Software Classification is New tool or Replacement for existing
+tool</td>
+</tr>
+<tr class="even">
+<td><strong>Data Classification, AI Utilization, Connectivity and
+Actions, Third Party Involvement</strong></td>
+<td>Data Visibility and Processing is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>AI Training</strong></td>
+<td>AI Utilization is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>Third Party Connectivity and Actions</strong></td>
+<td>Third Party Involvement is Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Descriptions tell requesters who are unsure to answer “Yes” on Data
+Visibility and Processing, AI Utilization and Third Party Involvement,
+so the follow-up questions still appear when the requester doesn’t
+know.</p>
+</section>
+</section>
 <section id="coverage-the-49-distinct-questions" class="level2">
 <h2>Coverage: the 49 distinct questions</h2>
 <table>

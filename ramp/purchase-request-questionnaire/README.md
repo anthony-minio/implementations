@@ -59,6 +59,7 @@ The final draft proposal also covers, for each program:
 | `PROGRAMS.md` | Current Ramp procurement programs: the paths being combined |
 | `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. `sections/03-PROPOSED-QUESTIONS.md` and `sections/04-COMBINED-PROGRAM-REVIEW.md` are written by hand; the other sections are generated. Never edit `output/` by hand |
 | `COA-EXPENSE-ACCOUNTS.md` | Expense, cost of revenue and fixed asset accounts from the NetSuite chart of accounts, for mapping request categories |
+| `HANDOFF.md` | Hand-off notes for a new session: where things are, decisions, preferences, next steps |
 | `CATEGORIES.md` | Every in-scope question grouped into categories, with a proposed category flow. The working list for the review |
 | `GENERAL-PROCUREMENT.md` | General Procurement Request as it is set up in Ramp today |
 | `PROFESSIONAL-SERVICES.md` | Professional Services Purchase Request as it is set up in Ramp today |
