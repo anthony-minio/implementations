@@ -57,7 +57,7 @@ The final draft proposal also covers, for each program:
 | File | Purpose |
 |---|---|
 | `PROGRAMS.md` | Current Ramp procurement programs: the paths being combined |
-| `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. `sections/03-PROPOSED-QUESTIONS.md` is written by hand; the other sections are generated. Never edit `output/` by hand |
+| `sections/`, `tools/`, `doc.env`, `output/` | Review document built with the create-doc skill: `python3 tools/make_sections.py` writes `sections/` from the capture files and `CATEGORIES.md`, then `bash tools/build.sh`. Published at https://claude.ai/artifact/WHhQAHwfQ5gprRZ2fi8HKc. `sections/03-PROPOSED-QUESTIONS.md` and `sections/04-COMBINED-PROGRAM-REVIEW.md` are written by hand; the other sections are generated. Never edit `output/` by hand |
 | `COA-EXPENSE-ACCOUNTS.md` | Expense, cost of revenue and fixed asset accounts from the NetSuite chart of accounts, for mapping request categories |
 | `CATEGORIES.md` | Every in-scope question grouped into categories, with a proposed category flow. The working list for the review |
 | `GENERAL-PROCUREMENT.md` | General Procurement Request as it is set up in Ramp today |
@@ -133,3 +133,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-10 | Recommendation for revenue questions (D6.1 to D6.4): two questions, Expected pipeline and Target accounts; GTM alignment dropped. Pending Anthony's decision |
 | 2026-12-10 | Revenue questions agreed as two; reworded in plain language for junior sales and marketing staff. Business justification as built recorded |
 | 2026-12-10 | Recommendation for security and compliance (D9.1 to D9.12): twelve questions to eight. Pending Anthony's decision |
+| 2026-12-11 | Combined program as built reviewed: coverage of the 49 distinct questions, remaining questions, observations and Ramp features (`sections/04-COMBINED-PROGRAM-REVIEW.md`) |
