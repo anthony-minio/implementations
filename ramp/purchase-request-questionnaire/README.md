@@ -137,3 +137,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-11 | Combined program as built reviewed: coverage of the 49 distinct questions, remaining questions, observations and Ramp features (`sections/04-COMBINED-PROGRAM-REVIEW.md`) |
 | 2026-12-11 | Request Type rule updated (existing vendors can choose any type); AI Training description fixed |
 | 2026-12-11 | Contract tracking reads uploaded documents only: upload required for Signed Contract; link plus optional PDF for click-through terms |
+| 2026-12-11 | Purchase Method: "Signed Contract" to be renamed "Contract to be signed"; draft or quote at request, signed copy after approval |

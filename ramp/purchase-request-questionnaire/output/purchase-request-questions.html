@@ -3775,52 +3775,54 @@ the combined program asks for documents instead</td>
 <section id="observations" class="level2">
 <h2>Observations</h2>
 <ol type="1">
-<li><strong>Timeline is missing.</strong> Approvers often need to know
-the deadline (a renewal date, an event date). Rather than a new
+<li><p><strong>Timeline is missing.</strong> Approvers often need to
+know the deadline (a renewal date, an event date). Rather than a new
 question, use the Frequency start date: change the Frequency description
 to “One-time or recurring? Recurring: billing frequency and contract
-dates. One-time: set the start date to the date you need it by.”</li>
-<li><strong>SOC 2 no longer drives anything.</strong> In the old
+dates. One-time: set the start date to the date you need it
+by.”</p></li>
+<li><p><strong>SOC 2 no longer drives anything.</strong> In the old
 programs the SOC 2 answer was used in approval conditions. Now
 Compliance Documentation Upload and Links are optional and nothing
 checks them. Either make Compliance Documentation Upload required when
 Data Visibility is Yes, or route Data Visibility = Yes to Security in
 the approval workflow and let Security ask for documents. [TBC: decide
-in the approval workflow review]</li>
-<li><strong>New vendor details: use vendor onboarding, not free
+in the approval workflow review]</p></li>
+<li><p><strong>New vendor details: use vendor onboarding, not free
 text.</strong> Vendor Details shows when Vendor Interaction is Yes, not
 when the vendor is new, and its answers stay as text on the request.
 Ramp’s vendor onboarding (the next review) asks the vendor itself for
 contact, address, tax and bank details and writes them to the vendor
 record. Recommended: drop Vendor Details, or show it only for a new
 vendor and ask only for the vendor contact’s name and email so
-onboarding can be sent.</li>
-<li><strong>Payment Terms: don’t ask the requester.</strong> It is now a
-required Number, not Ramp’s <strong>Net payment terms</strong> field, so
-the answer no longer flows to the PO. Payment terms belong to the vendor
-record (set at onboarding or from NetSuite) and to AP. Recommended:
-remove it, or switch back to the Net payment terms field and make it
-optional.</li>
-<li><strong>Request Type for existing vendors.</strong> Resolved
+onboarding can be sent.</p></li>
+<li><p><strong>Payment Terms: don’t ask the requester.</strong> It is
+now a required Number, not Ramp’s <strong>Net payment terms</strong>
+field, so the answer no longer flows to the PO. Payment terms belong to
+the vendor record (set at onboarding or from NetSuite) and to AP.
+Recommended: remove it, or switch back to the Net payment terms field
+and make it optional.</p></li>
+<li><p><strong>Request Type for existing vendors.</strong> Resolved
 2026-12-11: existing vendors can now choose any of the four request
 types, so a new product from an existing vendor can be a New
-Purchase.</li>
-<li><strong>GTM Specifics needs both a Sales or Marketing department and
-a GTM category.</strong> A trade show bought by another department, or
-with Different Department set to a Sales or Marketing department, may
+Purchase.</p></li>
+<li><p><strong>GTM Specifics needs both a Sales or Marketing department
+and a GTM category.</strong> A trade show bought by another department,
+or with Different Department set to a Sales or Marketing department, may
 skip the section. [TBC: whether “Ramp department” reads the Different
-Department answer or only the requester’s own department]</li>
-<li><strong>On Behalf of is optional.</strong> If left blank, Different
-Requestor and Different Department never show, which is the right
-default. Option 1 (“I’m the requestor - my department will be charged”)
-adds nothing; consider making the question a yes-or-no “Is this for
-someone else or another department?” with the two follow-ups.</li>
-<li><strong>Helpdesk Reviewed and Existing hardware in inventory ask the
-requester to vouch for IT.</strong> If IT approves hardware requests in
-the workflow, IT can check inventory and replacements itself.
+Department answer or only the requester’s own department]</p></li>
+<li><p><strong>On Behalf of is optional.</strong> If left blank,
+Different Requestor and Different Department never show, which is the
+right default. Option 1 (“I’m the requestor - my department will be
+charged”) adds nothing; consider making the question a yes-or-no “Is
+this for someone else or another department?” with the two
+follow-ups.</p></li>
+<li><p><strong>Helpdesk Reviewed and Existing hardware in inventory ask
+the requester to vouch for IT.</strong> If IT approves hardware requests
+in the workflow, IT can check inventory and replacements itself.
 Recommended: keep one question at most, or move the check to an IT
-approval step.</li>
-<li><strong>Small wording fixes.</strong>
+approval step.</p></li>
+<li><p><strong>Small wording fixes.</strong></p>
 <ul>
 <li>“Tool Comparisson” should read “Tool Comparison”.</li>
 <li>AI Training description now says “choose ‘Yes’” (fixed
@@ -3831,11 +3833,19 @@ approvers what it is.</li>
 <li>Number of Users does not show for “Replacement for existing tool”; a
 replacement also has a user count.</li>
 </ul></li>
-<li><strong>Compliance Specifics shows for every request.</strong> Data
-Visibility is asked of every category, including swag, shipping and
+<li><p><strong>Compliance Specifics shows for every request.</strong>
+Data Visibility is asked of every category, including swag, shipping and
 rent. Recommended: show the section only for categories that can involve
 data (Technology, Professional services, Contingent workforce, Marketing
-services) or for a new vendor.</li>
+services) or for a new vendor.</p></li>
+<li><p><strong>“Signed Contract” implies the contract is already
+signed.</strong> A purchase request should be approved before anything
+is signed. Rename the Purchase Method option to “Contract to be signed
+(MSA, order form or SOW)” and ask for the draft or quote; the signed
+copy is added after approval. Contracts signed before a request belong
+to the separate PO from Signed Contracts program, which is out of scope
+here. [TBC: who adds the signed copy after approval, the requester or
+Procurement]</p></li>
 </ol>
 </section>
 <section id="ramp-features-that-could-do-more-of-the-work" class="level2">
@@ -3864,12 +3874,14 @@ Worth writing once the questions are settled</td>
 a question type)</td>
 <td>Ramp scans uploaded documents and creates contract records with
 renewal reminders. This works only for uploaded documents, not links.
-Signed Contract: make Purchase Documentation Upload required. Online
-click-through agreement: the terms are often only a link, so ask for the
-link (required) and a PDF of the terms page if possible (optional); a
-PDF also records the terms as agreed, since online terms change.
-Otherwise Procurement adds the contract on the request after approval
-[TBC: confirm admins can add or edit the contract on a request, as the
+Contract to be signed: make Purchase Documentation Upload required for
+the draft contract, order form or quote; the signed copy is added after
+approval, and Ramp scans documents added later too. Online click-through
+agreement: the terms are often only a link, so ask for the link
+(required) and a PDF of the terms page if possible (optional); a PDF
+also records the terms as agreed, since online terms change. Otherwise
+Procurement adds the contract on the request after approval [TBC:
+confirm admins can add or edit the contract on a request, as the
 setting’s help text says]</td>
 </tr>
 <tr class="odd">
