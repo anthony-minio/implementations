@@ -138,3 +138,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-11 | Request Type rule updated (existing vendors can choose any type); AI Training description fixed |
 | 2026-12-11 | Contract tracking reads uploaded documents only: upload required for Signed Contract; link plus optional PDF for click-through terms |
 | 2026-12-11 | Purchase Method: "Signed Contract" to be renamed "Contract to be signed"; draft or quote at request, signed copy after approval |
+| 2026-12-11 | Purchase Method option renamed "Contract signing"; Purchase Documentation Upload required for it (Require this question if) |

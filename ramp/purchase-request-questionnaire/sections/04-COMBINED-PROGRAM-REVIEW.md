@@ -42,9 +42,9 @@ Review of the combined program as built by Anthony, from the full-page capture a
 | | Third Party Connectivity and Actions | Paragraph | Third Party Involvement is Yes |
 | | Compliance Documentation Upload | File upload, optional | Always |
 | | Compliance Documentation Links | Paragraph, optional | Always |
-| **Purchase Information** | Purchase Method | Single select: Signed Contract; Online click-through agreement; No contract required | Always |
+| **Purchase Information** | Purchase Method | Single select: Contract signing; Online click-through agreement; No contract required (updated 2026-12-11) | Always |
 | | Payment Terms | Number, required | Always |
-| | Purchase Documentation Upload | File upload, optional | Always |
+| | Purchase Documentation Upload | File upload | Always. Required when Purchase Method is Contract signing (2026-12-11) |
 | | Purchase Documentation Links | Paragraph, optional | Always |
 | | Message for Approvers | Text, optional | Always |
 | **Remaining Questions from Other Programs** | [TBC: contents not in the capture; the section was collapsed] | | |
@@ -53,7 +53,7 @@ Program settings seen in the capture: approval policy "Modular PR Flow" (11 step
 
 ## Logic
 
-The combined program uses three kinds of logic, which the original programs did not: section conditions, answer limits ("Set available answers"), and amount thresholds. Rules as built, 2026-12-11.
+The combined program uses four kinds of logic, which the original programs did not: section conditions, answer limits ("Set available answers"), amount thresholds, and conditional requirement ("Require this question if"). Rules as built, 2026-12-11.
 
 ### Section conditions
 
@@ -81,6 +81,12 @@ Rules are checked top to bottom; the first match applies.
 |---|---|
 | **Business Justification** | Amount (total) is greater than or equal to 1,000 USD |
 | **Vendor Selection Process** | Amount (total) is greater than or equal to 10,000 USD |
+
+### Conditional requirement
+
+| **Question** | **Required when** |
+|---|---|
+| **Purchase Documentation Upload** | Purchase Method is Contract signing |
 
 ### Question conditions
 
@@ -168,14 +174,14 @@ From the original programs, only these are not yet in the combined program. [TBC
    - Number of Users does not show for "Replacement for existing tool"; a replacement also has a user count.
 10. **Compliance Specifics shows for every request.** Data Visibility is asked of every category, including swag, shipping and rent. Recommended: show the section only for categories that can involve data (Technology, Professional services, Contingent workforce, Marketing services) or for a new vendor.
 
-11. **"Signed Contract" implies the contract is already signed.** A purchase request should be approved before anything is signed. Rename the Purchase Method option to "Contract to be signed (MSA, order form or SOW)" and ask for the draft or quote; the signed copy is added after approval. Contracts signed before a request belong to the separate PO from Signed Contracts program, which is out of scope here. [TBC: who adds the signed copy after approval, the requester or Procurement]
+11. **"Signed Contract" implied the contract was already signed.** Resolved 2026-12-11: the option is now "Contract signing", and Purchase Documentation Upload is required for it. Suggested follow-ups: in the upload description, say "draft contract, order form or quote" so requesters know nothing needs signing yet; and require Purchase Documentation Links when Purchase Method is Online click-through agreement, the same way. Contracts signed before a request belong to the separate PO from Signed Contracts program, out of scope here. [TBC: who adds the signed copy after approval, the requester or Procurement]
 
 ## Ramp features that could do more of the work
 
 | **Ramp feature** | **What it can replace or improve** |
 |---|---|
 | **AI instructions** (Advanced) | Prefill vendor, amount, start and end dates, purchase method and payment terms from an uploaded quote or contract. Today it is empty. Worth writing once the questions are settled |
-| **Track contracts and receive renewal reminders** (program setting under **Need to track renewals?**, on; not a question type) | Ramp scans uploaded documents and creates contract records with renewal reminders. This works only for uploaded documents, not links. Contract to be signed: make Purchase Documentation Upload required for the draft contract, order form or quote; the signed copy is added after approval, and Ramp scans documents added later too. Online click-through agreement: the terms are often only a link, so ask for the link (required) and a PDF of the terms page if possible (optional); a PDF also records the terms as agreed, since online terms change. Otherwise Procurement adds the contract on the request after approval [TBC: confirm admins can add or edit the contract on a request, as the setting's help text says] |
+| **Track contracts and receive renewal reminders** (program setting under **Need to track renewals?**, on; not a question type) | Ramp scans uploaded documents and creates contract records with renewal reminders. This works only for uploaded documents, not links. Contract signing: Purchase Documentation Upload is now required, for the draft contract, order form or quote; the signed copy is added after approval, and Ramp scans documents added later too. Online click-through agreement: the terms are often only a link, so ask for the link (required) and a PDF of the terms page if possible (optional); a PDF also records the terms as agreed, since online terms change. Otherwise Procurement adds the contract on the request after approval [TBC: confirm admins can add or edit the contract on a request, as the setting's help text says] |
 | **Vendor onboarding forms** (separate from the request form; not a question type; next review) | Collect vendor contact, address, tax and bank details from the vendor. The request only needs the vendor contact's name and email so onboarding can be sent. [TBC: how onboarding is started for a new vendor on a request] |
 | **Requester's Ramp department** | Already used: the form no longer asks the requester's department |
 | **Allow requestors to input savings in the request form** (off) | A structured savings figure from negotiation, which can be reported. Could sit alongside Vendor Negotiation |
