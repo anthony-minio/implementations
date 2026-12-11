@@ -45,7 +45,7 @@ Review of the combined program as built by Anthony, from the full-page capture a
 | **Purchase Information** | Purchase Method | Single select: Contract signing; Online click-through agreement; No contract required (updated 2026-12-11) | Always |
 | | Payment Terms | Number, required | Always |
 | | Purchase Documentation Upload | File upload | Always. Required when Purchase Method is Contract signing (2026-12-11) |
-| | Purchase Documentation Links | Paragraph, optional | Always |
+| | Purchase Documentation Links | Paragraph | Always. Required when Purchase Method is Online click-through agreement (2026-12-11) |
 | | Message for Approvers | Text, optional | Always |
 | **Remaining Questions from Other Programs** | [TBC: contents not in the capture; the section was collapsed] | | |
 
@@ -87,6 +87,7 @@ Rules are checked top to bottom; the first match applies.
 | **Question** | **Required when** |
 |---|---|
 | **Purchase Documentation Upload** | Purchase Method is Contract signing |
+| **Purchase Documentation Links** | Purchase Method is Online click-through agreement |
 
 ### Question conditions
 
@@ -174,7 +175,7 @@ From the original programs, only these are not yet in the combined program. [TBC
    - Number of Users does not show for "Replacement for existing tool"; a replacement also has a user count.
 10. **Compliance Specifics shows for every request.** Data Visibility is asked of every category, including swag, shipping and rent. Recommended: show the section only for categories that can involve data (Technology, Professional services, Contingent workforce, Marketing services) or for a new vendor.
 
-11. **"Signed Contract" implied the contract was already signed.** Resolved 2026-12-11: the option is now "Contract signing", and Purchase Documentation Upload is required for it. Suggested follow-ups: in the upload description, say "draft contract, order form or quote" so requesters know nothing needs signing yet; and require Purchase Documentation Links when Purchase Method is Online click-through agreement, the same way. Contracts signed before a request belong to the separate PO from Signed Contracts program, out of scope here. [TBC: who adds the signed copy after approval, the requester or Procurement]
+11. **"Signed Contract" implied the contract was already signed.** Resolved 2026-12-11: the option is now "Contract signing", and Purchase Documentation Upload is required for it. Suggested follow-ups: in the upload description, say "draft contract, order form or quote" so requesters know nothing needs signing yet; Purchase Documentation Links is now required for Online click-through agreement (2026-12-11). Contracts signed before a request belong to the separate PO from Signed Contracts program, out of scope here. [TBC: who adds the signed copy after approval, the requester or Procurement]
 
 ## Ramp features that could do more of the work
 
