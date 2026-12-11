@@ -135,3 +135,4 @@ Step 1 in progress. Program list captured 2026-11-20. General Procurement Reques
 | 2026-12-10 | Revenue questions agreed as two; reworded in plain language for junior sales and marketing staff. Business justification as built recorded |
 | 2026-12-10 | Recommendation for security and compliance (D9.1 to D9.12): twelve questions to eight. Pending Anthony's decision |
 | 2026-12-11 | Combined program as built reviewed: coverage of the 49 distinct questions, remaining questions, observations and Ramp features (`sections/04-COMBINED-PROGRAM-REVIEW.md`) |
+| 2026-12-11 | Request Type rule updated (existing vendors can choose any type); AI Training description fixed |

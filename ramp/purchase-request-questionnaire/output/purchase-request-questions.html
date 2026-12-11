@@ -3109,8 +3109,8 @@ testing.</p>
 <td>Request Type</td>
 <td>Single select: Pilot, Proof of Concept, Trial; New Purchase;
 Renewal; Amendment</td>
-<td>Always. New vendor: New Purchase or Pilot only. Existing vendor:
-Renewal or Amendment only</td>
+<td>Always. New vendor: New Purchase or Pilot only. Existing vendor: all
+four (updated 2026-12-11)</td>
 </tr>
 <tr class="odd">
 <td></td>
@@ -3415,7 +3415,8 @@ Specifics, Purchase Information</strong></td>
 <tr class="even">
 <td></td>
 <td>Vendor is Existing vendor</td>
-<td>Renewal; Amendment</td>
+<td>Renewal; Amendment; New Purchase; Pilot, Proof of Concept, Trial
+(updated 2026-12-11)</td>
 </tr>
 <tr class="odd">
 <td><strong>Software Classification</strong></td>
@@ -3800,13 +3801,10 @@ the answer no longer flows to the PO. Payment terms belong to the vendor
 record (set at onboarding or from NetSuite) and to AP. Recommended:
 remove it, or switch back to the Net payment terms field and make it
 optional.</li>
-<li><strong>Request Type blocks a new purchase from an existing
-vendor.</strong> With the vendor rule, an existing vendor can only be
-Renewal or Amendment. Buying a new product from AWS, Microsoft or
-Salesforce is a new purchase from an existing vendor. Recommended: allow
-New Purchase and Pilot for existing vendors too, and keep the rule only
-for new vendors (Renewal and Amendment are not possible with a new
-vendor).</li>
+<li><strong>Request Type for existing vendors.</strong> Resolved
+2026-12-11: existing vendors can now choose any of the four request
+types, so a new product from an existing vendor can be a New
+Purchase.</li>
 <li><strong>GTM Specifics needs both a Sales or Marketing department and
 a GTM category.</strong> A trade show bought by another department, or
 with Different Department set to a Sales or Marketing department, may
@@ -3825,8 +3823,8 @@ approval step.</li>
 <li><strong>Small wording fixes.</strong>
 <ul>
 <li>“Tool Comparisson” should read “Tool Comparison”.</li>
-<li>AI Training is a Boolean but its description says “write ‘unknown’”;
-change to “choose ‘Yes’”.</li>
+<li>AI Training description now says “choose ‘Yes’” (fixed
+2026-12-11).</li>
 <li>The first question is still titled “Title”; “Request name” tells
 approvers what it is.</li>
 <li>Data Classification has no “Other” option.</li>
@@ -3862,16 +3860,20 @@ Worth writing once the questions are settled</td>
 </tr>
 <tr class="even">
 <td><strong>Track contracts and receive renewal reminders</strong>
-(on)</td>
+(program setting under <strong>Need to track renewals?</strong>, on; not
+a question type)</td>
 <td>Ramp scans uploaded documents and creates contract records with
 renewal reminders. This works only if contracts are uploaded, so it is a
 reason to make Purchase Documentation Upload required when Purchase
 Method is Signed Contract</td>
 </tr>
 <tr class="odd">
-<td><strong>Vendor onboarding</strong></td>
-<td>Collects vendor contact, address, tax and bank details from the
-vendor. Replaces Vendor Details and Payment Terms on the request</td>
+<td><strong>Vendor onboarding forms</strong> (separate from the request
+form; not a question type; next review)</td>
+<td>Collect vendor contact, address, tax and bank details from the
+vendor. The request only needs the vendor contact’s name and email so
+onboarding can be sent. [TBC: how onboarding is started for a new vendor
+on a request]</td>
 </tr>
 <tr class="even">
 <td><strong>Requester’s Ramp department</strong></td>

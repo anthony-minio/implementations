@@ -11,7 +11,7 @@ Review of the combined program as built by Anthony, from the full-page capture a
 | | Purchase Request Detail | Amount (line items) | Always |
 | | Pay with Virtual Card? | Virtual card selection | Always |
 | **Request Information** | Expense Category | Single select, 33 options | Always |
-| | Request Type | Single select: Pilot, Proof of Concept, Trial; New Purchase; Renewal; Amendment | Always. New vendor: New Purchase or Pilot only. Existing vendor: Renewal or Amendment only |
+| | Request Type | Single select: Pilot, Proof of Concept, Trial; New Purchase; Renewal; Amendment | Always. New vendor: New Purchase or Pilot only. Existing vendor: all four (updated 2026-12-11) |
 | | Request Description | Paragraph | Always |
 | | Business Justification | Paragraph | Amount (total) is $1,000 or more |
 | | On Behalf of | Single select, 4 options, not required | Always |
@@ -70,7 +70,7 @@ Rules are checked top to bottom; the first match applies.
 | **Question** | **If** | **Allowed answers** |
 |---|---|---|
 | **Request Type** | Vendor is New vendor | New Purchase; Pilot, Proof of Concept, Trial |
-| | Vendor is Existing vendor | Renewal; Amendment |
+| | Vendor is Existing vendor | Renewal; Amendment; New Purchase; Pilot, Proof of Concept, Trial (updated 2026-12-11) |
 | **Software Classification** | Request Type is Renewal | Add a new feature(s) or function(s) from the same vendor as existing tool; Renew existing tool, no features or functionality added |
 | | Request Type is Amendment | Add a new feature(s) or function(s) from the same vendor as existing tool |
 | | Request Type is Pilot, Proof of Concept, Trial or New Purchase | New tool; Replacement for existing tool; Add a new feature(s) or function(s) from the same vendor as existing tool; Add a new plugin(s) for an existing tool from a different vendor |
@@ -156,13 +156,13 @@ From the original programs, only these are not yet in the combined program. [TBC
 2. **SOC 2 no longer drives anything.** In the old programs the SOC 2 answer was used in approval conditions. Now Compliance Documentation Upload and Links are optional and nothing checks them. Either make Compliance Documentation Upload required when Data Visibility is Yes, or route Data Visibility = Yes to Security in the approval workflow and let Security ask for documents. [TBC: decide in the approval workflow review]
 3. **New vendor details: use vendor onboarding, not free text.** Vendor Details shows when Vendor Interaction is Yes, not when the vendor is new, and its answers stay as text on the request. Ramp's vendor onboarding (the next review) asks the vendor itself for contact, address, tax and bank details and writes them to the vendor record. Recommended: drop Vendor Details, or show it only for a new vendor and ask only for the vendor contact's name and email so onboarding can be sent.
 4. **Payment Terms: don't ask the requester.** It is now a required Number, not Ramp's **Net payment terms** field, so the answer no longer flows to the PO. Payment terms belong to the vendor record (set at onboarding or from NetSuite) and to AP. Recommended: remove it, or switch back to the Net payment terms field and make it optional.
-5. **Request Type blocks a new purchase from an existing vendor.** With the vendor rule, an existing vendor can only be Renewal or Amendment. Buying a new product from AWS, Microsoft or Salesforce is a new purchase from an existing vendor. Recommended: allow New Purchase and Pilot for existing vendors too, and keep the rule only for new vendors (Renewal and Amendment are not possible with a new vendor).
+5. **Request Type for existing vendors.** Resolved 2026-12-11: existing vendors can now choose any of the four request types, so a new product from an existing vendor can be a New Purchase.
 6. **GTM Specifics needs both a Sales or Marketing department and a GTM category.** A trade show bought by another department, or with Different Department set to a Sales or Marketing department, may skip the section. [TBC: whether "Ramp department" reads the Different Department answer or only the requester's own department]
 7. **On Behalf of is optional.** If left blank, Different Requestor and Different Department never show, which is the right default. Option 1 ("I'm the requestor - my department will be charged") adds nothing; consider making the question a yes-or-no "Is this for someone else or another department?" with the two follow-ups.
 8. **Helpdesk Reviewed and Existing hardware in inventory ask the requester to vouch for IT.** If IT approves hardware requests in the workflow, IT can check inventory and replacements itself. Recommended: keep one question at most, or move the check to an IT approval step.
 9. **Small wording fixes.**
    - "Tool Comparisson" should read "Tool Comparison".
-   - AI Training is a Boolean but its description says "write 'unknown'"; change to "choose 'Yes'".
+   - AI Training description now says "choose 'Yes'" (fixed 2026-12-11).
    - The first question is still titled "Title"; "Request name" tells approvers what it is.
    - Data Classification has no "Other" option.
    - Number of Users does not show for "Replacement for existing tool"; a replacement also has a user count.
@@ -173,8 +173,8 @@ From the original programs, only these are not yet in the combined program. [TBC
 | **Ramp feature** | **What it can replace or improve** |
 |---|---|
 | **AI instructions** (Advanced) | Prefill vendor, amount, start and end dates, purchase method and payment terms from an uploaded quote or contract. Today it is empty. Worth writing once the questions are settled |
-| **Track contracts and receive renewal reminders** (on) | Ramp scans uploaded documents and creates contract records with renewal reminders. This works only if contracts are uploaded, so it is a reason to make Purchase Documentation Upload required when Purchase Method is Signed Contract |
-| **Vendor onboarding** | Collects vendor contact, address, tax and bank details from the vendor. Replaces Vendor Details and Payment Terms on the request |
+| **Track contracts and receive renewal reminders** (program setting under **Need to track renewals?**, on; not a question type) | Ramp scans uploaded documents and creates contract records with renewal reminders. This works only if contracts are uploaded, so it is a reason to make Purchase Documentation Upload required when Purchase Method is Signed Contract |
+| **Vendor onboarding forms** (separate from the request form; not a question type; next review) | Collect vendor contact, address, tax and bank details from the vendor. The request only needs the vendor contact's name and email so onboarding can be sent. [TBC: how onboarding is started for a new vendor on a request] |
 | **Requester's Ramp department** | Already used: the form no longer asks the requester's department |
 | **Allow requestors to input savings in the request form** (off) | A structured savings figure from negotiation, which can be reported. Could sit alongside Vendor Negotiation |
 | **Approval workflow conditions** | IT, Security and Legal checks (hardware inventory, data access, SOC 2) can be approval steps routed by Expense Category and Data Visibility rather than requester self-checks |
