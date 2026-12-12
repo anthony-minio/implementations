@@ -1316,8 +1316,86 @@ about 20 questions. The same vendor without a report answers about 31. A
 hardware vendor with no data access answers about 12.</p>
 </section>
 </section>
+<section id="downstream-data-check" class="level2">
+<h2>Downstream data check</h2>
+<p>Anthony, 2026-12-12: before cutting or changing any question, check
+whether Ramp, AP or the NetSuite sync needs the answer as a structured,
+machine-readable field. A document upload is not enough if a downstream
+process reads the field. [TBC: research into Ramp’s documentation in
+progress]</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Data</strong></th>
+<th><strong>Downstream use to check</strong></th>
+<th><strong>Status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tax ID (EIN / TIN)</strong></td>
+<td>1099 filing and TIN matching; NetSuite vendor Tax ID</td>
+<td>[TBC: keep as a field unless Ramp reads it from the W-9
+automatically]</td>
+</tr>
+<tr class="even">
+<td><strong>Tax classification (company, individual, LLC
+type)</strong></td>
+<td>1099 eligibility</td>
+<td>[TBC]</td>
+</tr>
+<tr class="odd">
+<td><strong>Legal name and business (DBA) name</strong></td>
+<td>Vendor record, 1099, NetSuite vendor name</td>
+<td>Kept</td>
+</tr>
+<tr class="even">
+<td><strong>Address and remit-to address</strong></td>
+<td>Vendor record, 1099 mailing, payment</td>
+<td>Kept, as Address fields</td>
+</tr>
+<tr class="odd">
+<td><strong>Country</strong></td>
+<td>W-8 handling, withholding, NetSuite subsidiary or currency</td>
+<td>Kept [TBC: field type]</td>
+</tr>
+<tr class="even">
+<td><strong>Bank details</strong></td>
+<td>Bill Pay</td>
+<td>[TBC: Ramp’s own secure bank details collection, or the bank letter
+upload]</td>
+</tr>
+<tr class="odd">
+<td><strong>Payment terms</strong></td>
+<td>Vendor record default terms; NetSuite terms</td>
+<td>[TBC: the current MinIO Vendor Form uses Ramp’s “Vendor net payment
+terms” field, which suggests vendor forms can write vendor record
+fields. Keep it, or set it in AP]</td>
+</tr>
+<tr class="even">
+<td><strong>Billing and remittance email</strong></td>
+<td>Payment notifications</td>
+<td>Kept</td>
+</tr>
+<tr class="odd">
+<td><strong>Currency</strong></td>
+<td>Bill Pay, NetSuite</td>
+<td>[TBC: add if Ramp needs it from the vendor]</td>
+</tr>
+</tbody>
+</table>
+<p>Rule for the forms: where Ramp offers a field type that writes to the
+vendor record (for example Address, Vendor net payment terms), use it
+instead of Text or File upload.</p>
+</section>
 <section id="cut-from-the-risk-questionnaire" class="level2">
 <h2>Cut from the risk questionnaire</h2>
+<p>Pending the downstream data check above.</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1332,7 +1410,9 @@ hardware vendor with no data access answers about 12.</p>
 <tbody>
 <tr class="odd">
 <td><strong>EIN / TIN</strong></td>
-<td>On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive</td>
+<td>On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive.
+[TBC: cut only if Ramp reads it from the W-9; otherwise keep it as a
+structured, secure field]</td>
 </tr>
 <tr class="even">
 <td><strong>Year established, business type, private or public,
@@ -1359,7 +1439,8 @@ onboarding</td>
 </tr>
 <tr class="even">
 <td><strong>Vendor net payment terms</strong></td>
-<td>Set by the contract and by AP, not by the vendor’s form</td>
+<td>Set by the contract and by AP. [TBC: the field may populate the
+vendor record; see the downstream data check]</td>
 </tr>
 <tr class="odd">
 <td><strong>Diversity ownership status</strong></td>

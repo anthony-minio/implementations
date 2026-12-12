@@ -166,16 +166,36 @@ SOC 2 Type I is a point-in-time review of how controls are designed, not a test 
 
 A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 questions. The same vendor without a report answers about 31. A hardware vendor with no data access answers about 12.
 
+## Downstream data check
+
+Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp, AP or the NetSuite sync needs the answer as a structured, machine-readable field. A document upload is not enough if a downstream process reads the field. [TBC: research into Ramp's documentation in progress]
+
+| **Data** | **Downstream use to check** | **Status** |
+|---|---|---|
+| **Tax ID (EIN / TIN)** | 1099 filing and TIN matching; NetSuite vendor Tax ID | [TBC: keep as a field unless Ramp reads it from the W-9 automatically] |
+| **Tax classification (company, individual, LLC type)** | 1099 eligibility | [TBC] |
+| **Legal name and business (DBA) name** | Vendor record, 1099, NetSuite vendor name | Kept |
+| **Address and remit-to address** | Vendor record, 1099 mailing, payment | Kept, as Address fields |
+| **Country** | W-8 handling, withholding, NetSuite subsidiary or currency | Kept [TBC: field type] |
+| **Bank details** | Bill Pay | [TBC: Ramp's own secure bank details collection, or the bank letter upload] |
+| **Payment terms** | Vendor record default terms; NetSuite terms | [TBC: the current MinIO Vendor Form uses Ramp's "Vendor net payment terms" field, which suggests vendor forms can write vendor record fields. Keep it, or set it in AP] |
+| **Billing and remittance email** | Payment notifications | Kept |
+| **Currency** | Bill Pay, NetSuite | [TBC: add if Ramp needs it from the vendor] |
+
+Rule for the forms: where Ramp offers a field type that writes to the vendor record (for example Address, Vendor net payment terms), use it instead of Text or File upload.
+
 ## Cut from the risk questionnaire
+
+Pending the downstream data check above.
 
 | **Question** | **Reason** |
 |---|---|
-| **EIN / TIN** | On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive |
+| **EIN / TIN** | On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive. [TBC: cut only if Ramp reads it from the W-9; otherwise keep it as a structured, secure field] |
 | **Year established, business type, private or public, registration number, Secretary of State verification, business license** | Rarely change a decision; ask only if Legal needs them |
 | **Industry / service category, description of product or service, purpose of the relationship** | Already on the purchase request (Expense Category, Request Description) |
 | **Other products or services, geographic market, unique aspects of the business model** | Sales information, not due diligence |
 | **Target go-live, implementation requirements, implementation contacts, support model, operational risks** | Belong to the purchase request or the contract, not vendor onboarding |
-| **Vendor net payment terms** | Set by the contract and by AP, not by the vendor's form |
+| **Vendor net payment terms** | Set by the contract and by AP. [TBC: the field may populate the vendor record; see the downstream data check] |
 | **Diversity ownership status** | [TBC: keep, optional, only if MinIO reports on supplier diversity] |
 | **References** | Rarely checked once a vendor is chosen; ask for them in sourcing for large purchases instead |
 | **Detailed security questions** (access control framework, vulnerability scanning tools, staff training, third-party vendor management, retention policy, employee access policies) | Kept in simpler form, but asked only when the vendor has no SOC 2 Type II or ISO 27001 report (Form 2, 3.5 to 3.15). Data flow diagrams and data residency cut; Security can ask for them |
