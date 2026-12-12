@@ -1,0 +1,1176 @@
+<title>Ramp vendor onboarding forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+
+:root {
+--paper: #fbfcfd;
+--ink: #16202b;
+--muted: #5b6673;
+--rule: #c9d0d8;
+--accent: #2e74b5;
+--head-bg: #1f3b5c;
+--head-ink: #ffffff;
+--label-bg: #eef1f5;
+--tbc-bg: #fff3d6;
+--tbc-ink: #7a5300;
+--font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+--font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+--font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+--paper: #13181e; --ink: #e3e8ee; --muted: #9aa5b1; --rule: #34404c; --accent: #7fb2e5;
+--head-bg: #24456b; --head-ink: #ffffff; --label-bg: #1d252e; --tbc-bg: #3a2f14; --tbc-ink: #f2cf7a;
+color-scheme: dark;
+}
+}
+:root[data-theme="dark"] {
+--paper: #13181e; --ink: #e3e8ee; --muted: #9aa5b1; --rule: #34404c; --accent: #7fb2e5;
+--head-bg: #24456b; --head-ink: #ffffff; --label-bg: #1d252e; --tbc-bg: #3a2f14; --tbc-ink: #f2cf7a;
+color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.55; padding-inline: 16px; padding-block: 2rem 4rem; }
+.doc { max-width: 46rem; margin-inline: auto; }
+.doc-head { display: grid; gap: .35rem; padding-block-end: 1.25rem; border-bottom: 1px solid var(--rule); margin-block-end: 1.5rem; }
+.doc-title { color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+.doc-sub { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.doc-meta { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+h1, h2, h3 { color: var(--accent); line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+section.level1 { margin-block: 1rem 3rem; }
+section.level2 { margin-block-start: 2rem; }
+.head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-block-end: .75rem; }
+.head-row > :first-child { min-width: 0; }
+p, ol, ul { margin-block: 0 .9rem; max-width: 65ch; }
+li + li { margin-block-start: .35rem; }
+figure { margin: 1.25rem 0 1.5rem; display: grid; gap: .5rem; justify-items: center; }
+figure img { max-width: 100% !important; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #ffffff; }
+figure img[style*="6.5in"] { width: 100% !important; }
+figcaption { font-size: .85rem; font-style: italic; color: var(--muted); text-align: center; max-width: 60ch; }
+.table-wrap { overflow-x: auto; margin-block: 1rem 1.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--rule); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+thead th { background: var(--head-bg); color: var(--head-ink); font-weight: 600; }
+table.kv td:first-child { background: var(--label-bg); font-weight: 600; width: 28%; }
+colgroup { display: none; }
+.tbc { font-family: var(--font-mono); font-size: .75em; background: var(--tbc-bg); color: var(--tbc-ink); padding: .05em .35em; border-radius: 3px; white-space: nowrap; }
+button.copy { font: 500 .75rem/1 var(--font-mono); letter-spacing: .03em; color: var(--accent); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: .4rem .7rem; cursor: pointer; white-space: nowrap; }
+button.copy:hover { border-color: var(--accent); }
+button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); min-height: 1em; }
+@media (prefers-reduced-motion: no-preference) { button.copy { transition: border-color .15s; } }
+</style>
+
+<main class="doc">
+  <header class="doc-head">
+    <h1 class="doc-title">Ramp vendor onboarding forms</h1>
+    <p class="doc-sub">Current forms and a proposed design: one
+onboarding form for every vendor, one supplemental form for higher-risk
+vendors</p>
+    <div class="doc-meta">
+      <span>Draft · updated 2026-12-12</span>
+      <button type="button" class="copy" id="copy-all">Copy whole document</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </header>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Ramp’s vendor forms are sent to vendors as a step in an approval
+workflow (Ramp: “Create and send vendor forms as part of your approval
+process”). MinIO has six today. This document captures them and proposes
+a simpler design.</p>
+<section id="goal" class="level2">
+<h2>Goal</h2>
+<p>Agreed with Anthony 2026-12-12:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Onboarding form</strong></td>
+<td>One form sent to every new vendor</td>
+</tr>
+<tr class="even">
+<td><strong>Supplemental form</strong></td>
+<td>A second form for higher-risk vendors only: software, hardware, and
+any vendor that will see or store MinIO or customer data</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="forms-in-ramp-today" class="level2">
+<h2>Forms in Ramp today</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Form</strong></th>
+<th><strong>Questions</strong></th>
+<th><strong>Approval workflows</strong></th>
+<th><strong>What it is</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MinIO Vendor Form</strong></td>
+<td>13</td>
+<td>4</td>
+<td>Company and contact details. Instructions say it is for vendors that
+are not software or professional services</td>
+</tr>
+<tr class="even">
+<td><strong>MinIO Vendor Onboarding &amp; Risk Assessment
+Questionnaire</strong></td>
+<td>112</td>
+<td>2</td>
+<td>Full due diligence: company, data, security, legal, insurance,
+continuity, sanctions, references</td>
+</tr>
+<tr class="odd">
+<td><strong>Bank Verification Letter or Voided Check</strong></td>
+<td>1</td>
+<td>6</td>
+<td>Bank details document</td>
+</tr>
+<tr class="even">
+<td><strong>W-9 or W-8 Tax Form</strong></td>
+<td>2</td>
+<td>4</td>
+<td>Tax form</td>
+</tr>
+<tr class="odd">
+<td><strong>MinIO Supplier Code of Conduct</strong></td>
+<td>6</td>
+<td>5</td>
+<td>Consent to the Supplier Code of Conduct</td>
+</tr>
+<tr class="even">
+<td><strong>Certificate of Insurance</strong></td>
+<td>1</td>
+<td>4</td>
+<td>Insurance certificate, if applicable</td>
+</tr>
+</tbody>
+</table>
+<p>Today a vendor can receive up to five separate forms, and the two
+main forms are chosen by the same split as the old purchase request
+programs (software and services versus everything else), which the
+combined program no longer uses.</p>
+</section>
+</section>
+<section id="current-forms" class="level1">
+<h1>Current forms</h1>
+<p>Captured 2026-12-12 from screenshots (<code>screenshots/</code>) and,
+for the risk questionnaire, text pasted by Anthony
+(<code>RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md</code>). Titles as in
+Ramp.</p>
+<section id="minio-vendor-form" class="level2">
+<h2>MinIO Vendor Form</h2>
+<p><strong>Vendor instructions:</strong> “This form is for general
+vendor requests that do not involve SaaS/software or professional
+services.**”</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Legal Company Name</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Country of Incorporation</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Year Established</td>
+<td>Number</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Company Website</td>
+<td>Link</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Primary Industry/Service Category</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Primary Contact Name</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>7</strong></td>
+<td>Title/Role</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>8</strong></td>
+<td>Email Address</td>
+<td>Email</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>9</strong></td>
+<td>Phone Number</td>
+<td>Number</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>10</strong></td>
+<td>Secondary Contact</td>
+<td>Text, description “optional”</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><strong>11</strong></td>
+<td>Headquarters Address</td>
+<td>Address</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><strong>12</strong></td>
+<td>Vendor net payment terms</td>
+<td>Vendor net payment terms</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><strong>13</strong></td>
+<td>Submitted By (Name)</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bank-verification-letter-or-voided-check" class="level2">
+<h2>Bank Verification Letter or Voided Check</h2>
+<p><strong>Vendor instructions:</strong> “Please upload your completed
+Bank Verification Letter or Voided Check”</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Please Upload your bank verification letter.</td>
+<td>File upload</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="w-9-or-w-8-tax-form" class="level2">
+<h2>W-9 or W-8 Tax Form</h2>
+<p><strong>Vendor instructions:</strong> “Please upload a completed and
+signed W-9 or applicable W-8 tax form.”</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Please upload your completed and signed W-9 or applicable W-8 tax
+form.</td>
+<td>Text. Ramp flags it “Remove sensitive data question”</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Upload contracts or documents</td>
+<td>File upload</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="minio-supplier-code-of-conduct" class="level2">
+<h2>MinIO Supplier Code of Conduct</h2>
+<p><strong>Vendor instructions:</strong> “Please review MinIO’s Vendor
+Code of Conduct: https://www.min.io/legal/supplier-code-of-conduct”</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Do you electronically consent to MinIO’s Vendor Code of Conduct?
+Description: “By selecting”Yes,” you confirm that you have reviewed the
+Supplier Code of Conduct linked above and agree to comply with its
+requirements.” Options: Yes, I electronically consent; No, I do not
+consent</td>
+<td>Choice</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>If you do not consent, Please explain why</td>
+<td>Text, shown on “No”</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Company Name: Description: “For questions or guidance, reach out to
+Compliance (compliance@minio.io) or Legal (legal@minio.io).”</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Name:</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Title</td>
+<td>Text</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Select a date</td>
+<td>Date</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="certificate-of-insurance" class="level2">
+<h2>Certificate of Insurance</h2>
+<p><strong>Vendor instructions:</strong> “Please upload a Certificate of
+Insurance, if applicable based on the nature of the engagement.”</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Upload contracts or documents. Description: “Proof of active
+business insurance coverage”</td>
+<td>File upload</td>
+<td>[TBC: not marked required in the preview]</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="minio-vendor-onboarding-risk-assessment-questionnaire" class="level2">
+<h2>MinIO Vendor Onboarding &amp; Risk Assessment Questionnaire</h2>
+<p>Grouped by topic. Ramp counts 112 questions, including follow-ups
+shown on “Yes”. The opening text estimates 30 to 45 minutes to complete.
+Answer options were not in the paste.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Topic</strong></th>
+<th><strong>Questions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NDA</strong></td>
+<td>Active NDA with MinIO (upload if yes)</td>
+</tr>
+<tr class="even">
+<td><strong>Company profile</strong></td>
+<td>Legal company name; DBA; country and state of incorporation; year
+established; business type; EIN / TIN; private or public; headquarters
+address; registered address; company registration number; ultimate
+parent; ownership structure; website</td>
+</tr>
+<tr class="odd">
+<td><strong>Contacts</strong></td>
+<td>Primary contact name, title, email, phone; secondary contact</td>
+</tr>
+<tr class="even">
+<td><strong>Products and relationship</strong></td>
+<td>Industry / service category; description of product or service;
+other products or services offered; regulatory licenses; geographic
+market; purpose of the relationship (with Other); unique aspects of the
+business model; supporting documents</td>
+</tr>
+<tr class="odd">
+<td><strong>Data access and handling</strong></td>
+<td>Access to MinIO systems or customer data, then: environments or APIs
+accessed; data types; data classification (with Other regulated data);
+offshoring or cloud storage (vendors, locations); data residency
+requirements; data flow diagrams or DPA upload; categories of MinIO data
+collected; retention policy; where data is stored; employee access
+policies</td>
+</tr>
+<tr class="even">
+<td><strong>Security program</strong></td>
+<td>Encryption in transit and at rest; formal information security
+program (summary and policy upload); security contact name, title,
+email, phone; Data Protection Officer; vulnerability scanning; incident
+response plan; third-party vendor management; staff training;
+need-to-know access control; MFA; certifications held</td>
+</tr>
+<tr class="odd">
+<td><strong>Incidents and legal</strong></td>
+<td>Security incidents or breaches in the past “three (5)” years, with
+audit findings; pending litigation affecting delivery; privacy or
+security enforcement actions</td>
+</tr>
+<tr class="even">
+<td><strong>Compliance documents</strong></td>
+<td>Upload SOC 2, ISO 27001, penetration test (last 12 months), DPA,
+GDPR / CCPA statement, privacy policy, with link fields; third-party
+penetration testing; additional documents; Secretary of State
+verification</td>
+</tr>
+<tr class="odd">
+<td><strong>Insurance and licences</strong></td>
+<td>Certificate of insurance including cyber liability; professional
+liability certificate; amount and type of coverage; business license;
+liability insurance certificate</td>
+</tr>
+<tr class="even">
+<td><strong>Diversity</strong></td>
+<td>Diversity ownership status (with Other)</td>
+</tr>
+<tr class="odd">
+<td><strong>Commercial</strong></td>
+<td>Vendor net payment terms; remit-to or operational address; target
+go-live or implementation deadline</td>
+</tr>
+<tr class="even">
+<td><strong>Continuity and support</strong></td>
+<td>Business continuity and disaster recovery plan; support model and
+SLAs; onboarding or integration requirements; implementation and support
+contacts; operational risks; supporting documents</td>
+</tr>
+<tr class="odd">
+<td><strong>Sanctions, ownership and regulatory</strong></td>
+<td>Business with sanctioned countries or parties; beneficial owners
+with 25% or more; pending regulatory investigations; sanctions, fines or
+penalties for export control, AML or anti-corruption in the past five
+years; supporting documents</td>
+</tr>
+<tr class="even">
+<td><strong>References</strong></td>
+<td>Two to three references, each with name, company, title, email,
+phone, relationship and context</td>
+</tr>
+<tr class="odd">
+<td><strong>Attestation</strong></td>
+<td>Submitter name, title, email, phone; typed signature; date</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="proposed-forms" class="level1">
+<h1>Proposed forms</h1>
+<p>Draft for review, 2026-12-12. Two forms replace the six. Plain
+language, short descriptions, and the right Ramp question type for each
+answer.</p>
+<section id="how-the-forms-are-sent" class="level2">
+<h2>How the forms are sent</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Form</strong></th>
+<th><strong>Sent when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Vendor onboarding</strong></td>
+<td>Every new vendor, as a step in the purchase request approval
+workflow [TBC: before or after the request is approved]</td>
+</tr>
+<tr class="even">
+<td><strong>Supplemental: security and risk</strong></td>
+<td>New vendor, and the request’s Expense Category is in the Technology
+group (Cloud infrastructure, Data center &amp; colocation, IT equipment
+&amp; hardware, Software subscriptions, Usage-based software)
+<strong>or</strong> the request’s Data Visibility and Processing answer
+is Yes</td>
+</tr>
+</tbody>
+</table>
+<p>[TBC: whether a vendor form step can be conditioned on request
+answers in the approval workflow; to confirm in the approval workflow
+review]</p>
+</section>
+<section id="form-1.-vendor-onboarding" class="level2">
+<h2>Form 1. Vendor onboarding</h2>
+<p><strong>Vendor instructions (proposed):</strong> “Welcome to MinIO.
+Please complete this form so we can set you up as a vendor and pay you.
+It takes about 10 minutes. Have your W-9 or W-8 and a bank letter or
+voided check ready.”</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Replaces</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Legal company name</td>
+<td>Text</td>
+<td>Yes</td>
+<td>Vendor Form 1; questionnaire</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Doing business as (if different)</td>
+<td>Text</td>
+<td>No</td>
+<td>Questionnaire DBA</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Company website</td>
+<td>Link</td>
+<td>No</td>
+<td>Vendor Form 4</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Country of incorporation</td>
+<td>Text [TBC: a country list if Ramp offers one]</td>
+<td>Yes</td>
+<td>Vendor Form 2</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Headquarters address</td>
+<td>Address</td>
+<td>Yes</td>
+<td>Vendor Form 11 (now optional)</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Remit-to address, if different</td>
+<td>Address</td>
+<td>No</td>
+<td>Questionnaire</td>
+</tr>
+<tr class="odd">
+<td><strong>7</strong></td>
+<td>Main contact: name and title</td>
+<td>Text</td>
+<td>Yes</td>
+<td>Vendor Form 6, 7</td>
+</tr>
+<tr class="even">
+<td><strong>8</strong></td>
+<td>Main contact: email</td>
+<td>Email</td>
+<td>Yes</td>
+<td>Vendor Form 8</td>
+</tr>
+<tr class="odd">
+<td><strong>9</strong></td>
+<td>Main contact: phone</td>
+<td>Text</td>
+<td>Yes</td>
+<td>Vendor Form 9 (was a Number field)</td>
+</tr>
+<tr class="even">
+<td><strong>10</strong></td>
+<td>Billing contact email (where we send remittance and payment
+questions)</td>
+<td>Email</td>
+<td>Yes</td>
+<td>New</td>
+</tr>
+<tr class="odd">
+<td><strong>11</strong></td>
+<td>Upload your completed and signed W-9 (US) or W-8 (outside the
+US)</td>
+<td>File upload</td>
+<td>Yes</td>
+<td>W-9 or W-8 form</td>
+</tr>
+<tr class="even">
+<td><strong>12</strong></td>
+<td>Upload a bank letter or voided check showing your account
+details</td>
+<td>File upload</td>
+<td>Yes</td>
+<td>Bank Verification form</td>
+</tr>
+<tr class="odd">
+<td><strong>13</strong></td>
+<td>Do you agree to MinIO’s Supplier Code of Conduct? Description with
+the link</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Code of Conduct form</td>
+</tr>
+<tr class="even">
+<td><strong>14</strong></td>
+<td>If no, please explain why</td>
+<td>Paragraph</td>
+<td>Yes, if 13 is No</td>
+<td>Code of Conduct form</td>
+</tr>
+<tr class="odd">
+<td><strong>15</strong></td>
+<td>Does your company, or its parent or subsidiaries, do business with
+any country, person or company under US sanctions (for example Cuba,
+Iran, North Korea, Syria, Russia)?</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Questionnaire</td>
+</tr>
+<tr class="even">
+<td><strong>16</strong></td>
+<td>If yes, please explain</td>
+<td>Paragraph</td>
+<td>Yes, if 15 is Yes</td>
+<td>Questionnaire</td>
+</tr>
+<tr class="odd">
+<td><strong>17</strong></td>
+<td>Upload a certificate of insurance, if you have one</td>
+<td>File upload</td>
+<td>No</td>
+<td>Certificate of Insurance form</td>
+</tr>
+<tr class="even">
+<td><strong>18</strong></td>
+<td>Your name and title</td>
+<td>Text</td>
+<td>Yes</td>
+<td>Vendor Form 13; Code of Conduct 4, 5</td>
+</tr>
+<tr class="odd">
+<td><strong>19</strong></td>
+<td>I confirm the information in this form is accurate</td>
+<td>Yes / No (or checkbox)</td>
+<td>Yes</td>
+<td>Questionnaire attestation</td>
+</tr>
+</tbody>
+</table>
+<p>Ramp records the submission date, so no date question is needed.</p>
+</section>
+<section id="form-2.-supplemental-security-and-risk" class="level2">
+<h2>Form 2. Supplemental: security and risk</h2>
+<p><strong>Vendor instructions (proposed):</strong> “MinIO and our
+customers trust us with their data, so we review the security of vendors
+who will handle it. Please answer for the product or service you are
+providing to MinIO. Attach documents where asked; links are fine if you
+publish them on a trust page.”</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S1</strong></td>
+<td>Upload your signed NDA with MinIO, if one exists</td>
+<td>File upload</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S2</strong></td>
+<td>What MinIO or customer data will you see, store or process?</td>
+<td>Multiple choice: Customer data; Employee or personal data; Financial
+data; Source code; Internal documents; Access to MinIO systems or
+accounts; None; Other</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S3</strong></td>
+<td>Where will that data be stored, and by which providers (for example
+AWS us-east-1)?</td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>S2 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>S4</strong></td>
+<td>Do you use other companies (subprocessors) to handle MinIO data?
+List them</td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>S2 is not None</td>
+</tr>
+<tr class="odd">
+<td><strong>S5</strong></td>
+<td>Will MinIO data be used to train AI models?</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>S2 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>S6</strong></td>
+<td>Which security certifications do you hold?</td>
+<td>Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP;
+None; Other</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S7</strong></td>
+<td>Upload or link your SOC 2 report or ISO 27001 certificate</td>
+<td>File upload and Paragraph for links</td>
+<td>Yes</td>
+<td>S6 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>S8</strong></td>
+<td>If you have no certification, describe your security program, or
+upload your security policy</td>
+<td>Paragraph and File upload</td>
+<td>Yes</td>
+<td>S6 is None</td>
+</tr>
+<tr class="odd">
+<td><strong>S9</strong></td>
+<td>Do you encrypt data in transit and at rest?</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S10</strong></td>
+<td>Do you require multi-factor authentication (MFA) for all access to
+systems holding MinIO data?</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S11</strong></td>
+<td>Have you had a security incident or data breach in the last 3 years?
+If yes, describe what happened and what you fixed</td>
+<td>Yes / No, then Paragraph</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S12</strong></td>
+<td>How quickly will you notify MinIO of a breach affecting our
+data?</td>
+<td>Single choice: Within 24 hours; Within 72 hours; Longer</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S13</strong></td>
+<td>When was your last penetration test? Upload or link the summary</td>
+<td>Date, then File upload</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S14</strong></td>
+<td>Security contact: name and email</td>
+<td>Text, Email</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S15</strong></td>
+<td>Upload your Data Processing Agreement (DPA) and privacy policy, or
+link them</td>
+<td>File upload and Paragraph</td>
+<td>No</td>
+<td>S2 includes personal data</td>
+</tr>
+<tr class="even">
+<td><strong>S16</strong></td>
+<td>Do you have a business continuity and disaster recovery plan?</td>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S17</strong></td>
+<td>Do you carry cyber liability insurance? Upload the certificate</td>
+<td>Yes / No, then File upload</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S18</strong></td>
+<td>Is there any pending litigation or regulatory investigation that
+could affect your service to MinIO?</td>
+<td>Yes / No, then Paragraph</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>S19</strong></td>
+<td>List owners with 25% or more of your company</td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>S20</strong></td>
+<td>Your name and title; I confirm this information is accurate</td>
+<td>Text; Yes / No</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cut-from-the-risk-questionnaire" class="level2">
+<h2>Cut from the risk questionnaire</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Question</strong></th>
+<th><strong>Reason</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EIN / TIN</strong></td>
+<td>On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive</td>
+</tr>
+<tr class="even">
+<td><strong>Year established, business type, private or public,
+registration number, Secretary of State verification, business
+license</strong></td>
+<td>Rarely change a decision; ask only if Legal needs them</td>
+</tr>
+<tr class="odd">
+<td><strong>Industry / service category, description of product or
+service, purpose of the relationship</strong></td>
+<td>Already on the purchase request (Expense Category, Request
+Description)</td>
+</tr>
+<tr class="even">
+<td><strong>Other products or services, geographic market, unique
+aspects of the business model</strong></td>
+<td>Sales information, not due diligence</td>
+</tr>
+<tr class="odd">
+<td><strong>Target go-live, implementation requirements, implementation
+contacts, support model, operational risks</strong></td>
+<td>Belong to the purchase request or the contract, not vendor
+onboarding</td>
+</tr>
+<tr class="even">
+<td><strong>Vendor net payment terms</strong></td>
+<td>Set by the contract and by AP, not by the vendor’s form</td>
+</tr>
+<tr class="odd">
+<td><strong>Diversity ownership status</strong></td>
+<td>[TBC: keep, optional, only if MinIO reports on supplier
+diversity]</td>
+</tr>
+<tr class="even">
+<td><strong>References</strong></td>
+<td>Rarely checked once a vendor is chosen; ask for them in sourcing for
+large purchases instead</td>
+</tr>
+<tr class="odd">
+<td><strong>Detailed security questions</strong> (access control
+framework, vulnerability scanning tools, staff training, third-party
+vendor management, retention policy, employee access policies, data flow
+diagrams, data residency)</td>
+<td>Covered by a SOC 2 or ISO 27001 report. Security can ask follow-up
+questions when there is no certification</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="errors-to-fix-if-the-current-forms-stay-in-use" class="level2">
+<h2>Errors to fix if the current forms stay in use</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Form</strong></th>
+<th><strong>Problem</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Risk questionnaire</strong></td>
+<td>“In the past three (5) years” gives two periods</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>“Do your third-party vendors perform regular penetration testing?”
+asks about the vendor’s vendors; it means the vendor</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>“COMPANY” is a placeholder in four questions; it should read
+“MinIO”</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Opening text estimates 30 to 45 minutes; with 112 questions this
+discourages completion</td>
+</tr>
+<tr class="odd">
+<td><strong>MinIO Vendor Form</strong></td>
+<td>Phone Number is a Number field, which drops leading zeros and “+”
+country codes</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Instructions limit it to non-software and non-services vendors, a
+split the combined purchase request program no longer uses</td>
+</tr>
+<tr class="odd">
+<td><strong>W-9 or W-8 Tax Form</strong></td>
+<td>The W-9 question is a Text field, flagged by Ramp as a sensitive
+data question, and not required; the upload is a separate generic
+“Upload contracts or documents” question</td>
+</tr>
+<tr class="even">
+<td><strong>Bank Verification</strong></td>
+<td>The only question is not required, so the form can be submitted
+empty</td>
+</tr>
+<tr class="odd">
+<td><strong>Certificate of Insurance</strong></td>
+<td>The question title is the generic “Upload contracts or
+documents”</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="observations" class="level2">
+<h2>Observations</h2>
+<ol type="1">
+<li><strong>Bank details are the highest fraud risk in vendor
+onboarding.</strong> Whatever form collects them, AP should confirm new
+or changed bank details by phone using a number already on file, not one
+from the same email or form. [TBC: whether Ramp verifies vendor bank
+details itself]</li>
+<li><strong>The forms should match the combined purchase
+request.</strong> The supplemental form repeats some of the request’s
+Compliance Specifics questions on purpose: the requester answers what
+the vendor will do; the vendor confirms how it protects the data.
+Security reviews both.</li>
+<li><strong>Sanctions and the Supplier Code of Conduct go to every
+vendor</strong>, because they apply regardless of risk level and take
+seconds to answer.</li>
+</ol>
+</section>
+</section>
+</main>
+
+<script>
+(function () {
+  const status = document.getElementById("status");
+
+  // Tables pandoc wrote without a header row are key/value tables.
+  document.querySelectorAll(".doc table").forEach((t) => {
+    if (!t.querySelector("thead")) t.classList.add("kv");
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    t.before(wrap);
+    wrap.append(t);
+  });
+
+  // Mark open questions so they stand out while reviewing.
+  const walker = document.createTreeWalker(document.querySelector(".doc"), NodeFilter.SHOW_TEXT);
+  const hits = [];
+  while (walker.nextNode()) if (walker.currentNode.nodeValue.includes("[TBC")) hits.push(walker.currentNode);
+  hits.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split(/(\[TBC[^\]]*\])/).forEach((part) => {
+      if (!part) return;
+      if (part.startsWith("[TBC")) {
+        const s = document.createElement("span");
+        s.className = "tbc";
+        s.textContent = part;
+        frag.append(s);
+      } else frag.append(part);
+    });
+    node.replaceWith(frag);
+  });
+
+  // Inline the look Google Docs keeps on paste; it ignores page stylesheets.
+  function forPaste(root) {
+    root.querySelectorAll("button.copy, .doc-meta").forEach((b) => b.remove());
+    root.querySelectorAll(".head-row").forEach((r) => r.replaceWith(...r.childNodes));
+    root.querySelectorAll(".table-wrap").forEach((w) => w.replaceWith(...w.childNodes));
+    root.querySelectorAll("h1, h2, h3").forEach((h) => (h.style.color = "#2E74B5"));
+    root.querySelectorAll("table").forEach((t) => {
+      t.setAttribute("style", "border-collapse:collapse;width:100%");
+      const kv = t.classList.contains("kv");
+      t.querySelectorAll("th, td").forEach((c) => {
+        c.setAttribute("style", "border:1px solid #BFC7D1;padding:4px 6px;vertical-align:top;font-size:10pt");
+      });
+      t.querySelectorAll("thead th").forEach((c) => {
+        c.style.background = "#1F3B5C";
+        c.style.color = "#FFFFFF";
+        c.style.fontWeight = "bold";
+      });
+      if (kv) t.querySelectorAll("tr > td:first-child").forEach((c) => {
+        c.style.background = "#F2F4F7";
+        c.style.fontWeight = "bold";
+      });
+    });
+    root.querySelectorAll("img").forEach((img) => {
+      const m = /([\d.]+)in/.exec(img.getAttribute("style") || "");
+      if (m) img.setAttribute("width", Math.round(parseFloat(m[1]) * 96));
+      img.removeAttribute("style");
+    });
+    root.querySelectorAll("figcaption").forEach((c) => c.setAttribute("style", "font-style:italic;color:#555555;font-size:9pt"));
+    root.querySelectorAll(".tbc").forEach((s) => s.setAttribute("style", "background:#FFF3D6"));
+    return root;
+  }
+
+  async function copy(source, label) {
+    const clone = forPaste(source.cloneNode(true));
+    const html = clone.outerHTML;
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([source.innerText], { type: "text/plain" }),
+        }),
+      ]);
+      status.textContent = "Copied " + label + ". Paste into Google Docs.";
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = label + " is selected. Press Ctrl+C (Cmd+C on a Mac) to copy it.";
+    }
+  }
+
+  document.querySelectorAll("section.level1, section.level2").forEach((sec) => {
+    const h = sec.querySelector(":scope > h1, :scope > h2");
+    if (!h) return;
+    const row = document.createElement("div");
+    row.className = "head-row";
+    h.before(row);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "copy";
+    b.textContent = "Copy section";
+    const label = h.textContent.trim();
+    b.addEventListener("click", () => copy(sec, "“" + label + "”"));
+    row.append(h, b);
+  });
+
+  document.getElementById("copy-all").addEventListener("click", () => copy(document.querySelector(".doc"), "the whole document"));
+})();
+</script>

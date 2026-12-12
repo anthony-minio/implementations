@@ -31,7 +31,7 @@ For picking this project up in a new session. Updated 2026-12-11.
 ## Next steps
 
 1. Anthony to respond to the observations in `sections/04-COMBINED-PROGRAM-REVIEW.md` (timeline, SOC 2, vendor details, payment terms, Request Type rule for existing vendors, wording fixes).
-2. Vendor onboarding forms: capture and review the same way (started 2026-12-11). Keep captures in `ramp/vendor-onboarding/` or a subfolder here [decide with Anthony].
+2. Vendor onboarding forms: `ramp/vendor-onboarding/` (README, screenshots, `RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md`). Working document there (create-doc), published at https://claude.ai/artifact/944pZKDwAF56QLPxQVLhh2. Goal: one onboarding form for every vendor plus a supplemental security and risk form for higher-risk vendors. Draft of both forms awaiting Anthony's review.
 3. Approval workflows: program uses "Modular PR Flow" (11 steps). FS-141 has the approval matrix and routing (benefits to Tamara, recruiting / contingent workforce to Erik Berg, IT to Mikey; Sheng, Jasmine >= $5,000 for purchase requests, Garima >= $10,000).
 4. Open TBCs: Frequency options; one-time fees on recurring requests; day count (364 vs 365); capitalization threshold; which categories are bought by PO (benefits, insurance, licenses, memberships); whether a User answer can route approvals.
 
