@@ -6,10 +6,10 @@ Draft for review, 2026-12-12. Two forms replace the six. Plain language, short d
 
 | **Form** | **Sent when** |
 |---|---|
-| **Vendor onboarding** | Every new vendor, as a step in the purchase request approval workflow [TBC: before or after the request is approved] |
+| **Vendor onboarding** | Every new vendor, in the vendor onboarding step of the purchase request approval workflow, together with Ramp's native Tax details and Payment details requests. Turn on **Require completion** so approval waits for the vendor [TBC: before or after the request is approved] |
 | **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes |
 
-[TBC: whether a vendor form step can be conditioned on request answers in the approval workflow; to confirm in the approval workflow review]
+Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. Ramp's documentation does not say whether vendor forms support conditional questions and sections the way request forms do [TBC: confirm in the form builder; the current Supplier Code of Conduct form already uses "Ask if"].
 
 ## Design principles
 
@@ -22,7 +22,7 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 ## Form 1. Vendor onboarding
 
-**Vendor instructions (proposed):** "Welcome to MinIO. Please complete this form so we can set you up as a vendor and pay you. It takes about 10 minutes. Have your tax form (W-9 or W-8) and bank details ready."
+**Vendor instructions (proposed):** "Welcome to MinIO. Please complete this form so we can set you up as a vendor. It takes about 5 minutes. Ramp will also ask you, securely, for your tax form (W-9 or W-8) and bank details."
 
 ### Section 1. About you
 
@@ -49,43 +49,30 @@ Vendor forms support the same logic as the purchase request program: sections, a
 | **2.4** | Should invoices and payment questions go to the same person? | Yes / No | Always |
 | **2.5** | Billing contact email | Email | 2.4 is No |
 
-### Section 3. Tax
+### Tax and payment: native Ramp steps
+
+Not questions in the custom form. The vendor onboarding step in the approval workflow also requests **Tax details** (W-9, or W-8 outside the US; Ramp parses the W-9 into structured fields) and **Payment details** (ACH, international wire or check; with bank account confirmation required). This replaces the W-9 or W-8 Tax Form and the Bank Verification Letter or Voided Check forms.
+
+### Section 3. Compliance
 
 | **#** | **Question** | **Type** | **Shown when** |
 |---|---|---|---|
-| **3.1** | Upload your completed and signed W-9 | File upload | 1.5 is United States |
-| **3.2** | Upload your completed and signed W-8 (W-8BEN-E for companies, W-8BEN for individuals) | File upload | 1.5 is Outside the United States |
+| **3.1** | Do you agree to MinIO's Supplier Code of Conduct (link)? | Yes / No | Always |
+| **3.2** | Please explain why not | Paragraph | 3.1 is No |
+| **3.3** | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions (for example Cuba, Iran, North Korea, Syria, Russia)? | Yes / No | Always |
+| **3.4** | Please explain | Paragraph | 3.3 is Yes |
+| **3.5** | Will your team work on site at a MinIO office or event? | Yes / No | Always |
+| **3.6** | Upload your certificate of insurance (general liability) | File upload | 3.5 is Yes |
+| **3.7** | Will you have access to MinIO or customer data, or to MinIO systems? | Yes / No / Not sure | Always. A Yes or Not sure tells MinIO to send the supplemental form if it has not been sent [TBC: whether the workflow can send it automatically on this answer] |
 
-### Section 4. Payment
-
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **4.1** | How would you like to be paid? | Single choice: Bank transfer to a US account (ACH); International wire; Card | Always [TBC: payment methods AP offers] |
-| **4.2** | Upload a bank letter or voided check showing the account name and number | File upload | 4.1 is Bank transfer to a US account |
-| **4.3** | Upload a bank letter showing the account name, SWIFT code, and account number or IBAN | File upload | 4.1 is International wire |
-
-[TBC: whether Ramp collects and verifies bank details itself, in which case 4.2 and 4.3 are replaced by Ramp's own fields]
-
-### Section 5. Compliance
+### Section 4. Confirm
 
 | **#** | **Question** | **Type** | **Shown when** |
 |---|---|---|---|
-| **5.1** | Do you agree to MinIO's Supplier Code of Conduct (link)? | Yes / No | Always |
-| **5.2** | Please explain why not | Paragraph | 5.1 is No |
-| **5.3** | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions (for example Cuba, Iran, North Korea, Syria, Russia)? | Yes / No | Always |
-| **5.4** | Please explain | Paragraph | 5.3 is Yes |
-| **5.5** | Will your team work on site at a MinIO office or event? | Yes / No | Always |
-| **5.6** | Upload your certificate of insurance (general liability) | File upload | 5.5 is Yes |
-| **5.7** | Will you have access to MinIO or customer data, or to MinIO systems? | Yes / No / Not sure | Always. A Yes or Not sure tells MinIO to send the supplemental form if it has not been sent [TBC: whether the workflow can send it automatically on this answer] |
+| **4.1** | Your name and title | Text | Always |
+| **4.2** | I confirm the information in this form is accurate | Yes / No | Always |
 
-### Section 6. Confirm
-
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **6.1** | Your name and title | Text | Always |
-| **6.2** | I confirm the information in this form is accurate | Yes / No | Always |
-
-A US company paid by ACH, with no on-site work and no data access, answers 19 questions; nobody sees all 28.
+A company with no on-site work and no data access answers 17 questions; nobody sees all 24. Tax and payment details are collected by Ramp's native steps.
 
 ## Form 2. Supplemental: security and risk
 
@@ -168,29 +155,33 @@ A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 que
 
 ## Downstream data check
 
-Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp, AP or the NetSuite sync needs the answer as a structured, machine-readable field. A document upload is not enough if a downstream process reads the field. [TBC: research into Ramp's documentation in progress]
+Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp, AP or the NetSuite sync needs the answer as a structured, machine-readable field. Researched in Ramp's public help center and API documentation, 2026-12-12; to confirm in the product or with the Ramp CSM.
 
-| **Data** | **Downstream use to check** | **Status** |
+**Finding:** Ramp's vendor onboarding workflow step has native parts for **Tax details** (request a W-9 or other tax documentation) and **Payment details** (request bank account information, with an option to require bank account confirmation). These write structured fields to the vendor record. A File upload question in a custom vendor form only stores the file; no Ramp document says it is read or mapped.
+
+| **Data** | **Downstream use** | **Recommendation** |
 |---|---|---|
-| **Tax ID (EIN / TIN)** | 1099 filing and TIN matching; NetSuite vendor Tax ID | [TBC: keep as a field unless Ramp reads it from the W-9 automatically] |
-| **Tax classification (company, individual, LLC type)** | 1099 eligibility | [TBC] |
-| **Legal name and business (DBA) name** | Vendor record, 1099, NetSuite vendor name | Kept |
-| **Address and remit-to address** | Vendor record, 1099 mailing, payment | Kept, as Address fields |
-| **Country** | W-8 handling, withholding, NetSuite subsidiary or currency | Kept [TBC: field type] |
-| **Bank details** | Bill Pay | [TBC: Ramp's own secure bank details collection, or the bank letter upload] |
-| **Payment terms** | Vendor record default terms; NetSuite terms | [TBC: the current MinIO Vendor Form uses Ramp's "Vendor net payment terms" field, which suggests vendor forms can write vendor record fields. Keep it, or set it in AP] |
-| **Billing and remittance email** | Payment notifications | Kept |
-| **Currency** | Bill Pay, NetSuite | [TBC: add if Ramp needs it from the vendor] |
+| **Tax ID (EIN / TIN) and TIN type** | 1099 filing; IRS TIN check runs once tax details are complete; syncs to NetSuite TIN | Collect through the native **Tax details** step, not the custom form. Ramp parses an uploaded W-9 into the fields or the vendor types them. Turn on **Require an uploaded tax document** |
+| **Federal tax classification** | 1099 eligibility (set automatically from Bill Pay spend and classification); syncs to NetSuite "is 1099 eligible" | Native Tax details step |
+| **Legal name and tax address** | Required tax details for every vendor | Native Tax details step |
+| **W-8 (non-US vendors)** | Tax record; upload only | Native Tax details step |
+| **Bank details (ACH, international wire)** | Bill Pay payment methods; not synced to NetSuite | Native **Payment details** step, with **require bank account confirmation** on. A bank letter is only needed when Ramp's ownership check asks for one; a custom upload question adds nothing |
+| **Payment terms** | Vendor record; syncs to NetSuite Terms | A form question can map to the vendor's payment terms ("Vendor net payment terms" question type). Keep it as that type, or set terms in AP [TBC: decide who sets terms] |
+| **Contact email and phone** | Sync to NetSuite Email and Phone (contact name does not sync) | Keep as Email and Text questions [TBC: whether a vendor form question can map to the vendor contact fields] |
+| **Mailing address** | Syncs to NetSuite default address | Keep as an Address question [TBC: whether it maps to the vendor record] |
+| **Currency and subsidiary** | Not in Ramp's NetSuite vendor sync; managed in NetSuite | Not asked on the form |
 
-Rule for the forms: where Ramp offers a field type that writes to the vendor record (for example Address, Vendor net payment terms), use it instead of Text or File upload.
+Sources: https://support.ramp.com/manage-vendor-tax-details, https://support.ramp.com/vendor-tin-verification, https://support.ramp.com/1099-filing-on-ramp, https://support.ramp.com/request-payment-tax-and-other-details-from-vendors, https://support.ramp.com/bank-account-confirmation, https://support.ramp.com/vendor-verification, https://support.ramp.com/configuring-procurement-workflows, https://support.ramp.com/two-way-vendor-information-sync
+
+Rule for the forms: where Ramp offers a native step or a field type that writes to the vendor record, use it instead of Text or File upload.
 
 ## Cut from the risk questionnaire
 
-Pending the downstream data check above.
+Checked against the downstream data check above.
 
 | **Question** | **Reason** |
 |---|---|
-| **EIN / TIN** | On the W-9 or W-8. Ramp flags tax IDs in free text as sensitive. [TBC: cut only if Ramp reads it from the W-9; otherwise keep it as a structured, secure field] |
+| **EIN / TIN** | Collected as a structured field by Ramp's native Tax details step; a free-text copy is flagged by Ramp as sensitive |
 | **Year established, business type, private or public, registration number, Secretary of State verification, business license** | Rarely change a decision; ask only if Legal needs them |
 | **Industry / service category, description of product or service, purpose of the relationship** | Already on the purchase request (Expense Category, Request Description) |
 | **Other products or services, geographic market, unique aspects of the business model** | Sales information, not due diligence |
@@ -216,6 +207,6 @@ Pending the downstream data check above.
 
 ## Observations
 
-1. **Bank details are the highest fraud risk in vendor onboarding.** Whatever form collects them, AP should confirm new or changed bank details by phone using a number already on file, not one from the same email or form. [TBC: whether Ramp verifies vendor bank details itself]
+1. **Bank details are the highest fraud risk in vendor onboarding.** Ramp's bank account confirmation is optional and, in Ramp's words, "does not guarantee against fraud". Turn it on, use vendor approvals for bank detail changes, and have AP confirm new or changed bank details by phone using a number already on file.
 2. **The forms should match the combined purchase request.** The supplemental form repeats some of the request's Compliance Specifics questions on purpose: the requester answers what the vendor will do; the vendor confirms how it protects the data. Security reviews both.
 3. **Sanctions and the Supplier Code of Conduct go to every vendor**, because they apply regardless of risk level and take seconds to answer.

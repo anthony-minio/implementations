@@ -27,3 +27,4 @@ All six forms captured 2026-12-12. Working document built with the create-doc sk
 | 2026-12-12 | Proposed forms redesigned with sections and conditional questions, so vendors see only what applies |
 | 2026-12-12 | Supplemental form: no-certification branch expanded (SOC 2 Type I, working toward, or none answer the core security questions) |
 | 2026-12-12 | Downstream data check added: no cut until confirmed Ramp, AP or NetSuite do not need the field (tax ID, classification, bank details, payment terms, currency) |
+| 2026-12-12 | Ramp docs checked: tax and bank details via native onboarding steps (structured, 1099 and NetSuite), not custom form uploads. Form 1 updated |
