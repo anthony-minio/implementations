@@ -112,18 +112,31 @@ A US company paid by ACH, with no on-site work and no data access, answers 19 qu
 
 ### Section 3. Security
 
+A vendor with a current SOC 2 Type II or ISO 27001 report uploads it and skips 3.5 to 3.15: an independent auditor has already tested those controls. A vendor without one answers them, so MinIO gets the same information from the vendor directly.
+
 | **#** | **Question** | **Type** | **Shown when** |
 |---|---|---|---|
-| **3.1** | Which of these do you hold? | Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; None | Always |
-| **3.2** | Upload or link the report or certificate | File upload and Paragraph | 3.1 is not None |
-| **3.3** | Do you encrypt data in transit and at rest? | Yes / No | 3.1 is None |
-| **3.4** | Do you require multi-factor authentication (MFA) for all access to systems holding MinIO data? | Yes / No | 3.1 is None |
-| **3.5** | When was your last penetration test? | Date | 3.1 is None |
-| **3.6** | Upload your security policy, or describe your security program | File upload and Paragraph | 3.1 is None |
-| **3.7** | Have you had a security incident or data breach in the last 3 years? | Yes / No | Always |
-| **3.8** | What happened, and what did you fix? | Paragraph | 3.7 is Yes |
-| **3.9** | How quickly will you tell MinIO about a breach affecting our data? | Single choice: Within 24 hours; Within 72 hours; Longer | 2.1 is not None |
-| **3.10** | Security contact: name and email | Text, Email | Always |
+| **3.1** | Which of these do you hold? | Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; Working toward one; None | Always |
+| **3.2** | Upload or link the report or certificate | File upload and Paragraph | 3.1 includes SOC 2 Type II, SOC 2 Type I, ISO 27001 or FedRAMP |
+| **3.3** | Which one, and when do you expect it? | Text and Date | 3.1 is Working toward one |
+| **3.4** | Have you completed a standard security questionnaire (SIG Lite, CAIQ or similar) you can share instead? Upload it | File upload, optional | 3.1 is Working toward one or None |
+| **3.5** | Do you encrypt data in transit and at rest? | Yes / No | 3.1 is SOC 2 Type I, Working toward one or None |
+| **3.6** | Do you require multi-factor authentication (MFA) for all access to systems holding MinIO data? | Yes / No | As 3.5 |
+| **3.7** | Is access to customer data limited to staff who need it, and reviewed regularly? | Yes / No | As 3.5 |
+| **3.8** | How often do you scan your systems for vulnerabilities? | Single choice: Continuously; Monthly; Quarterly; Less often; We don't | As 3.5 |
+| **3.9** | When was your last penetration test by an outside firm? Upload the summary if you can | Date, then File upload (optional) | As 3.5 |
+| **3.10** | Do you have a written incident response plan? | Yes / No | As 3.5 |
+| **3.11** | Do your staff complete security and privacy training at least once a year? | Yes / No | As 3.5 |
+| **3.12** | How do you check the security of your own vendors who handle our data? | Paragraph | As 3.5, and 2.3 is Yes |
+| **3.13** | How do you return or delete MinIO data when our contract ends? | Paragraph | As 3.5, and 2.1 is not None |
+| **3.14** | Upload your information security policy, if you have one | File upload, optional | As 3.5 |
+| **3.15** | Anything else about your security program we should know? | Paragraph, optional | As 3.5 |
+| **3.16** | Have you had a security incident or data breach in the last 3 years? | Yes / No | Always |
+| **3.17** | What happened, and what did you fix? | Paragraph | 3.16 is Yes |
+| **3.18** | How quickly will you tell MinIO about a breach affecting our data? | Single choice: Within 24 hours; Within 72 hours; Longer | 2.1 is not None |
+| **3.19** | Security contact: name and email | Text, Email | Always |
+
+SOC 2 Type I is a point-in-time review of how controls are designed, not a test of whether they work over time, so a Type I holder also answers 3.5 to 3.15.
 
 ### Section 4. Product-specific
 
@@ -151,7 +164,7 @@ A US company paid by ACH, with no on-site work and no data access, answers 19 qu
 | **6.1** | Your name and title | Text | Always |
 | **6.2** | I confirm the information in this form is accurate | Yes / No | Always |
 
-A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 questions; a hardware vendor with no data access answers about 12.
+A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 questions. The same vendor without a report answers about 31. A hardware vendor with no data access answers about 12.
 
 ## Cut from the risk questionnaire
 
@@ -165,7 +178,7 @@ A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 que
 | **Vendor net payment terms** | Set by the contract and by AP, not by the vendor's form |
 | **Diversity ownership status** | [TBC: keep, optional, only if MinIO reports on supplier diversity] |
 | **References** | Rarely checked once a vendor is chosen; ask for them in sourcing for large purchases instead |
-| **Detailed security questions** (access control framework, vulnerability scanning tools, staff training, third-party vendor management, retention policy, employee access policies, data flow diagrams, data residency) | Covered by a SOC 2 or ISO 27001 report. Security can ask follow-up questions when there is no certification |
+| **Detailed security questions** (access control framework, vulnerability scanning tools, staff training, third-party vendor management, retention policy, employee access policies) | Kept in simpler form, but asked only when the vendor has no SOC 2 Type II or ISO 27001 report (Form 2, 3.5 to 3.15). Data flow diagrams and data residency cut; Security can ask for them |
 
 ## Errors to fix if the current forms stay in use
 

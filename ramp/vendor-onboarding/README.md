@@ -25,3 +25,4 @@ All six forms captured 2026-12-12. Working document built with the create-doc sk
 | 2026-12-12 | MinIO Vendor Form screenshots (15); Risk Assessment Questionnaire pasted as text (`RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md`) |
 | 2026-12-12 | Remaining forms captured. Goal agreed: one onboarding form for every vendor, one supplemental form for higher-risk vendors. Working document created with proposed forms |
 | 2026-12-12 | Proposed forms redesigned with sections and conditional questions, so vendors see only what applies |
+| 2026-12-12 | Supplemental form: no-certification branch expanded (SOC 2 Type I, working toward, or none answer the core security questions) |
