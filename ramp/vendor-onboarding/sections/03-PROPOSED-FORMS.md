@@ -11,60 +11,147 @@ Draft for review, 2026-12-12. Two forms replace the six. Plain language, short d
 
 [TBC: whether a vendor form step can be conditioned on request answers in the approval workflow; to confirm in the approval workflow review]
 
+## Design principles
+
+Vendor forms support the same logic as the purchase request program: sections, and questions shown only for certain answers [TBC: confirm which logic types vendor forms support; the current Supplier Code of Conduct form uses "Ask if"]. The current forms barely use it. The proposed forms do:
+
+- **Ask the branching question first, then only what applies.** A US company never sees W-8 instructions; a vendor with a SOC 2 report never sees the detailed security questions the report already answers.
+- **One question per fact, with the right type.** Email as Email, phone as Text, documents as File upload.
+- **Every "Yes" that needs detail opens its own follow-up;** a "No" moves on.
+- **Plain language and one-line descriptions,** as in the purchase request program.
+
 ## Form 1. Vendor onboarding
 
-**Vendor instructions (proposed):** "Welcome to MinIO. Please complete this form so we can set you up as a vendor and pay you. It takes about 10 minutes. Have your W-9 or W-8 and a bank letter or voided check ready."
+**Vendor instructions (proposed):** "Welcome to MinIO. Please complete this form so we can set you up as a vendor and pay you. It takes about 10 minutes. Have your tax form (W-9 or W-8) and bank details ready."
 
-| **#** | **Question** | **Type** | **Required** | **Replaces** |
-|---|---|---|---|---|
-| **1** | Legal company name | Text | Yes | Vendor Form 1; questionnaire |
-| **2** | Doing business as (if different) | Text | No | Questionnaire DBA |
-| **3** | Company website | Link | No | Vendor Form 4 |
-| **4** | Country of incorporation | Text [TBC: a country list if Ramp offers one] | Yes | Vendor Form 2 |
-| **5** | Headquarters address | Address | Yes | Vendor Form 11 (now optional) |
-| **6** | Remit-to address, if different | Address | No | Questionnaire |
-| **7** | Main contact: name and title | Text | Yes | Vendor Form 6, 7 |
-| **8** | Main contact: email | Email | Yes | Vendor Form 8 |
-| **9** | Main contact: phone | Text | Yes | Vendor Form 9 (was a Number field) |
-| **10** | Billing contact email (where we send remittance and payment questions) | Email | Yes | New |
-| **11** | Upload your completed and signed W-9 (US) or W-8 (outside the US) | File upload | Yes | W-9 or W-8 form |
-| **12** | Upload a bank letter or voided check showing your account details | File upload | Yes | Bank Verification form |
-| **13** | Do you agree to MinIO's Supplier Code of Conduct? Description with the link | Yes / No | Yes | Code of Conduct form |
-| **14** | If no, please explain why | Paragraph | Yes, if 13 is No | Code of Conduct form |
-| **15** | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions (for example Cuba, Iran, North Korea, Syria, Russia)? | Yes / No | Yes | Questionnaire |
-| **16** | If yes, please explain | Paragraph | Yes, if 15 is Yes | Questionnaire |
-| **17** | Upload a certificate of insurance, if you have one | File upload | No | Certificate of Insurance form |
-| **18** | Your name and title | Text | Yes | Vendor Form 13; Code of Conduct 4, 5 |
-| **19** | I confirm the information in this form is accurate | Yes / No (or checkbox) | Yes | Questionnaire attestation |
+### Section 1. About you
 
-Ramp records the submission date, so no date question is needed.
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **1.1** | Are you a company or an individual (sole proprietor or freelancer)? | Single choice: Company; Individual | Always |
+| **1.2** | Legal company name | Text | 1.1 is Company |
+| **1.3** | Your full legal name | Text | 1.1 is Individual |
+| **1.4** | Business or trading name, if different | Text, optional | Always |
+| **1.5** | Where is your business based? | Single choice: United States; Outside the United States | Always |
+| **1.6** | Country | Text [TBC: country list] | 1.5 is Outside the United States |
+| **1.7** | Business address | Address | Always |
+| **1.8** | Is your payment (remit-to) address the same as your business address? | Yes / No | Always |
+| **1.9** | Remit-to address | Address | 1.8 is No |
+| **1.10** | Website | Link, optional | 1.1 is Company |
+
+### Section 2. Contacts
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **2.1** | Main contact: name and title | Text | Always |
+| **2.2** | Main contact: email | Email | Always |
+| **2.3** | Main contact: phone, with country code | Text | Always |
+| **2.4** | Should invoices and payment questions go to the same person? | Yes / No | Always |
+| **2.5** | Billing contact email | Email | 2.4 is No |
+
+### Section 3. Tax
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **3.1** | Upload your completed and signed W-9 | File upload | 1.5 is United States |
+| **3.2** | Upload your completed and signed W-8 (W-8BEN-E for companies, W-8BEN for individuals) | File upload | 1.5 is Outside the United States |
+
+### Section 4. Payment
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **4.1** | How would you like to be paid? | Single choice: Bank transfer to a US account (ACH); International wire; Card | Always [TBC: payment methods AP offers] |
+| **4.2** | Upload a bank letter or voided check showing the account name and number | File upload | 4.1 is Bank transfer to a US account |
+| **4.3** | Upload a bank letter showing the account name, SWIFT code, and account number or IBAN | File upload | 4.1 is International wire |
+
+[TBC: whether Ramp collects and verifies bank details itself, in which case 4.2 and 4.3 are replaced by Ramp's own fields]
+
+### Section 5. Compliance
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **5.1** | Do you agree to MinIO's Supplier Code of Conduct (link)? | Yes / No | Always |
+| **5.2** | Please explain why not | Paragraph | 5.1 is No |
+| **5.3** | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions (for example Cuba, Iran, North Korea, Syria, Russia)? | Yes / No | Always |
+| **5.4** | Please explain | Paragraph | 5.3 is Yes |
+| **5.5** | Will your team work on site at a MinIO office or event? | Yes / No | Always |
+| **5.6** | Upload your certificate of insurance (general liability) | File upload | 5.5 is Yes |
+| **5.7** | Will you have access to MinIO or customer data, or to MinIO systems? | Yes / No / Not sure | Always. A Yes or Not sure tells MinIO to send the supplemental form if it has not been sent [TBC: whether the workflow can send it automatically on this answer] |
+
+### Section 6. Confirm
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **6.1** | Your name and title | Text | Always |
+| **6.2** | I confirm the information in this form is accurate | Yes / No | Always |
+
+A US company paid by ACH, with no on-site work and no data access, answers 19 questions; nobody sees all 28.
 
 ## Form 2. Supplemental: security and risk
 
-**Vendor instructions (proposed):** "MinIO and our customers trust us with their data, so we review the security of vendors who will handle it. Please answer for the product or service you are providing to MinIO. Attach documents where asked; links are fine if you publish them on a trust page."
+**Vendor instructions (proposed):** "MinIO and our customers trust us with their data, so we review the security of vendors who handle it. Answer for the product or service you are providing to MinIO. If you have a SOC 2 or ISO 27001 report, most questions are skipped."
 
-| **#** | **Question** | **Type** | **Required** | **Shown when** |
-|---|---|---|---|---|
-| **S1** | Upload your signed NDA with MinIO, if one exists | File upload | No | Always |
-| **S2** | What MinIO or customer data will you see, store or process? | Multiple choice: Customer data; Employee or personal data; Financial data; Source code; Internal documents; Access to MinIO systems or accounts; None; Other | Yes | Always |
-| **S3** | Where will that data be stored, and by which providers (for example AWS us-east-1)? | Paragraph | Yes | S2 is not None |
-| **S4** | Do you use other companies (subprocessors) to handle MinIO data? List them | Paragraph | Yes | S2 is not None |
-| **S5** | Will MinIO data be used to train AI models? | Yes / No | Yes | S2 is not None |
-| **S6** | Which security certifications do you hold? | Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; None; Other | Yes | Always |
-| **S7** | Upload or link your SOC 2 report or ISO 27001 certificate | File upload and Paragraph for links | Yes | S6 is not None |
-| **S8** | If you have no certification, describe your security program, or upload your security policy | Paragraph and File upload | Yes | S6 is None |
-| **S9** | Do you encrypt data in transit and at rest? | Yes / No | Yes | Always |
-| **S10** | Do you require multi-factor authentication (MFA) for all access to systems holding MinIO data? | Yes / No | Yes | Always |
-| **S11** | Have you had a security incident or data breach in the last 3 years? If yes, describe what happened and what you fixed | Yes / No, then Paragraph | Yes | Always |
-| **S12** | How quickly will you notify MinIO of a breach affecting our data? | Single choice: Within 24 hours; Within 72 hours; Longer | Yes | Always |
-| **S13** | When was your last penetration test? Upload or link the summary | Date, then File upload | No | Always |
-| **S14** | Security contact: name and email | Text, Email | Yes | Always |
-| **S15** | Upload your Data Processing Agreement (DPA) and privacy policy, or link them | File upload and Paragraph | No | S2 includes personal data |
-| **S16** | Do you have a business continuity and disaster recovery plan? | Yes / No | Yes | Always |
-| **S17** | Do you carry cyber liability insurance? Upload the certificate | Yes / No, then File upload | Yes | Always |
-| **S18** | Is there any pending litigation or regulatory investigation that could affect your service to MinIO? | Yes / No, then Paragraph | Yes | Always |
-| **S19** | List owners with 25% or more of your company | Paragraph | Yes | Always |
-| **S20** | Your name and title; I confirm this information is accurate | Text; Yes / No | Yes | Always |
+### Section 1. What you provide
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **1.1** | What are you providing to MinIO? | Multiple choice: Software we use online (SaaS or cloud service); Software installed on MinIO systems; Hardware; Services where your people access MinIO systems or data | Always |
+| **1.2** | Upload your signed NDA with MinIO, if one exists | File upload, optional | Always |
+
+### Section 2. Data
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **2.1** | What MinIO or customer data will you see, store or process? | Multiple choice: None; Customer data; Employee or personal data; Financial data; Source code; Internal documents; Access to MinIO systems or accounts; Other | Always |
+| **2.2** | Where will the data be stored, and with which providers? Example: "AWS, us-east-1" | Paragraph | 2.1 is not None |
+| **2.3** | Do other companies (subprocessors) handle MinIO data for you? | Yes / No | 2.1 is not None |
+| **2.4** | List them and what they do | Paragraph | 2.3 is Yes |
+| **2.5** | Does your product use AI on MinIO data? | Yes / No | 2.1 is not None |
+| **2.6** | Will MinIO data be used to train AI models? | Yes / No | 2.5 is Yes |
+| **2.7** | Upload or link your Data Processing Agreement (DPA) and privacy policy | File upload and Paragraph | 2.1 includes Customer data or Employee or personal data |
+
+### Section 3. Security
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **3.1** | Which of these do you hold? | Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; None | Always |
+| **3.2** | Upload or link the report or certificate | File upload and Paragraph | 3.1 is not None |
+| **3.3** | Do you encrypt data in transit and at rest? | Yes / No | 3.1 is None |
+| **3.4** | Do you require multi-factor authentication (MFA) for all access to systems holding MinIO data? | Yes / No | 3.1 is None |
+| **3.5** | When was your last penetration test? | Date | 3.1 is None |
+| **3.6** | Upload your security policy, or describe your security program | File upload and Paragraph | 3.1 is None |
+| **3.7** | Have you had a security incident or data breach in the last 3 years? | Yes / No | Always |
+| **3.8** | What happened, and what did you fix? | Paragraph | 3.7 is Yes |
+| **3.9** | How quickly will you tell MinIO about a breach affecting our data? | Single choice: Within 24 hours; Within 72 hours; Longer | 2.1 is not None |
+| **3.10** | Security contact: name and email | Text, Email | Always |
+
+### Section 4. Product-specific
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **4.1** | Does it support single sign-on (SSO), and automatic account set-up and removal (SCIM)? | Single choice: SSO and SCIM; SSO only; Neither | 1.1 includes Software we use online |
+| **4.2** | How do you provide security updates, and for how long? | Paragraph | 1.1 includes Software installed on MinIO systems or Hardware |
+| **4.3** | Are the people who access our systems background-checked? | Yes / No | 1.1 includes Services where your people access MinIO systems or data |
+
+### Section 5. Business risk
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **5.1** | Do you have a business continuity and disaster recovery plan? | Yes / No | 1.1 includes Software we use online |
+| **5.2** | Do you carry cyber liability insurance? | Yes / No | 2.1 is not None |
+| **5.3** | Upload the certificate | File upload | 5.2 is Yes |
+| **5.4** | Is there any pending litigation or regulatory investigation that could affect your service to MinIO? | Yes / No | Always |
+| **5.5** | Please describe | Paragraph | 5.4 is Yes |
+| **5.6** | List owners with 25% or more of your company | Paragraph | Always |
+
+### Section 6. Confirm
+
+| **#** | **Question** | **Type** | **Shown when** |
+|---|---|---|---|
+| **6.1** | Your name and title | Text | Always |
+| **6.2** | I confirm the information in this form is accurate | Yes / No | Always |
+
+A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 questions; a hardware vendor with no data access answers about 12.
 
 ## Cut from the risk questionnaire
 

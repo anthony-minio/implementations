@@ -577,351 +577,677 @@ is Yes</td>
 answers in the approval workflow; to confirm in the approval workflow
 review]</p>
 </section>
+<section id="design-principles" class="level2">
+<h2>Design principles</h2>
+<p>Vendor forms support the same logic as the purchase request program:
+sections, and questions shown only for certain answers [TBC: confirm
+which logic types vendor forms support; the current Supplier Code of
+Conduct form uses “Ask if”]. The current forms barely use it. The
+proposed forms do:</p>
+<ul>
+<li><strong>Ask the branching question first, then only what
+applies.</strong> A US company never sees W-8 instructions; a vendor
+with a SOC 2 report never sees the detailed security questions the
+report already answers.</li>
+<li><strong>One question per fact, with the right type.</strong> Email
+as Email, phone as Text, documents as File upload.</li>
+<li><strong>Every “Yes” that needs detail opens its own
+follow-up;</strong> a “No” moves on.</li>
+<li><strong>Plain language and one-line descriptions,</strong> as in the
+purchase request program.</li>
+</ul>
+</section>
 <section id="form-1.-vendor-onboarding" class="level2">
 <h2>Form 1. Vendor onboarding</h2>
 <p><strong>Vendor instructions (proposed):</strong> “Welcome to MinIO.
 Please complete this form so we can set you up as a vendor and pay you.
-It takes about 10 minutes. Have your W-9 or W-8 and a bank letter or
-voided check ready.”</p>
+It takes about 10 minutes. Have your tax form (W-9 or W-8) and bank
+details ready.”</p>
+<section id="section-1.-about-you" class="level3">
+<h3>Section 1. About you</h3>
 <table>
 <colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th><strong>#</strong></th>
 <th><strong>Question</strong></th>
 <th><strong>Type</strong></th>
-<th><strong>Required</strong></th>
-<th><strong>Replaces</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>1</strong></td>
-<td>Legal company name</td>
-<td>Text</td>
-<td>Yes</td>
-<td>Vendor Form 1; questionnaire</td>
-</tr>
-<tr class="even">
-<td><strong>2</strong></td>
-<td>Doing business as (if different)</td>
-<td>Text</td>
-<td>No</td>
-<td>Questionnaire DBA</td>
-</tr>
-<tr class="odd">
-<td><strong>3</strong></td>
-<td>Company website</td>
-<td>Link</td>
-<td>No</td>
-<td>Vendor Form 4</td>
-</tr>
-<tr class="even">
-<td><strong>4</strong></td>
-<td>Country of incorporation</td>
-<td>Text [TBC: a country list if Ramp offers one]</td>
-<td>Yes</td>
-<td>Vendor Form 2</td>
-</tr>
-<tr class="odd">
-<td><strong>5</strong></td>
-<td>Headquarters address</td>
-<td>Address</td>
-<td>Yes</td>
-<td>Vendor Form 11 (now optional)</td>
-</tr>
-<tr class="even">
-<td><strong>6</strong></td>
-<td>Remit-to address, if different</td>
-<td>Address</td>
-<td>No</td>
-<td>Questionnaire</td>
-</tr>
-<tr class="odd">
-<td><strong>7</strong></td>
-<td>Main contact: name and title</td>
-<td>Text</td>
-<td>Yes</td>
-<td>Vendor Form 6, 7</td>
-</tr>
-<tr class="even">
-<td><strong>8</strong></td>
-<td>Main contact: email</td>
-<td>Email</td>
-<td>Yes</td>
-<td>Vendor Form 8</td>
-</tr>
-<tr class="odd">
-<td><strong>9</strong></td>
-<td>Main contact: phone</td>
-<td>Text</td>
-<td>Yes</td>
-<td>Vendor Form 9 (was a Number field)</td>
-</tr>
-<tr class="even">
-<td><strong>10</strong></td>
-<td>Billing contact email (where we send remittance and payment
-questions)</td>
-<td>Email</td>
-<td>Yes</td>
-<td>New</td>
-</tr>
-<tr class="odd">
-<td><strong>11</strong></td>
-<td>Upload your completed and signed W-9 (US) or W-8 (outside the
-US)</td>
-<td>File upload</td>
-<td>Yes</td>
-<td>W-9 or W-8 form</td>
-</tr>
-<tr class="even">
-<td><strong>12</strong></td>
-<td>Upload a bank letter or voided check showing your account
-details</td>
-<td>File upload</td>
-<td>Yes</td>
-<td>Bank Verification form</td>
-</tr>
-<tr class="odd">
-<td><strong>13</strong></td>
-<td>Do you agree to MinIO’s Supplier Code of Conduct? Description with
-the link</td>
-<td>Yes / No</td>
-<td>Yes</td>
-<td>Code of Conduct form</td>
-</tr>
-<tr class="even">
-<td><strong>14</strong></td>
-<td>If no, please explain why</td>
-<td>Paragraph</td>
-<td>Yes, if 13 is No</td>
-<td>Code of Conduct form</td>
-</tr>
-<tr class="odd">
-<td><strong>15</strong></td>
-<td>Does your company, or its parent or subsidiaries, do business with
-any country, person or company under US sanctions (for example Cuba,
-Iran, North Korea, Syria, Russia)?</td>
-<td>Yes / No</td>
-<td>Yes</td>
-<td>Questionnaire</td>
-</tr>
-<tr class="even">
-<td><strong>16</strong></td>
-<td>If yes, please explain</td>
-<td>Paragraph</td>
-<td>Yes, if 15 is Yes</td>
-<td>Questionnaire</td>
-</tr>
-<tr class="odd">
-<td><strong>17</strong></td>
-<td>Upload a certificate of insurance, if you have one</td>
-<td>File upload</td>
-<td>No</td>
-<td>Certificate of Insurance form</td>
-</tr>
-<tr class="even">
-<td><strong>18</strong></td>
-<td>Your name and title</td>
-<td>Text</td>
-<td>Yes</td>
-<td>Vendor Form 13; Code of Conduct 4, 5</td>
-</tr>
-<tr class="odd">
-<td><strong>19</strong></td>
-<td>I confirm the information in this form is accurate</td>
-<td>Yes / No (or checkbox)</td>
-<td>Yes</td>
-<td>Questionnaire attestation</td>
-</tr>
-</tbody>
-</table>
-<p>Ramp records the submission date, so no date question is needed.</p>
-</section>
-<section id="form-2.-supplemental-security-and-risk" class="level2">
-<h2>Form 2. Supplemental: security and risk</h2>
-<p><strong>Vendor instructions (proposed):</strong> “MinIO and our
-customers trust us with their data, so we review the security of vendors
-who will handle it. Please answer for the product or service you are
-providing to MinIO. Attach documents where asked; links are fine if you
-publish them on a trust page.”</p>
-<table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Question</strong></th>
-<th><strong>Type</strong></th>
-<th><strong>Required</strong></th>
 <th><strong>Shown when</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>S1</strong></td>
-<td>Upload your signed NDA with MinIO, if one exists</td>
+<td><strong>1.1</strong></td>
+<td>Are you a company or an individual (sole proprietor or
+freelancer)?</td>
+<td>Single choice: Company; Individual</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>1.2</strong></td>
+<td>Legal company name</td>
+<td>Text</td>
+<td>1.1 is Company</td>
+</tr>
+<tr class="odd">
+<td><strong>1.3</strong></td>
+<td>Your full legal name</td>
+<td>Text</td>
+<td>1.1 is Individual</td>
+</tr>
+<tr class="even">
+<td><strong>1.4</strong></td>
+<td>Business or trading name, if different</td>
+<td>Text, optional</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>1.5</strong></td>
+<td>Where is your business based?</td>
+<td>Single choice: United States; Outside the United States</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>1.6</strong></td>
+<td>Country</td>
+<td>Text [TBC: country list]</td>
+<td>1.5 is Outside the United States</td>
+</tr>
+<tr class="odd">
+<td><strong>1.7</strong></td>
+<td>Business address</td>
+<td>Address</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>1.8</strong></td>
+<td>Is your payment (remit-to) address the same as your business
+address?</td>
+<td>Yes / No</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>1.9</strong></td>
+<td>Remit-to address</td>
+<td>Address</td>
+<td>1.8 is No</td>
+</tr>
+<tr class="even">
+<td><strong>1.10</strong></td>
+<td>Website</td>
+<td>Link, optional</td>
+<td>1.1 is Company</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-2.-contacts" class="level3">
+<h3>Section 2. Contacts</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2.1</strong></td>
+<td>Main contact: name and title</td>
+<td>Text</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>2.2</strong></td>
+<td>Main contact: email</td>
+<td>Email</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>2.3</strong></td>
+<td>Main contact: phone, with country code</td>
+<td>Text</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>2.4</strong></td>
+<td>Should invoices and payment questions go to the same person?</td>
+<td>Yes / No</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>2.5</strong></td>
+<td>Billing contact email</td>
+<td>Email</td>
+<td>2.4 is No</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-3.-tax" class="level3">
+<h3>Section 3. Tax</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>3.1</strong></td>
+<td>Upload your completed and signed W-9</td>
 <td>File upload</td>
-<td>No</td>
+<td>1.5 is United States</td>
+</tr>
+<tr class="even">
+<td><strong>3.2</strong></td>
+<td>Upload your completed and signed W-8 (W-8BEN-E for companies, W-8BEN
+for individuals)</td>
+<td>File upload</td>
+<td>1.5 is Outside the United States</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-4.-payment" class="level3">
+<h3>Section 4. Payment</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>4.1</strong></td>
+<td>How would you like to be paid?</td>
+<td>Single choice: Bank transfer to a US account (ACH); International
+wire; Card</td>
+<td>Always [TBC: payment methods AP offers]</td>
+</tr>
+<tr class="even">
+<td><strong>4.2</strong></td>
+<td>Upload a bank letter or voided check showing the account name and
+number</td>
+<td>File upload</td>
+<td>4.1 is Bank transfer to a US account</td>
+</tr>
+<tr class="odd">
+<td><strong>4.3</strong></td>
+<td>Upload a bank letter showing the account name, SWIFT code, and
+account number or IBAN</td>
+<td>File upload</td>
+<td>4.1 is International wire</td>
+</tr>
+</tbody>
+</table>
+<p>[TBC: whether Ramp collects and verifies bank details itself, in
+which case 4.2 and 4.3 are replaced by Ramp’s own fields]</p>
+</section>
+<section id="section-5.-compliance" class="level3">
+<h3>Section 5. Compliance</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>5.1</strong></td>
+<td>Do you agree to MinIO’s Supplier Code of Conduct (link)?</td>
+<td>Yes / No</td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>S2</strong></td>
-<td>What MinIO or customer data will you see, store or process?</td>
-<td>Multiple choice: Customer data; Employee or personal data; Financial
-data; Source code; Internal documents; Access to MinIO systems or
-accounts; None; Other</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S3</strong></td>
-<td>Where will that data be stored, and by which providers (for example
-AWS us-east-1)?</td>
+<td><strong>5.2</strong></td>
+<td>Please explain why not</td>
 <td>Paragraph</td>
-<td>Yes</td>
-<td>S2 is not None</td>
+<td>5.1 is No</td>
+</tr>
+<tr class="odd">
+<td><strong>5.3</strong></td>
+<td>Does your company, or its parent or subsidiaries, do business with
+any country, person or company under US sanctions (for example Cuba,
+Iran, North Korea, Syria, Russia)?</td>
+<td>Yes / No</td>
+<td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>S4</strong></td>
-<td>Do you use other companies (subprocessors) to handle MinIO data?
-List them</td>
+<td><strong>5.4</strong></td>
+<td>Please explain</td>
 <td>Paragraph</td>
-<td>Yes</td>
-<td>S2 is not None</td>
+<td>5.3 is Yes</td>
 </tr>
 <tr class="odd">
-<td><strong>S5</strong></td>
-<td>Will MinIO data be used to train AI models?</td>
+<td><strong>5.5</strong></td>
+<td>Will your team work on site at a MinIO office or event?</td>
 <td>Yes / No</td>
-<td>Yes</td>
-<td>S2 is not None</td>
-</tr>
-<tr class="even">
-<td><strong>S6</strong></td>
-<td>Which security certifications do you hold?</td>
-<td>Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP;
-None; Other</td>
-<td>Yes</td>
 <td>Always</td>
 </tr>
+<tr class="even">
+<td><strong>5.6</strong></td>
+<td>Upload your certificate of insurance (general liability)</td>
+<td>File upload</td>
+<td>5.5 is Yes</td>
+</tr>
 <tr class="odd">
-<td><strong>S7</strong></td>
-<td>Upload or link your SOC 2 report or ISO 27001 certificate</td>
-<td>File upload and Paragraph for links</td>
-<td>Yes</td>
-<td>S6 is not None</td>
+<td><strong>5.7</strong></td>
+<td>Will you have access to MinIO or customer data, or to MinIO
+systems?</td>
+<td>Yes / No / Not sure</td>
+<td>Always. A Yes or Not sure tells MinIO to send the supplemental form
+if it has not been sent [TBC: whether the workflow can send it
+automatically on this answer]</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-6.-confirm" class="level3">
+<h3>Section 6. Confirm</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>6.1</strong></td>
+<td>Your name and title</td>
+<td>Text</td>
+<td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>S8</strong></td>
-<td>If you have no certification, describe your security program, or
-upload your security policy</td>
-<td>Paragraph and File upload</td>
-<td>Yes</td>
-<td>S6 is None</td>
-</tr>
-<tr class="odd">
-<td><strong>S9</strong></td>
-<td>Do you encrypt data in transit and at rest?</td>
+<td><strong>6.2</strong></td>
+<td>I confirm the information in this form is accurate</td>
 <td>Yes / No</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>S10</strong></td>
-<td>Do you require multi-factor authentication (MFA) for all access to
-systems holding MinIO data?</td>
-<td>Yes / No</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S11</strong></td>
-<td>Have you had a security incident or data breach in the last 3 years?
-If yes, describe what happened and what you fixed</td>
-<td>Yes / No, then Paragraph</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>S12</strong></td>
-<td>How quickly will you notify MinIO of a breach affecting our
-data?</td>
-<td>Single choice: Within 24 hours; Within 72 hours; Longer</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S13</strong></td>
-<td>When was your last penetration test? Upload or link the summary</td>
-<td>Date, then File upload</td>
-<td>No</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>S14</strong></td>
-<td>Security contact: name and email</td>
-<td>Text, Email</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S15</strong></td>
-<td>Upload your Data Processing Agreement (DPA) and privacy policy, or
-link them</td>
-<td>File upload and Paragraph</td>
-<td>No</td>
-<td>S2 includes personal data</td>
-</tr>
-<tr class="even">
-<td><strong>S16</strong></td>
-<td>Do you have a business continuity and disaster recovery plan?</td>
-<td>Yes / No</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S17</strong></td>
-<td>Do you carry cyber liability insurance? Upload the certificate</td>
-<td>Yes / No, then File upload</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>S18</strong></td>
-<td>Is there any pending litigation or regulatory investigation that
-could affect your service to MinIO?</td>
-<td>Yes / No, then Paragraph</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>S19</strong></td>
-<td>List owners with 25% or more of your company</td>
-<td>Paragraph</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>S20</strong></td>
-<td>Your name and title; I confirm this information is accurate</td>
-<td>Text; Yes / No</td>
-<td>Yes</td>
 <td>Always</td>
 </tr>
 </tbody>
 </table>
+<p>A US company paid by ACH, with no on-site work and no data access,
+answers 19 questions; nobody sees all 28.</p>
+</section>
+</section>
+<section id="form-2.-supplemental-security-and-risk" class="level2">
+<h2>Form 2. Supplemental: security and risk</h2>
+<p><strong>Vendor instructions (proposed):</strong> “MinIO and our
+customers trust us with their data, so we review the security of vendors
+who handle it. Answer for the product or service you are providing to
+MinIO. If you have a SOC 2 or ISO 27001 report, most questions are
+skipped.”</p>
+<section id="section-1.-what-you-provide" class="level3">
+<h3>Section 1. What you provide</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.1</strong></td>
+<td>What are you providing to MinIO?</td>
+<td>Multiple choice: Software we use online (SaaS or cloud service);
+Software installed on MinIO systems; Hardware; Services where your
+people access MinIO systems or data</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>1.2</strong></td>
+<td>Upload your signed NDA with MinIO, if one exists</td>
+<td>File upload, optional</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-2.-data" class="level3">
+<h3>Section 2. Data</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2.1</strong></td>
+<td>What MinIO or customer data will you see, store or process?</td>
+<td>Multiple choice: None; Customer data; Employee or personal data;
+Financial data; Source code; Internal documents; Access to MinIO systems
+or accounts; Other</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>2.2</strong></td>
+<td>Where will the data be stored, and with which providers? Example:
+“AWS, us-east-1”</td>
+<td>Paragraph</td>
+<td>2.1 is not None</td>
+</tr>
+<tr class="odd">
+<td><strong>2.3</strong></td>
+<td>Do other companies (subprocessors) handle MinIO data for you?</td>
+<td>Yes / No</td>
+<td>2.1 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>2.4</strong></td>
+<td>List them and what they do</td>
+<td>Paragraph</td>
+<td>2.3 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>2.5</strong></td>
+<td>Does your product use AI on MinIO data?</td>
+<td>Yes / No</td>
+<td>2.1 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>2.6</strong></td>
+<td>Will MinIO data be used to train AI models?</td>
+<td>Yes / No</td>
+<td>2.5 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>2.7</strong></td>
+<td>Upload or link your Data Processing Agreement (DPA) and privacy
+policy</td>
+<td>File upload and Paragraph</td>
+<td>2.1 includes Customer data or Employee or personal data</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-3.-security" class="level3">
+<h3>Section 3. Security</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>3.1</strong></td>
+<td>Which of these do you hold?</td>
+<td>Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP;
+None</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>3.2</strong></td>
+<td>Upload or link the report or certificate</td>
+<td>File upload and Paragraph</td>
+<td>3.1 is not None</td>
+</tr>
+<tr class="odd">
+<td><strong>3.3</strong></td>
+<td>Do you encrypt data in transit and at rest?</td>
+<td>Yes / No</td>
+<td>3.1 is None</td>
+</tr>
+<tr class="even">
+<td><strong>3.4</strong></td>
+<td>Do you require multi-factor authentication (MFA) for all access to
+systems holding MinIO data?</td>
+<td>Yes / No</td>
+<td>3.1 is None</td>
+</tr>
+<tr class="odd">
+<td><strong>3.5</strong></td>
+<td>When was your last penetration test?</td>
+<td>Date</td>
+<td>3.1 is None</td>
+</tr>
+<tr class="even">
+<td><strong>3.6</strong></td>
+<td>Upload your security policy, or describe your security program</td>
+<td>File upload and Paragraph</td>
+<td>3.1 is None</td>
+</tr>
+<tr class="odd">
+<td><strong>3.7</strong></td>
+<td>Have you had a security incident or data breach in the last 3
+years?</td>
+<td>Yes / No</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>3.8</strong></td>
+<td>What happened, and what did you fix?</td>
+<td>Paragraph</td>
+<td>3.7 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>3.9</strong></td>
+<td>How quickly will you tell MinIO about a breach affecting our
+data?</td>
+<td>Single choice: Within 24 hours; Within 72 hours; Longer</td>
+<td>2.1 is not None</td>
+</tr>
+<tr class="even">
+<td><strong>3.10</strong></td>
+<td>Security contact: name and email</td>
+<td>Text, Email</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-4.-product-specific" class="level3">
+<h3>Section 4. Product-specific</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>4.1</strong></td>
+<td>Does it support single sign-on (SSO), and automatic account set-up
+and removal (SCIM)?</td>
+<td>Single choice: SSO and SCIM; SSO only; Neither</td>
+<td>1.1 includes Software we use online</td>
+</tr>
+<tr class="even">
+<td><strong>4.2</strong></td>
+<td>How do you provide security updates, and for how long?</td>
+<td>Paragraph</td>
+<td>1.1 includes Software installed on MinIO systems or Hardware</td>
+</tr>
+<tr class="odd">
+<td><strong>4.3</strong></td>
+<td>Are the people who access our systems background-checked?</td>
+<td>Yes / No</td>
+<td>1.1 includes Services where your people access MinIO systems or
+data</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-5.-business-risk" class="level3">
+<h3>Section 5. Business risk</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>5.1</strong></td>
+<td>Do you have a business continuity and disaster recovery plan?</td>
+<td>Yes / No</td>
+<td>1.1 includes Software we use online</td>
+</tr>
+<tr class="even">
+<td><strong>5.2</strong></td>
+<td>Do you carry cyber liability insurance?</td>
+<td>Yes / No</td>
+<td>2.1 is not None</td>
+</tr>
+<tr class="odd">
+<td><strong>5.3</strong></td>
+<td>Upload the certificate</td>
+<td>File upload</td>
+<td>5.2 is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>5.4</strong></td>
+<td>Is there any pending litigation or regulatory investigation that
+could affect your service to MinIO?</td>
+<td>Yes / No</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>5.5</strong></td>
+<td>Please describe</td>
+<td>Paragraph</td>
+<td>5.4 is Yes</td>
+</tr>
+<tr class="even">
+<td><strong>5.6</strong></td>
+<td>List owners with 25% or more of your company</td>
+<td>Paragraph</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-6.-confirm-1" class="level3">
+<h3>Section 6. Confirm</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>6.1</strong></td>
+<td>Your name and title</td>
+<td>Text</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>6.2</strong></td>
+<td>I confirm the information in this form is accurate</td>
+<td>Yes / No</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+<p>A SaaS vendor with a SOC 2 Type II report and customer data answers
+about 20 questions; a hardware vendor with no data access answers about
+12.</p>
+</section>
 </section>
 <section id="cut-from-the-risk-questionnaire" class="level2">
 <h2>Cut from the risk questionnaire</h2>
