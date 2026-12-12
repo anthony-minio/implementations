@@ -22,3 +22,4 @@ Capture in progress. Screenshots in `screenshots/`, named `YYYYMMDD-nn`.
 | Date | Change |
 |---|---|
 | 2026-12-12 | Folder created; forms list and first MinIO Vendor Form screenshots saved |
+| 2026-12-12 | MinIO Vendor Form screenshots (15); Risk Assessment Questionnaire pasted as text (`RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md`) |
