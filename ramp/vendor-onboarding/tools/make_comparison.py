@@ -4,7 +4,7 @@
 Writes:
   sections/04-QUESTION-COMPARISON.md       table for the working document
   output/vendor-question-comparison.csv    same table for Google Sheets, with
-                                           =HYPERLINK formulas in Duplicate
+                                           (plain text, no links)
 
 Questions come from sections/02-CURRENT-FORMS.md (small forms, typed here) and
 RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md (parsed). Purchase req and Duplicate
@@ -285,7 +285,7 @@ def render_txt(parts):
 def question_md(r):
     s = render_md(parts_vendor(r))
     if "follow" in r:
-        s += BR + f"*Follow-up to* [#{r['follow']}](#q{r['follow']})"
+        s += BR + f"*Follow-up to* #{r['follow']}"
     return s
 
 
@@ -350,8 +350,8 @@ md.append(
 )
 md.append("- **Purchase req**: the comparable question already asked of the requester in the combined program, "
           "\"Submit a purchase request at MinIO\", shown in full: title, description, options, type, whether required, and when it is shown. \"Partly\" means it covers some of the same ground. A dash means the requester is not asked.")
-md.append("- **Duplicate**: other vendor form questions that ask the same thing, by number. \"Partly\" means they overlap. Numbers link to the row.")
-md.append(f"- A Google Sheets copy with working links is in `output/vendor-question-comparison.csv` (File > Import, \"Replace spreadsheet\" or \"Create new spreadsheet\", so the table lands on the first tab).\n")
+md.append("- **Duplicate**: other vendor form questions that ask the same thing, by number. \"Partly\" means they overlap.")
+md.append("- A Google Sheets copy is in `output/vendor-question-comparison.csv` (File > Import).\n")
 md.append("| **Source** | **Questions** | **Numbers** |")
 md.append("|---|---|---|")
 for _, label, qs in FORMS:
@@ -372,27 +372,20 @@ md.append("|---|---|---|---|---|")
 for r in rows:
     n = r["n"]
     md.append(
-        f"| [{n}]{{#q{n}}} | {r['source']} | {question_md(r)} | "
-        f"{preq_md(r['local'])} | {dup_text(n, lambda x: f'[#{x}](#q{x})')} |"
+        f"| {n} | {r['source']} | {question_md(r)} | "
+        f"{preq_md(r['local'])} | {dup_text(n, lambda x: f'#{x}')} |"
     )
 md.append("")
 open("sections/04-QUESTION-COMPARISON.md", "w").write("\n".join(md))
 
-# Google Sheets: header in row 1, question n in row n+1. A cell holds one link,
-# so the formula jumps to the first number listed and shows them all.
+# Google Sheets copy: plain text, header in row 1.
 os.makedirs("output", exist_ok=True)
 with open("output/vendor-question-comparison.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["#", "Source", "Question", "Purchase req", "Duplicate"])
     for r in rows:
         n = r["n"]
-        d, p = dup_parts(n)
-        text = dup_text(n, lambda x: f"#{x}")
-        if d or p:
-            target = (d or p)[0]
-            cell = f'=HYPERLINK("#gid=0&range=A{target + 1}","{text}")'
-        else:
-            cell = text
+        cell = dup_text(n, lambda x: f"#{x}")
         w.writerow([n, r["source"], question_txt(r), preq_txt(r["local"]), cell])
 
 print(stats)

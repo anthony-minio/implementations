@@ -6,13 +6,13 @@ Vendor
 Description: Please search for the vendor below. If this is a new vendor please enter the vendor name.
 Type: Vendor
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A17"",""#16, #132"")"
+Shown when: Always","#16, #132"
 2,MinIO Vendor Form,"Country of Incorporation
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A19"",""#18"")"
+Required: Yes",-,#18
 3,MinIO Vendor Form,"Year Established
 Type: Number
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A21"",""#20"")"
+Required: Yes",-,#20
 4,MinIO Vendor Form,"Company Website
 Type: Link
 Required: No","Vendor Details
@@ -23,7 +23,7 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A30"",""#29"")"
+Shown when: Vendor Interaction is Yes",#29
 5,MinIO Vendor Form,"Primary Industry/Service Category
 Type: Text
 Required: Yes","Partly:
@@ -32,7 +32,7 @@ Description: Choose the category that best describes this purchase request.
 Options: Accounting & audit; Advertising; Agency & PR; Cloud infrastructure; Conferences & seminars; Consulting; Content & syndication; Contingent workforce; Customer & partner events; Data center & colocation; Employee benefits; Insurance; IT equipment & hardware; Legal services; Licenses & permits; Maintenance & repairs; Medical benefits; Memberships & research; Office supplies & furniture; Promotional items & swag; Recruiting; Rent & building costs; Shipping & logistics; Software subscriptions; Tax services; Team events & offsites; Trade shows; Training & development; Usage-based software; Utilities & telecom; Webinars & podcasts; Website; Other
 Type: Single select
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A36"",""#35"")"
+Shown when: Always",#35
 6,MinIO Vendor Form,"Primary Contact Name
 Type: Text
 Required: Yes","Vendor Details
@@ -43,10 +43,10 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A31"",""#30"")"
+Shown when: Vendor Interaction is Yes",#30
 7,MinIO Vendor Form,"Title/Role
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A32"",""#31"")"
+Required: Yes",-,#31
 8,MinIO Vendor Form,"Email Address
 Type: Email
 Required: Yes","Vendor Details
@@ -57,14 +57,14 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A33"",""#32"")"
+Shown when: Vendor Interaction is Yes",#32
 9,MinIO Vendor Form,"Phone Number
 Type: Number
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A34"",""#33"")"
+Required: Yes",-,#33
 10,MinIO Vendor Form,"Secondary Contact
 Description: optional
 Type: Text
-Required: No",-,"=HYPERLINK(""#gid=0&range=A35"",""#34; partly #106"")"
+Required: No",-,#34; partly #106
 11,MinIO Vendor Form,"Headquarters Address
 Type: Address
 Required: No","Vendor Details
@@ -75,17 +75,17 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A25"",""#24; partly #25, #99"")"
+Shown when: Vendor Interaction is Yes","#24; partly #25, #99"
 12,MinIO Vendor Form,"Vendor net payment terms
 Type: Vendor net payment terms
 Required: No","Payment Terms
 Description: [TBC: description not in the screenshots]
 Type: Number
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A99"",""#98"")"
+Shown when: Always",#98
 13,MinIO Vendor Form,"Submitted By (Name)
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A122"",""#121; partly #133"")"
+Required: Yes",-,#121; partly #133
 14,Risk Assessment,"Do you have an active NDA with MinIO?
 Options: not in the paste
 Required: Yes",-,-
@@ -101,7 +101,7 @@ Vendor
 Description: Please search for the vendor below. If this is a new vendor please enter the vendor name.
 Type: Vendor
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A2"",""#1, #132"")"
+Shown when: Always","#1, #132"
 17,Risk Assessment,"Doing Business As (DBA)
 Options: not in the paste
 Required: Yes","Partly:
@@ -112,19 +112,19 @@ Required: Yes
 Shown when: Always",-
 18,Risk Assessment,"Country of Incorporation
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A3"",""#2"")"
+Required: Yes",-,#2
 19,Risk Assessment,"State of Incorporation (if US-based)
 Options: not in the paste
 Required: No",-,-
 20,Risk Assessment,"Year Established
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A4"",""#3"")"
+Required: Yes",-,#3
 21,Risk Assessment,"Business Type
 Options: not in the paste
 Required: Yes",-,-
 22,Risk Assessment,"Employer Identification Number (EIN) / Tax Identification Number (TIN)
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A129"",""partly #128, #129"")"
+Required: Yes",-,"partly #128, #129"
 23,Risk Assessment,"Is your company Privately Owned or Publicly Traded?
 Options: not in the paste
 Required: Yes",-,-
@@ -138,7 +138,7 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A12"",""#11; partly #25, #99"")"
+Shown when: Vendor Interaction is Yes","#11; partly #25, #99"
 25,Risk Assessment,"Registered Address (if different from Headquarters)
 Options: not in the paste
 Required: No","Partly:
@@ -150,16 +150,16 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A12"",""partly #11, #24"")"
+Shown when: Vendor Interaction is Yes","partly #11, #24"
 26,Risk Assessment,"Company Registration Number
 Options: not in the paste
 Required: No",-,-
 27,Risk Assessment,"Ultimate Parent Company (if applicable)
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A29"",""partly #28, #112"")"
+Required: No",-,"partly #28, #112"
 28,Risk Assessment,"Ownership Structure (attach organizational chart if available)
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A28"",""partly #27, #112"")"
+Required: No",-,"partly #27, #112"
 29,Risk Assessment,"Website
 Options: not in the paste
 Required: Yes","Vendor Details
@@ -170,7 +170,7 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A5"",""#4"")"
+Shown when: Vendor Interaction is Yes",#4
 30,Risk Assessment,"Primary Contact Name
 Options: not in the paste
 Required: Yes","Vendor Details
@@ -181,10 +181,10 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A7"",""#6"")"
+Shown when: Vendor Interaction is Yes",#6
 31,Risk Assessment,"Title
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A8"",""#7"")"
+Required: Yes",-,#7
 32,Risk Assessment,"Email address
 Options: not in the paste
 Required: Yes","Vendor Details
@@ -195,14 +195,14 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A9"",""#8"")"
+Shown when: Vendor Interaction is Yes",#8
 33,Risk Assessment,"Phone Number:
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A10"",""#9"")"
+Required: No",-,#9
 34,Risk Assessment,"Secondary Contact Information (optional)
 Description: Please include Name, Title, Email, and Phone in your response
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A11"",""#10; partly #106"")"
+Required: No",-,#10; partly #106
 35,Risk Assessment,"Primary Industry / Service Category
 Options: not in the paste
 Required: Yes","Partly:
@@ -211,7 +211,7 @@ Description: Choose the category that best describes this purchase request.
 Options: Accounting & audit; Advertising; Agency & PR; Cloud infrastructure; Conferences & seminars; Consulting; Content & syndication; Contingent workforce; Customer & partner events; Data center & colocation; Employee benefits; Insurance; IT equipment & hardware; Legal services; Licenses & permits; Maintenance & repairs; Medical benefits; Memberships & research; Office supplies & furniture; Promotional items & swag; Recruiting; Rent & building costs; Shipping & logistics; Software subscriptions; Tax services; Team events & offsites; Trade shows; Training & development; Usage-based software; Utilities & telecom; Webinars & podcasts; Website; Other
 Type: Single select
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A6"",""#5"")"
+Shown when: Always",#5
 36,Risk Assessment,"Description of Product / Service Provided
 Options: not in the paste
 Required: Yes","Request Description
@@ -280,7 +280,7 @@ For example: ""Reads Salesforce opportunities through an API to build reports.""
 If you don't know or are unsure, write 'unknown'
 Type: Paragraph
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A106"",""partly #105"")"
+Shown when: Data Visibility is Yes",partly #105
 46,Risk Assessment,"What type(s) of data will be accessed?
 Options: not in the paste
 Required: Yes
@@ -291,7 +291,7 @@ Tick all that apply
 Options: Customer data; Employee or personal data; Finance data; Source code; Internal documents; Account access (Google, Salesforce, etc)
 Type: Multi select
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A71"",""#70; partly #47"")"
+Shown when: Data Visibility is Yes",#70; partly #47
 47,Risk Assessment,"Please specify the classification of data to be accessed:
 Options: not in the paste
 Required: Yes
@@ -302,7 +302,7 @@ Tick all that apply
 Options: Customer data; Employee or personal data; Finance data; Source code; Internal documents; Account access (Google, Salesforce, etc)
 Type: Multi select
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A47"",""partly #46, #70"")"
+Shown when: Data Visibility is Yes","partly #46, #70"
 48,Risk Assessment,"Other regulated data (please specify)
 Options: not in the paste
 Required: No
@@ -326,7 +326,7 @@ For Example: Subcontractors or other service providers who would do part of the 
 If you don't know or are unsure, choose 'Yes'
 Type: Boolean
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A73"",""partly #72"")"
+Shown when: Data Visibility is Yes",partly #72
 50,Risk Assessment,"If yes, please specify the vendor(s), location(s), and process:
 Options: not in the paste
 Required: Yes
@@ -338,7 +338,7 @@ For Example: Subcontractors or other service providers who would do part of the 
 If you don't know or are unsure, choose 'Yes'
 Type: Boolean
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A73"",""#72"")"
+Shown when: Data Visibility is Yes",#72
 51,Risk Assessment,"Are there any data residency or localization requirements applicable to your company or this engagement?
 Options: not in the paste
 Required: No
@@ -363,7 +363,7 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A84"",""partly #83"")"
+Shown when: Always",partly #83
 54,Risk Assessment,"Do you encrypt personal data in transit and at rest?
 Options: not in the paste
 Required: No",-,-
@@ -391,7 +391,7 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A59"",""#58"")"
+Shown when: Always",#58
 58,Risk Assessment,"If yes, please attach your Information Security Policy
 Options: not in the paste
 Required: No
@@ -408,7 +408,7 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A58"",""#57"")"
+Shown when: Always",#57
 59,Risk Assessment,"Security Contact Name:
 Options: not in the paste
 Required: Yes",-,-
@@ -435,10 +435,10 @@ Condition: Ask if “Do you regularly scan your systems for public vulnerabiliti
 Follow-up to #64",-,-
 66,Risk Assessment,"Please provide a summary or upload your Incident Response Plan below, including escalation procedures and notification timelines. [Attach file]
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A68"",""#67"")"
+Required: Yes",-,#67
 67,Risk Assessment,"Please upload Incident Response Plan if Applicable
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A67"",""#66"")"
+Required: No",-,#66
 68,Risk Assessment,"How do you vet and manage third-party vendors with access to MinIO systems or data?
 Options: not in the paste
 Required: Yes","Partly:
@@ -461,7 +461,7 @@ Tick all that apply
 Options: Customer data; Employee or personal data; Finance data; Source code; Internal documents; Account access (Google, Salesforce, etc)
 Type: Multi select
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A47"",""#46; partly #47"")"
+Shown when: Data Visibility is Yes",#46; partly #47
 71,Risk Assessment,"Describe the retention policy of such data.
 Options: not in the paste
 Required: Yes",-,-
@@ -474,7 +474,7 @@ For Example: Subcontractors or other service providers who would do part of the 
 If you don't know or are unsure, choose 'Yes'
 Type: Boolean
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A51"",""#50; partly #49"")"
+Shown when: Data Visibility is Yes",#50; partly #49
 73,Risk Assessment,"If employees will have access to COMPANY data, describe any applicable policies, procedures and training governing such employee’s access to customer data.
 Options: not in the paste
 Required: Yes",-,-
@@ -521,7 +521,7 @@ Description: Please provide links to the following documentation (as applicable)
 If you have multiple links to share, press 'enter' after each link to start a new line.
 Type: Paragraph
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A84"",""partly #83"")"
+Shown when: Always",partly #83
 79,Risk Assessment,"Have you experienced any material security incidents or data breaches in the past three (5) years? If recent third-party audit reports identified any security gaps or issues, briefly summarize such issues and the steps taken to fully resolve them. Please also provide a copy of such audit reports.
 Options: not in the paste
 Required: Yes",-,-
@@ -532,12 +532,12 @@ Condition: Ask if “Have you experienced any material security incidents or dat
 Follow-up to #79",-,-
 81,Risk Assessment,"Are there any pending litigation matters that may impact your ability to deliver services to MinIO?
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A114"",""partly #113, #115"")"
+Required: Yes",-,"partly #113, #115"
 82,Risk Assessment,"If yes, please provide details:
 Options: not in the paste
 Required: Yes
 Condition: Ask if “Are there any pending litigation matters that may impact your ability to deliver services to MinIO?” is answered “Yes”
-Follow-up to #81",-,"=HYPERLINK(""#gid=0&range=A115"",""partly #114, #116"")"
+Follow-up to #81",-,"partly #114, #116"
 83,Risk Assessment,"Please upload your current compliance documents, including any applicable SOC 2 Report, ISO 27001 Certification, most recent penetration test summary (within the last 12 months), Data Processing Agreement (DPA), GDPR/CCPA compliance statement, and Privacy Policy. Link fields are below to add links
 Options: not in the paste
 Required: Yes","Compliance Documentation Upload
@@ -551,7 +551,7 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A54"",""partly #53, #78, #84, #85, #88, #89"")"
+Shown when: Always","partly #53, #78, #84, #85, #88, #89"
 84,Risk Assessment,"Include relevant links
 Description: GDPR/CCPA Compliance Statement
 Options: not in the paste
@@ -566,7 +566,7 @@ Description: Please provide links to the following documentation (as applicable)
 If you have multiple links to share, press 'enter' after each link to start a new line.
 Type: Paragraph
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A84"",""partly #83"")"
+Shown when: Always",partly #83
 85,Risk Assessment,"Include relevant links
 Description: Privacy Policy
 Options: not in the paste
@@ -581,7 +581,7 @@ Description: Please provide links to the following documentation (as applicable)
 If you have multiple links to share, press 'enter' after each link to start a new line.
 Type: Paragraph
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A84"",""partly #83"")"
+Shown when: Always",partly #83
 86,Risk Assessment,"Do your third-party vendors perform regular penetration testing?
 Options: not in the paste
 Required: Yes",-,-
@@ -589,7 +589,7 @@ Required: Yes",-,-
 Options: not in the paste
 Required: Yes
 Condition: Ask if “Do your third-party vendors perform regular penetration testing?” is answered “Yes ”
-Follow-up to #86",-,"=HYPERLINK(""#gid=0&range=A89"",""#88"")"
+Follow-up to #86",-,#88
 88,Risk Assessment,"Penetration Testing Summary (attach if available)
 Options: not in the paste
 Required: No
@@ -606,7 +606,7 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A88"",""#87; partly #83"")"
+Shown when: Always",#87; partly #83
 89,Risk Assessment,"Please upload any additional supporting compliance documentation
 Options: not in the paste
 Required: No","Compliance Documentation Upload
@@ -620,25 +620,25 @@ Description: Please upload the following documentation (as applicable):
 If only links or a combination of files and links are what is available upload what files you have and provide links on the next question
 Type: File upload
 Required: No
-Shown when: Always","=HYPERLINK(""#gid=0&range=A84"",""partly #83"")"
+Shown when: Always",partly #83
 90,Risk Assessment,"Secretary of State Verification (Optional)
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A95"",""partly #94"")"
+Required: No",-,partly #94
 91,Risk Assessment,"Please upload Certificate of Insurance ( Including Cyber Liability Coverage)
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A96"",""#95, #136; partly #93"")"
+Required: Yes",-,"#95, #136; partly #93"
 92,Risk Assessment,"please upload Professional Liability Insurance Certificate ( if applicable)
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A137"",""partly #136"")"
+Required: No",-,partly #136
 93,Risk Assessment,"Please specify the amount of Insurance and type of coverage maintained by your organization.
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A92"",""partly #91, #95"")"
+Required: Yes",-,"partly #91, #95"
 94,Risk Assessment,"Please upload Business License
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A91"",""partly #90"")"
+Required: Yes",-,partly #90
 95,Risk Assessment,"Please upload Liability Insurance Certificate (if applicable)
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A92"",""#91, #136; partly #93"")"
+Required: No",-,"#91, #136; partly #93"
 96,Risk Assessment,"Diversity Ownership Status
 Options: not in the paste
 Required: No",-,-
@@ -653,7 +653,7 @@ Required: Yes","Payment Terms
 Description: [TBC: description not in the screenshots]
 Type: Number
 Required: Yes
-Shown when: Always","=HYPERLINK(""#gid=0&range=A13"",""#12"")"
+Shown when: Always",#12
 99,Risk Assessment,"Remit-To or Operational Address (if different from Headquarters)
 Options: not in the paste
 Required: No","Partly:
@@ -665,7 +665,7 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A12"",""partly #11, #24"")"
+Shown when: Vendor Interaction is Yes","partly #11, #24"
 100,Risk Assessment,"Target Go- Live Date or Implementation Deadline
 Options: not in the paste
 Required: No","Partly:
@@ -684,10 +684,10 @@ Condition: Ask if “Business Continuity and Disaster Recovery Plan (Please uplo
 Follow-up to #101",-,-
 103,Risk Assessment,"Please describe your support model (e.g., hours of operation, escalation procedures, response times) and upload standard SLAs if available.
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A105"",""#104"")"
+Required: Yes",-,#104
 104,Risk Assessment,"Please upload SLA's if available
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A104"",""#103"")"
+Required: No",-,#103
 105,Risk Assessment,"Please describe any specific onboarding requirements, technical integrations, or dependencies necessary for successful implementation with MinIO systems.
 Options: not in the paste
 Required: Yes","Partly:
@@ -697,7 +697,7 @@ For example: ""Reads Salesforce opportunities through an API to build reports.""
 If you don't know or are unsure, write 'unknown'
 Type: Paragraph
 Required: Yes
-Shown when: Data Visibility is Yes","=HYPERLINK(""#gid=0&range=A46"",""partly #45"")"
+Shown when: Data Visibility is Yes",partly #45
 106,Risk Assessment,"Please provide Key contacts for Implementation and Support
 Options: not in the paste
 Required: Yes","Partly:
@@ -709,7 +709,7 @@ Description: Please provide any vendor detail you may have including:
 • Vendor address
 Type: Paragraph
 Required: Yes
-Shown when: Vendor Interaction is Yes","=HYPERLINK(""#gid=0&range=A11"",""partly #10, #34"")"
+Shown when: Vendor Interaction is Yes","partly #10, #34"
 107,Risk Assessment,"Are there any anticipated operational risks, dependencies, or constraints that may impact service delivery?
 Options: not in the paste
 Required: Yes",-,-
@@ -723,7 +723,7 @@ Options: not in the paste
 Required: No",-,-
 110,Risk Assessment,"Does your company, or any of its parent, subsidiaries, or controlled entities, conduct business in or with any country, individual, or entity that is currently subject to U.S. trade sanctions or embargoes (e.g., Cuba, Iran, North Korea, Syria, Russia)?
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A118"",""partly #117"")"
+Required: Yes",-,partly #117
 111,Risk Assessment,"If yes, please explain:
 Options: not in the paste
 Required: Yes
@@ -731,26 +731,26 @@ Condition: Ask if “Does your company, or any of its parent, subsidiaries, or c
 Follow-up to #110",-,-
 112,Risk Assessment,"Please disclose all beneficial owners with 25% or more ownership in your organization.
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A28"",""partly #27, #28"")"
+Required: Yes",-,"partly #27, #28"
 113,Risk Assessment,"Are there any pending regulatory investigations or enforcement actions involving your company, parent, subsidiaries, or controlled entities?
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A82"",""partly #81"")"
+Required: Yes",-,partly #81
 114,Risk Assessment,"If yes, please provide details
 Options: not in the paste
 Required: Yes
 Condition: Ask if “Are there any pending regulatory investigations or enforcement actions involving your company, parent, subsidiaries, or controlled entities?” is answered “Yes”
-Follow-up to #113",-,"=HYPERLINK(""#gid=0&range=A83"",""partly #82"")"
+Follow-up to #113",-,partly #82
 115,Risk Assessment,"Are you subject to any enforcement actions, investigations or litigation related to privacy or information security?
 Options: not in the paste
-Required: No",-,"=HYPERLINK(""#gid=0&range=A82"",""partly #81"")"
+Required: No",-,partly #81
 116,Risk Assessment,"If yes, Please provide details
 Options: not in the paste
 Required: Yes
 Condition: Ask if “ Are you subject to any enforcement actions, investigations or litigation related to privacy or information security? ” is answered “Yes”
-Follow-up to #115",-,"=HYPERLINK(""#gid=0&range=A83"",""partly #82"")"
+Follow-up to #115",-,partly #82
 117,Risk Assessment,"Has your organization, or any of its parent, subsidiaries, or controlled entities, been subject to any sanctions, fines, or penalties related to export controls, AML, or anti-corruption laws in the past five (5) years?
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A111"",""partly #110"")"
+Required: Yes",-,partly #110
 118,Risk Assessment,"If yes, please explain
 Options: not in the paste
 Required: Yes
@@ -765,10 +765,10 @@ Options: not in the paste
 Required: Yes",-,-
 121,Risk Assessment,"Submitter Name:
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A14"",""#13, #133"")"
+Required: Yes",-,"#13, #133"
 122,Risk Assessment,"Title:
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A135"",""#134"")"
+Required: Yes",-,#134
 123,Risk Assessment,"Email
 Options: not in the paste
 Required: Yes",-,-
@@ -780,16 +780,16 @@ Options: not in the paste
 Required: Yes",-,-
 126,Risk Assessment,"Date of submission
 Options: not in the paste
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A136"",""#135"")"
+Required: Yes",-,#135
 127,Bank Verification,"Please Upload your bank verification letter.
 Type: File upload
 Required: No",-,-
 128,W-9 or W-8,"Please upload your completed and signed W-9 or applicable W-8 tax form.
 Type: Text
-Required: No",-,"=HYPERLINK(""#gid=0&range=A130"",""#129; partly #22"")"
+Required: No",-,#129; partly #22
 129,W-9 or W-8,"Upload contracts or documents
 Type: File upload
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A129"",""#128; partly #22"")"
+Required: Yes",-,#128; partly #22
 130,Code of Conduct,"Do you electronically consent to MinIO’s Vendor Code of Conduct?
 Description: By selecting “Yes,” you confirm that you have reviewed the Supplier Code of Conduct linked above and agree to comply with its requirements.
 Options: Yes, I electronically consent; No, I do not consent
@@ -803,17 +803,17 @@ Follow-up to #130",-,-
 132,Code of Conduct,"Company Name:
 Description: For questions or guidance, reach out to Compliance (compliance@minio.io) or Legal (legal@minio.io).
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A2"",""#1, #16"")"
+Required: Yes",-,"#1, #16"
 133,Code of Conduct,"Name:
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A122"",""#121; partly #13"")"
+Required: Yes",-,#121; partly #13
 134,Code of Conduct,"Title
 Type: Text
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A123"",""#122"")"
+Required: Yes",-,#122
 135,Code of Conduct,"Select a date
 Type: Date
-Required: Yes",-,"=HYPERLINK(""#gid=0&range=A127"",""#126"")"
+Required: Yes",-,#126
 136,Certificate of Insurance,"Upload contracts or documents
 Description: Proof of active business insurance coverage
 Type: File upload
-Required: No",-,"=HYPERLINK(""#gid=0&range=A92"",""#91, #95; partly #92"")"
+Required: No",-,"#91, #95; partly #92"
