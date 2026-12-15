@@ -1,0 +1,265 @@
+{
+  "MinIO Vendor Form": {
+    "instructions": "This form is for general vendor requests that do not involve SaaS/software or professional services.**",
+    "instructions_source_screenshot": "20261212-02.png",
+    "questions": [
+      {
+        "title": "Legal Company Name",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-03.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Country of Incorporation",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-04.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Year Established",
+        "description": "",
+        "options": [],
+        "type": "Number",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-05.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Company Website",
+        "description": "",
+        "options": [],
+        "type": "Link",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-06.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Primary Industry/Service Category",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-07.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Primary Contact Name",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-08.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Title/Role",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-09.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Email Address",
+        "description": "",
+        "options": [],
+        "type": "Email",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-10.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Phone Number",
+        "description": "",
+        "options": [],
+        "type": "Number",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-11.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Secondary Contact",
+        "description": "optional",
+        "options": [],
+        "type": "Text",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-12.png",
+        "notes": "Edit view."
+      },
+      {
+        "title": "Headquarters Address",
+        "description": "",
+        "options": [],
+        "type": "Address",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-13.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      },
+      {
+        "title": "Vendor net payment terms",
+        "description": "",
+        "options": [],
+        "type": "Vendor net payment terms",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-14.png",
+        "notes": "Edit view; Description field empty (placeholder only). Type chip reads 'Vendor net payment terms' (no dropdown chevron shown)."
+      },
+      {
+        "title": "Submitted By (Name)",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-15.png",
+        "notes": "Edit view; Description field empty (placeholder only)."
+      }
+    ]
+  },
+  "Bank Verification Letter or Voided Check": {
+    "instructions": "Please upload your completed Bank Verification Letter or Voided Check",
+    "instructions_source_screenshot": "20261212-16.png",
+    "questions": [
+      {
+        "title": "Please Upload your bank verification letter.",
+        "description": "",
+        "options": [],
+        "type": "File upload",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-16.png",
+        "notes": "Edit view; Description empty; Document category dropdown empty (placeholder 'Document category')."
+      }
+    ]
+  },
+  "W-9 or W-8 Tax Form": {
+    "instructions": "Please upload a completed and signed W-9 or applicable W-8 tax form.",
+    "instructions_source_screenshot": "20261212-17.png",
+    "questions": [
+      {
+        "title": "Please upload your completed and signed W-9 or applicable W-8 tax form.",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-17.png",
+        "notes": "Edit view; Description empty. Ramp shows a warning badge on the question header: 'Remove sensitive data question'. Header title truncated to 'Please upload y...'; full title from the Question title field."
+      },
+      {
+        "title": "Upload contracts or documents",
+        "description": "",
+        "options": [],
+        "type": "File upload",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-18.png",
+        "notes": "Edit view (also collapsed in 20261212-17.png); Description empty; Document category dropdown empty (placeholder 'Document category')."
+      }
+    ]
+  },
+  "MinIO Supplier Code of Conduct": {
+    "instructions": "Please review MinIO’s Vendor Code of Conduct: [unreadable: blue right-arrow emoji/icon] https://www.min.io/legal/supplier-code-of-conduct",
+    "instructions_source_screenshot": "20261212-19.png",
+    "questions": [
+      {
+        "title": "Do you electronically consent to MinIO’s Vendor Code of Conduct?",
+        "description": " By selecting “Yes,” you confirm that you have reviewed the Supplier Code of Conduct linked above and agree to comply with its requirements.",
+        "options": [
+          "Yes, I electronically consent",
+          "No, I do not consent"
+        ],
+        "type": "Choice",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Options render as checkboxes (single vs multi select not shown). Description begins with a leading space as rendered."
+      },
+      {
+        "title": "If you do not consent, Please explain why",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "Ask if “Do you electronically consent to MinIO’s Vendor Code of Conduct?” is answ... [unreadable: rest cut off in screenshot]",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Input placeholder 'Fill information *'. Condition line truncated by Ramp; the triggering answer is not visible."
+      },
+      {
+        "title": "Company Name:",
+        "description": "For questions or guidance, reach out to Compliance (compliance@minio.io) or Legal (legal@minio.io).",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Input placeholder 'Fill information *'."
+      },
+      {
+        "title": "Name:",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Input placeholder 'Fill information *'."
+      },
+      {
+        "title": "Title",
+        "description": "",
+        "options": [],
+        "type": "Text",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Input placeholder 'Fill information *'."
+      },
+      {
+        "title": "Select a date",
+        "description": "",
+        "options": [],
+        "type": "Date",
+        "required": true,
+        "condition": "",
+        "source_screenshot": "20261212-19.png",
+        "notes": "Preview view: question type label not shown, type inferred from the rendered input. Input placeholder 'Fill date *' with calendar icon."
+      }
+    ]
+  },
+  "Certificate of Insurance": {
+    "instructions": "Please upload a Certificate of Insurance, if applicable based on the nature of the engagement.",
+    "instructions_source_screenshot": "20261212-20.png",
+    "questions": [
+      {
+        "title": "Upload contracts or documents",
+        "description": "Proof of active business insurance coverage",
+        "options": [],
+        "type": "File upload",
+        "required": false,
+        "condition": "",
+        "source_screenshot": "20261212-20.png",
+        "notes": "Preview view only: type inferred from the upload dropzone ('Drop files or click to upload' / 'Accepts DOC, DOCX, JPG, PDF, PNG, CSV, XLS, or XLSX, up to 50 MB per file', Ramp UI text). Required inferred as false because the title has no asterisk in preview, while required questions in the Code of Conduct preview do; Required checkbox itself not visible. Document category not visible."
+      }
+    ]
+  }
+}

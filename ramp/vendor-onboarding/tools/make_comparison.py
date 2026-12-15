@@ -11,6 +11,7 @@ RISK-ASSESSMENT-QUESTIONNAIRE-AS-PASTED.md (parsed). Purchase req and Duplicate
 mappings are judgment calls, kept in the tables below.
 """
 import csv
+import json
 import os
 import re
 
@@ -73,7 +74,7 @@ for key, label, qs in FORMS:
     for i, q in enumerate(qs, 1):
         n = len(rows) + 1
         idx[f"{key}{i}"] = n
-        rows.append({"n": n, "local": f"{key}{i}", "source": label, "q": q})
+        rows.append({"n": n, "local": f"{key}{i}", "key": key, "i": i, "source": label, "q": q})
 
 
 def clean(q):
@@ -175,21 +176,144 @@ for a, b, kind in PAIRS:
     dups[na][kind].add(nb)
     dups[nb][kind].add(na)
 
-# ---------------------------------------------------------------- output
+# ---------------------------------------------------------------- full text
 NONE = "-"
+VFJ = json.load(open("data/vendor-forms-as-built.json"))
+FORMJSON = {"VF": "MinIO Vendor Form", "BANK": "Bank Verification Letter or Voided Check",
+            "W9": "W-9 or W-8 Tax Form", "COC": "MinIO Supplier Code of Conduct",
+            "COI": "Certificate of Insurance"}
+PRJ = json.load(open("../purchase-request-questionnaire/data/combined-program-as-built.json"))
+PR = {q["title"].strip(): q for q in PRJ}
 
 
-def question_text(r):
-    q = r["q"]
+def shown_when_from_review():
+    """'Shown when' column of the as-built table in the purchase request doc."""
+    out = {}
+    t = open("../purchase-request-questionnaire/sections/04-COMBINED-PROGRAM-REVIEW.md").read()
+    t = t[t.index("## Program as built"):t.index("## Logic")]
+    for line in t.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 4 and cells[1] and not cells[1].startswith("**") and cells[1] != "---":
+            out[cells[1]] = cells[3].replace("**", "")
+    return out
+
+
+PR_SHOWN = shown_when_from_review()
+
+
+def yn(v):
+    return {True: "Yes", False: "No"}.get(v, str(v) if v not in (None, "") else "")
+
+
+def parts_vendor(r):
+    """[(label, text)] for a vendor form question; label None = title."""
+    key, i = r["key"], r["i"]
+    if key == "RA":
+        ra = RA[i - 1]
+        raw = ra["q"]
+        title = re.sub(r"\s+", " ", raw.replace("*", "")).strip()
+        parts = [(None, title)]
+        if ra.get("desc"):
+            parts.append(("Description", ra["desc"]))
+        parts.append(("Options", "not in the paste"))
+        parts.append(("Required", "Yes" if "*" in raw else "No"))
+        if ra["cond"]:
+            parts.append(("Shown if", ra["cond"]))
+        return parts
+    q = VFJ[FORMJSON[key]]["questions"][i - 1]
+    parts = [(None, q["title"].strip())]
+    if (q.get("description") or "").strip():
+        parts.append(("Description", q["description"].strip()))
+    if q.get("options"):
+        parts.append(("Options", "; ".join(q["options"])))
+    parts.append(("Type", q.get("type") or ""))
+    parts.append(("Required", yn(q.get("required"))))
+    if (q.get("condition") or "").strip():
+        parts.append(("Shown if", q["condition"].strip()))
+    return parts
+
+
+def parts_preq(local):
+    """[[(label, text)], ...] per matched purchase request question, plus partly flag."""
+    if local not in P:
+        return False, []
+    v = P[local]
+    partly = v.startswith("Partly: ")
+    names = v[len("Partly: "):] if partly else v
+    out = []
+    for name in [x.strip() for x in names.split(";")]:
+        note = ""
+        m = re.match(r"(.+?) \((start date)\)$", name)
+        if m:
+            name, note = m.group(1), m.group(2)
+        q = PR[name]
+        parts = [(None, q["title"].strip() + (f" ({note})" if note else ""))]
+        if (q.get("description") or "").strip():
+            parts.append(("Description", q["description"].strip()))
+        if q.get("options"):
+            parts.append(("Options", "; ".join(q["options"])))
+        parts.append(("Type", q.get("type") or ""))
+        parts.append(("Required", yn(q.get("required"))))
+        if PR_SHOWN.get(name):
+            parts.append(("Shown when", PR_SHOWN[name]))
+        out.append(parts)
+    return partly, out
+
+
+def md_inline(s):
+    s = s.replace("\\", "\\\\").replace("|", "\\|").replace("*", "\\*")
+    s = s.replace("_", "\\_").replace("<", "&lt;").replace("[", "\\[").replace("]", "\\]")
+    return re.sub(r"\s*\n\s*", BR, s)
+
+
+BR = "`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}"
+
+
+def render_md(parts):
+    out = []
+    for label, text in parts:
+        if not text:
+            continue
+        out.append(f"**{md_inline(text)}**" if label is None else f"*{label}:* {md_inline(text)}")
+    return BR.join(out)
+
+
+def render_txt(parts):
+    return "\n".join(text if label is None else f"{label}: {text}" for label, text in parts if text)
+
+
+def question_md(r):
+    s = render_md(parts_vendor(r))
     if "follow" in r:
-        q += f" (follow-up to #{r['follow']})"
-    return q
+        s += BR + f"*Follow-up to* [#{r['follow']}](#q{r['follow']})"
+    return s
+
+
+def question_txt(r):
+    s = render_txt(parts_vendor(r))
+    if "follow" in r:
+        s += f"\nFollow-up to #{r['follow']}"
+    return s
+
+
+def preq_md(local):
+    partly, qs = parts_preq(local)
+    if not qs:
+        return NONE
+    blocks = [render_md(p) for p in qs]
+    head = "*Partly:*" + BR if partly else ""
+    return head + (BR + BR).join(blocks)
+
+
+def preq_txt(local):
+    partly, qs = parts_preq(local)
+    if not qs:
+        return NONE
+    return ("Partly:\n" if partly else "") + "\n\n".join(render_txt(p) for p in qs)
 
 
 def dup_parts(n):
-    d = sorted(dups[n]["dup"])
-    p = sorted(dups[n]["part"])
-    return d, p
+    return sorted(dups[n]["dup"]), sorted(dups[n]["part"])
 
 
 def dup_text(n, link):
@@ -200,10 +324,6 @@ def dup_text(n, link):
     if p:
         bits.append("partly " + ", ".join(link(x) for x in p))
     return "; ".join(bits) if bits else NONE
-
-
-def md_escape(s):
-    return s.replace("|", "\\|")
 
 
 stats = {
@@ -225,10 +345,11 @@ md.append("# Question comparison\n")
 md.append(
     f"Every question on the six vendor forms in Ramp today, numbered 1 to {stats['total']} across all forms. "
     "Follow-up questions (shown only on a given answer) have their own row and name the question they follow. "
-    "Wording as in Ramp, without the required-field asterisk.\n"
+    "Each question is shown in full as in Ramp: title, description, answer options, type, whether required, and the condition that shows it. "
+    "The Risk Assessment was pasted as text, which has no answer options or types; its required flag comes from the asterisk.\n"
 )
 md.append("- **Purchase req**: the comparable question already asked of the requester in the combined program, "
-          "\"Submit a purchase request at MinIO\". \"Partly\" means it covers some of the same ground. A dash means the requester is not asked.")
+          "\"Submit a purchase request at MinIO\", shown in full: title, description, options, type, whether required, and when it is shown. \"Partly\" means it covers some of the same ground. A dash means the requester is not asked.")
 md.append("- **Duplicate**: other vendor form questions that ask the same thing, by number. \"Partly\" means they overlap. Numbers link to the row.")
 md.append(f"- A Google Sheets copy with working links is in `output/vendor-question-comparison.csv` (File > Import, \"Replace spreadsheet\" or \"Create new spreadsheet\", so the table lands on the first tab).\n")
 md.append("| **Source** | **Questions** | **Numbers** |")
@@ -251,8 +372,8 @@ md.append("|---|---|---|---|---|")
 for r in rows:
     n = r["n"]
     md.append(
-        f"| [{n}]{{#q{n}}} | {r['source']} | {md_escape(question_text(r))} | "
-        f"{md_escape(P.get(r['local'], NONE))} | {dup_text(n, lambda x: f'[#{x}](#q{x})')} |"
+        f"| [{n}]{{#q{n}}} | {r['source']} | {question_md(r)} | "
+        f"{preq_md(r['local'])} | {dup_text(n, lambda x: f'[#{x}](#q{x})')} |"
     )
 md.append("")
 open("sections/04-QUESTION-COMPARISON.md", "w").write("\n".join(md))
@@ -272,6 +393,6 @@ with open("output/vendor-question-comparison.csv", "w", newline="") as f:
             cell = f'=HYPERLINK("#gid=0&range=A{target + 1}","{text}")'
         else:
             cell = text
-        w.writerow([n, r["source"], question_text(r), P.get(r["local"], NONE), cell])
+        w.writerow([n, r["source"], question_txt(r), preq_txt(r["local"]), cell])
 
 print(stats)
