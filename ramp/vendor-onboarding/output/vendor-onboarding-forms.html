@@ -71,7 +71,7 @@ button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 onboarding form for every vendor, one supplemental form for higher-risk
 vendors</p>
     <div class="doc-meta">
-      <span>Draft · updated 2026-12-12</span>
+      <span>Draft · updated 2026-12-15</span>
       <button type="button" class="copy" id="copy-all">Copy whole document</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -1503,6 +1503,1120 @@ vendor</strong>, because they apply regardless of risk level and take
 seconds to answer.</li>
 </ol>
 </section>
+</section>
+<section id="question-comparison" class="level1">
+<h1>Question comparison</h1>
+<p>Every question on the six vendor forms in Ramp today, numbered 1 to
+136 across all forms. Follow-up questions (shown only on a given answer)
+have their own row and name the question they follow. Wording as in
+Ramp, without the required-field asterisk.</p>
+<ul>
+<li><strong>Purchase req</strong>: the comparable question already asked
+of the requester in the combined program, “Submit a purchase request at
+MinIO”. “Partly” means it covers some of the same ground. A dash means
+the requester is not asked.</li>
+<li><strong>Duplicate</strong>: other vendor form questions that ask the
+same thing, by number. “Partly” means they overlap. Numbers link to the
+row.</li>
+<li>A Google Sheets copy with working links is in
+<code>output/vendor-question-comparison.csv</code> (File &gt; Import,
+“Replace spreadsheet” or “Create new spreadsheet”, so the table lands on
+the first tab).</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Source</strong></th>
+<th><strong>Questions</strong></th>
+<th><strong>Numbers</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MinIO Vendor Form</strong></td>
+<td>13</td>
+<td>1 to 13</td>
+</tr>
+<tr class="even">
+<td><strong>Risk Assessment</strong></td>
+<td>113</td>
+<td>14 to 126</td>
+</tr>
+<tr class="odd">
+<td><strong>Bank Verification</strong></td>
+<td>1</td>
+<td>127</td>
+</tr>
+<tr class="even">
+<td><strong>W-9 or W-8</strong></td>
+<td>2</td>
+<td>128 to 129</td>
+</tr>
+<tr class="odd">
+<td><strong>Code of Conduct</strong></td>
+<td>6</td>
+<td>130 to 135</td>
+</tr>
+<tr class="even">
+<td><strong>Certificate of Insurance</strong></td>
+<td>1</td>
+<td>136</td>
+</tr>
+</tbody>
+</table>
+<p>28 of the 136 rows are follow-ups. 20 questions have a comparable
+purchase request question and 22 more partly overlap one. 49 questions
+have a duplicate on another vendor form question and 29 more partly
+overlap one.</p>
+<p>The Risk Assessment parses to 113 questions; Ramp counts 112. The
+difference is likely the two “Include relevant links” fields (#84, #85),
+which may count as one question in Ramp. [TBC]</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Source</strong></th>
+<th><strong>Question</strong></th>
+<th><strong>Purchase req</strong></th>
+<th><strong>Duplicate</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span id="q1">1</span></td>
+<td>MinIO Vendor Form</td>
+<td>Legal Company Name</td>
+<td>Partly: Vendor</td>
+<td><a href="#q16">#16</a>, <a href="#q132">#132</a></td>
+</tr>
+<tr class="even">
+<td><span id="q2">2</span></td>
+<td>MinIO Vendor Form</td>
+<td>Country of Incorporation</td>
+<td>-</td>
+<td><a href="#q18">#18</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q3">3</span></td>
+<td>MinIO Vendor Form</td>
+<td>Year Established</td>
+<td>-</td>
+<td><a href="#q20">#20</a></td>
+</tr>
+<tr class="even">
+<td><span id="q4">4</span></td>
+<td>MinIO Vendor Form</td>
+<td>Company Website</td>
+<td>Vendor Details</td>
+<td><a href="#q29">#29</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q5">5</span></td>
+<td>MinIO Vendor Form</td>
+<td>Primary Industry/Service Category</td>
+<td>Partly: Expense Category</td>
+<td><a href="#q35">#35</a></td>
+</tr>
+<tr class="even">
+<td><span id="q6">6</span></td>
+<td>MinIO Vendor Form</td>
+<td>Primary Contact Name</td>
+<td>Vendor Details</td>
+<td><a href="#q30">#30</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q7">7</span></td>
+<td>MinIO Vendor Form</td>
+<td>Title/Role</td>
+<td>-</td>
+<td><a href="#q31">#31</a></td>
+</tr>
+<tr class="even">
+<td><span id="q8">8</span></td>
+<td>MinIO Vendor Form</td>
+<td>Email Address</td>
+<td>Vendor Details</td>
+<td><a href="#q32">#32</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q9">9</span></td>
+<td>MinIO Vendor Form</td>
+<td>Phone Number</td>
+<td>-</td>
+<td><a href="#q33">#33</a></td>
+</tr>
+<tr class="even">
+<td><span id="q10">10</span></td>
+<td>MinIO Vendor Form</td>
+<td>Secondary Contact</td>
+<td>-</td>
+<td><a href="#q34">#34</a>; partly <a href="#q106">#106</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q11">11</span></td>
+<td>MinIO Vendor Form</td>
+<td>Headquarters Address</td>
+<td>Vendor Details</td>
+<td><a href="#q24">#24</a>; partly <a href="#q25">#25</a>, <a href="#q99">#99</a></td>
+</tr>
+<tr class="even">
+<td><span id="q12">12</span></td>
+<td>MinIO Vendor Form</td>
+<td>Vendor net payment terms</td>
+<td>Payment Terms</td>
+<td><a href="#q98">#98</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q13">13</span></td>
+<td>MinIO Vendor Form</td>
+<td>Submitted By (Name)</td>
+<td>-</td>
+<td><a href="#q121">#121</a>; partly <a href="#q133">#133</a></td>
+</tr>
+<tr class="even">
+<td><span id="q14">14</span></td>
+<td>Risk Assessment</td>
+<td>Do you have an active NDA with MinIO?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q15">15</span></td>
+<td>Risk Assessment</td>
+<td>If Yes, Please upload (follow-up to #14)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q16">16</span></td>
+<td>Risk Assessment</td>
+<td>Legal Company Name</td>
+<td>Partly: Vendor</td>
+<td><a href="#q1">#1</a>, <a href="#q132">#132</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q17">17</span></td>
+<td>Risk Assessment</td>
+<td>Doing Business As (DBA)</td>
+<td>Partly: Vendor</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q18">18</span></td>
+<td>Risk Assessment</td>
+<td>Country of Incorporation</td>
+<td>-</td>
+<td><a href="#q2">#2</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q19">19</span></td>
+<td>Risk Assessment</td>
+<td>State of Incorporation (if US-based)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q20">20</span></td>
+<td>Risk Assessment</td>
+<td>Year Established</td>
+<td>-</td>
+<td><a href="#q3">#3</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q21">21</span></td>
+<td>Risk Assessment</td>
+<td>Business Type</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q22">22</span></td>
+<td>Risk Assessment</td>
+<td>Employer Identification Number (EIN) / Tax Identification Number
+(TIN)</td>
+<td>-</td>
+<td>partly <a href="#q128">#128</a>, <a href="#q129">#129</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q23">23</span></td>
+<td>Risk Assessment</td>
+<td>Is your company Privately Owned or Publicly Traded?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q24">24</span></td>
+<td>Risk Assessment</td>
+<td>Headquarters Address</td>
+<td>Vendor Details</td>
+<td><a href="#q11">#11</a>; partly <a href="#q25">#25</a>, <a href="#q99">#99</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q25">25</span></td>
+<td>Risk Assessment</td>
+<td>Registered Address (if different from Headquarters)</td>
+<td>Partly: Vendor Details</td>
+<td>partly <a href="#q11">#11</a>, <a href="#q24">#24</a></td>
+</tr>
+<tr class="even">
+<td><span id="q26">26</span></td>
+<td>Risk Assessment</td>
+<td>Company Registration Number</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q27">27</span></td>
+<td>Risk Assessment</td>
+<td>Ultimate Parent Company (if applicable)</td>
+<td>-</td>
+<td>partly <a href="#q28">#28</a>, <a href="#q112">#112</a></td>
+</tr>
+<tr class="even">
+<td><span id="q28">28</span></td>
+<td>Risk Assessment</td>
+<td>Ownership Structure (attach organizational chart if available)</td>
+<td>-</td>
+<td>partly <a href="#q27">#27</a>, <a href="#q112">#112</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q29">29</span></td>
+<td>Risk Assessment</td>
+<td>Website</td>
+<td>Vendor Details</td>
+<td><a href="#q4">#4</a></td>
+</tr>
+<tr class="even">
+<td><span id="q30">30</span></td>
+<td>Risk Assessment</td>
+<td>Primary Contact Name</td>
+<td>Vendor Details</td>
+<td><a href="#q6">#6</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q31">31</span></td>
+<td>Risk Assessment</td>
+<td>Title</td>
+<td>-</td>
+<td><a href="#q7">#7</a></td>
+</tr>
+<tr class="even">
+<td><span id="q32">32</span></td>
+<td>Risk Assessment</td>
+<td>Email address</td>
+<td>Vendor Details</td>
+<td><a href="#q8">#8</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q33">33</span></td>
+<td>Risk Assessment</td>
+<td>Phone Number:</td>
+<td>-</td>
+<td><a href="#q9">#9</a></td>
+</tr>
+<tr class="even">
+<td><span id="q34">34</span></td>
+<td>Risk Assessment</td>
+<td>Secondary Contact Information (optional)</td>
+<td>-</td>
+<td><a href="#q10">#10</a>; partly <a href="#q106">#106</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q35">35</span></td>
+<td>Risk Assessment</td>
+<td>Primary Industry / Service Category</td>
+<td>Partly: Expense Category</td>
+<td><a href="#q5">#5</a></td>
+</tr>
+<tr class="even">
+<td><span id="q36">36</span></td>
+<td>Risk Assessment</td>
+<td>Description of Product / Service Provided</td>
+<td>Request Description</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q37">37</span></td>
+<td>Risk Assessment</td>
+<td>What other products or services do you offer?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q38">38</span></td>
+<td>Risk Assessment</td>
+<td>Regulatory Licenses Held (if any)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q39">39</span></td>
+<td>Risk Assessment</td>
+<td>Geographic Market Served</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q40">40</span></td>
+<td>Risk Assessment</td>
+<td>Purpose of Vendor Relationship ( Select all that apply)</td>
+<td>Partly: Request Description; Business Justification</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q41">41</span></td>
+<td>Risk Assessment</td>
+<td>If other, Please specify (follow-up to #40)</td>
+<td>Partly: Request Description</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q42">42</span></td>
+<td>Risk Assessment</td>
+<td>Are there any unique aspects of your business model or service
+delivery relevant to this engagement?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q43">43</span></td>
+<td>Risk Assessment</td>
+<td>Please attach supporting documentation as necessary to clarify your
+business profile or regulatory status</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q44">44</span></td>
+<td>Risk Assessment</td>
+<td>Will your product/service require access to MinIO systems or
+customer data?</td>
+<td>Data Visibility and Processing</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q45">45</span></td>
+<td>Risk Assessment</td>
+<td>Which MinIO environments, APIs, or data repositories will your
+organization access? (follow-up to #44)</td>
+<td>Connectivity and Actions</td>
+<td>partly <a href="#q105">#105</a></td>
+</tr>
+<tr class="even">
+<td><span id="q46">46</span></td>
+<td>Risk Assessment</td>
+<td>What type(s) of data will be accessed? (follow-up to #44)</td>
+<td>Data Classification</td>
+<td><a href="#q70">#70</a>; partly <a href="#q47">#47</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q47">47</span></td>
+<td>Risk Assessment</td>
+<td>Please specify the classification of data to be accessed: (follow-up
+to #44)</td>
+<td>Data Classification</td>
+<td>partly <a href="#q46">#46</a>, <a href="#q70">#70</a></td>
+</tr>
+<tr class="even">
+<td><span id="q48">48</span></td>
+<td>Risk Assessment</td>
+<td>Other regulated data (please specify) (follow-up to #47)</td>
+<td>Partly: Data Classification</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q49">49</span></td>
+<td>Risk Assessment</td>
+<td>Does your company offshore or store any data in the cloud as part of
+this engagement? (follow-up to #44)</td>
+<td>Partly: Third Party Involvement (Other Companies)</td>
+<td>partly <a href="#q72">#72</a></td>
+</tr>
+<tr class="even">
+<td><span id="q50">50</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please specify the vendor(s), location(s), and process:
+(follow-up to #49)</td>
+<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><a href="#q72">#72</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q51">51</span></td>
+<td>Risk Assessment</td>
+<td>Are there any data residency or localization requirements applicable
+to your company or this engagement? (follow-up to #44)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q52">52</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please describe (follow-up to #51)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q53">53</span></td>
+<td>Risk Assessment</td>
+<td>Please Attach any relevant data flow diagrams, data processing
+agreements, or supporting documentation as appropriate.</td>
+<td>Partly: Compliance Documentation Upload</td>
+<td>partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="even">
+<td><span id="q54">54</span></td>
+<td>Risk Assessment</td>
+<td>Do you encrypt personal data in transit and at rest?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q55">55</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please describe the encryption standards and protocols used:
+(follow-up to #54)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q56">56</span></td>
+<td>Risk Assessment</td>
+<td>Do you have a formal Information Security Program in place?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q57">57</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please provide a summary or attach your Information Security
+Policy below. (follow-up to #56)</td>
+<td>Partly: Compliance Documentation Upload</td>
+<td><a href="#q58">#58</a></td>
+</tr>
+<tr class="even">
+<td><span id="q58">58</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please attach your Information Security Policy (follow-up to
+#56)</td>
+<td>Partly: Compliance Documentation Upload</td>
+<td><a href="#q57">#57</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q59">59</span></td>
+<td>Risk Assessment</td>
+<td>Security Contact Name:</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q60">60</span></td>
+<td>Risk Assessment</td>
+<td>Position Title</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q61">61</span></td>
+<td>Risk Assessment</td>
+<td>Email address</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q62">62</span></td>
+<td>Risk Assessment</td>
+<td>Phone Number</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q63">63</span></td>
+<td>Risk Assessment</td>
+<td>Who is your Data Protection Officer (DPO), and what are their
+responsibilities?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q64">64</span></td>
+<td>Risk Assessment</td>
+<td>Do you regularly scan your systems for public vulnerabilities?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q65">65</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please describe the frequency and tools used: (follow-up to
+#64)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q66">66</span></td>
+<td>Risk Assessment</td>
+<td>Please provide a summary or upload your Incident Response Plan
+below, including escalation procedures and notification timelines.
+[Attach file]</td>
+<td>-</td>
+<td><a href="#q67">#67</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q67">67</span></td>
+<td>Risk Assessment</td>
+<td>Please upload Incident Response Plan if Applicable</td>
+<td>-</td>
+<td><a href="#q66">#66</a></td>
+</tr>
+<tr class="even">
+<td><span id="q68">68</span></td>
+<td>Risk Assessment</td>
+<td>How do you vet and manage third-party vendors with access to MinIO
+systems or data?</td>
+<td>Partly: Third Party Involvement (Other Companies)</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q69">69</span></td>
+<td>Risk Assessment</td>
+<td>What employee training is provided on data privacy and information
+security?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q70">70</span></td>
+<td>Risk Assessment</td>
+<td>Please list the specific categories of customer/employee/user data
+of COMPANY that will be collected.</td>
+<td>Data Classification</td>
+<td><a href="#q46">#46</a>; partly <a href="#q47">#47</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q71">71</span></td>
+<td>Risk Assessment</td>
+<td>Describe the retention policy of such data.</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q72">72</span></td>
+<td>Risk Assessment</td>
+<td>Describe how and where COMPANY data is stored. If you use cloud
+computing services, which providers</td>
+<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><a href="#q50">#50</a>; partly <a href="#q49">#49</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q73">73</span></td>
+<td>Risk Assessment</td>
+<td>If employees will have access to COMPANY data, describe any
+applicable policies, procedures and training governing such employee’s
+access to customer data.</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q74">74</span></td>
+<td>Risk Assessment</td>
+<td>Do you have access control measures in place to ensure data is
+accessed strictly on a need-to-know basis?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q75">75</span></td>
+<td>Risk Assessment</td>
+<td>Please describe your access control framework and review process:
+(follow-up to #74)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q76">76</span></td>
+<td>Risk Assessment</td>
+<td>Do you require Multi-Factor Authentication (MFA) for all remote or
+privileged access?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q77">77</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please specify the MFA technologies in use: (follow-up to
+#76)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q78">78</span></td>
+<td>Risk Assessment</td>
+<td>List all security and privacy certifications or attestations
+currently held (e.g., ISO 27001, SOC 2, GDPR, CCPA, FedRAMP):</td>
+<td>Partly: Compliance Documentation Upload; Compliance Documentation
+Links</td>
+<td>partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q79">79</span></td>
+<td>Risk Assessment</td>
+<td>Have you experienced any material security incidents or data
+breaches in the past three (5) years? If recent third-party audit
+reports identified any security gaps or issues, briefly summarize such
+issues and the steps taken to fully resolve them. Please also provide a
+copy of such audit reports.</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q80">80</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please describe the nature of the incident(s), impact, and
+remediation steps taken: (follow-up to #79)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q81">81</span></td>
+<td>Risk Assessment</td>
+<td>Are there any pending litigation matters that may impact your
+ability to deliver services to MinIO?</td>
+<td>-</td>
+<td>partly <a href="#q113">#113</a>, <a href="#q115">#115</a></td>
+</tr>
+<tr class="even">
+<td><span id="q82">82</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please provide details: (follow-up to #81)</td>
+<td>-</td>
+<td>partly <a href="#q114">#114</a>, <a href="#q116">#116</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q83">83</span></td>
+<td>Risk Assessment</td>
+<td>Please upload your current compliance documents, including any
+applicable SOC 2 Report, ISO 27001 Certification, most recent
+penetration test summary (within the last 12 months), Data Processing
+Agreement (DPA), GDPR/CCPA compliance statement, and Privacy Policy.
+Link fields are below to add links</td>
+<td>Compliance Documentation Upload</td>
+<td>partly <a href="#q53">#53</a>, <a href="#q78">#78</a>, <a href="#q84">#84</a>, <a href="#q85">#85</a>, <a href="#q88">#88</a>, <a href="#q89">#89</a></td>
+</tr>
+<tr class="even">
+<td><span id="q84">84</span></td>
+<td>Risk Assessment</td>
+<td>Include relevant links (description: GDPR/CCPA Compliance
+Statement)</td>
+<td>Compliance Documentation Links</td>
+<td>partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q85">85</span></td>
+<td>Risk Assessment</td>
+<td>Include relevant links (description: Privacy Policy)</td>
+<td>Compliance Documentation Links</td>
+<td>partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="even">
+<td><span id="q86">86</span></td>
+<td>Risk Assessment</td>
+<td>Do your third-party vendors perform regular penetration
+testing?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q87">87</span></td>
+<td>Risk Assessment</td>
+<td>If yes, Please provide a summary of penetration testing (follow-up
+to #86)</td>
+<td>-</td>
+<td><a href="#q88">#88</a></td>
+</tr>
+<tr class="even">
+<td><span id="q88">88</span></td>
+<td>Risk Assessment</td>
+<td>Penetration Testing Summary (attach if available) (follow-up to
+#86)</td>
+<td>Partly: Compliance Documentation Upload</td>
+<td><a href="#q87">#87</a>; partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q89">89</span></td>
+<td>Risk Assessment</td>
+<td>Please upload any additional supporting compliance
+documentation</td>
+<td>Compliance Documentation Upload</td>
+<td>partly <a href="#q83">#83</a></td>
+</tr>
+<tr class="even">
+<td><span id="q90">90</span></td>
+<td>Risk Assessment</td>
+<td>Secretary of State Verification (Optional)</td>
+<td>-</td>
+<td>partly <a href="#q94">#94</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q91">91</span></td>
+<td>Risk Assessment</td>
+<td>Please upload Certificate of Insurance ( Including Cyber Liability
+Coverage)</td>
+<td>-</td>
+<td><a href="#q95">#95</a>, <a href="#q136">#136</a>; partly <a href="#q93">#93</a></td>
+</tr>
+<tr class="even">
+<td><span id="q92">92</span></td>
+<td>Risk Assessment</td>
+<td>please upload Professional Liability Insurance Certificate ( if
+applicable)</td>
+<td>-</td>
+<td>partly <a href="#q136">#136</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q93">93</span></td>
+<td>Risk Assessment</td>
+<td>Please specify the amount of Insurance and type of coverage
+maintained by your organization.</td>
+<td>-</td>
+<td>partly <a href="#q91">#91</a>, <a href="#q95">#95</a></td>
+</tr>
+<tr class="even">
+<td><span id="q94">94</span></td>
+<td>Risk Assessment</td>
+<td>Please upload Business License</td>
+<td>-</td>
+<td>partly <a href="#q90">#90</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q95">95</span></td>
+<td>Risk Assessment</td>
+<td>Please upload Liability Insurance Certificate (if applicable)</td>
+<td>-</td>
+<td><a href="#q91">#91</a>, <a href="#q136">#136</a>; partly <a href="#q93">#93</a></td>
+</tr>
+<tr class="even">
+<td><span id="q96">96</span></td>
+<td>Risk Assessment</td>
+<td>Diversity Ownership Status</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q97">97</span></td>
+<td>Risk Assessment</td>
+<td>If other, please specify (follow-up to #96)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q98">98</span></td>
+<td>Risk Assessment</td>
+<td>Vendor net payment terms</td>
+<td>Payment Terms</td>
+<td><a href="#q12">#12</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q99">99</span></td>
+<td>Risk Assessment</td>
+<td>Remit-To or Operational Address (if different from
+Headquarters)</td>
+<td>Partly: Vendor Details</td>
+<td>partly <a href="#q11">#11</a>, <a href="#q24">#24</a></td>
+</tr>
+<tr class="even">
+<td><span id="q100">100</span></td>
+<td>Risk Assessment</td>
+<td>Target Go- Live Date or Implementation Deadline</td>
+<td>Partly: Frequency (start date)</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q101">101</span></td>
+<td>Risk Assessment</td>
+<td>Business Continuity and Disaster Recovery Plan (Please upload if
+available)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q102">102</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please upload a summary or attach the relevant documentation
+(follow-up to #101)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q103">103</span></td>
+<td>Risk Assessment</td>
+<td>Please describe your support model (e.g., hours of operation,
+escalation procedures, response times) and upload standard SLAs if
+available.</td>
+<td>-</td>
+<td><a href="#q104">#104</a></td>
+</tr>
+<tr class="even">
+<td><span id="q104">104</span></td>
+<td>Risk Assessment</td>
+<td>Please upload SLA’s if available</td>
+<td>-</td>
+<td><a href="#q103">#103</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q105">105</span></td>
+<td>Risk Assessment</td>
+<td>Please describe any specific onboarding requirements, technical
+integrations, or dependencies necessary for successful implementation
+with MinIO systems.</td>
+<td>Partly: Connectivity and Actions</td>
+<td>partly <a href="#q45">#45</a></td>
+</tr>
+<tr class="even">
+<td><span id="q106">106</span></td>
+<td>Risk Assessment</td>
+<td>Please provide Key contacts for Implementation and Support</td>
+<td>Partly: Vendor Details</td>
+<td>partly <a href="#q10">#10</a>, <a href="#q34">#34</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q107">107</span></td>
+<td>Risk Assessment</td>
+<td>Are there any anticipated operational risks, dependencies, or
+constraints that may impact service delivery?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q108">108</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please describe: (follow-up to #107)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q109">109</span></td>
+<td>Risk Assessment</td>
+<td>Please upload any additional documentation relevant to your
+operational processes, support structure, or technical integration
+requirements</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q110">110</span></td>
+<td>Risk Assessment</td>
+<td>Does your company, or any of its parent, subsidiaries, or controlled
+entities, conduct business in or with any country, individual, or entity
+that is currently subject to U.S. trade sanctions or embargoes (e.g.,
+Cuba, Iran, North Korea, Syria, Russia)?</td>
+<td>-</td>
+<td>partly <a href="#q117">#117</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q111">111</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please explain: (follow-up to #110)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q112">112</span></td>
+<td>Risk Assessment</td>
+<td>Please disclose all beneficial owners with 25% or more ownership in
+your organization.</td>
+<td>-</td>
+<td>partly <a href="#q27">#27</a>, <a href="#q28">#28</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q113">113</span></td>
+<td>Risk Assessment</td>
+<td>Are there any pending regulatory investigations or enforcement
+actions involving your company, parent, subsidiaries, or controlled
+entities?</td>
+<td>-</td>
+<td>partly <a href="#q81">#81</a></td>
+</tr>
+<tr class="even">
+<td><span id="q114">114</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please provide details (follow-up to #113)</td>
+<td>-</td>
+<td>partly <a href="#q82">#82</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q115">115</span></td>
+<td>Risk Assessment</td>
+<td>Are you subject to any enforcement actions, investigations or
+litigation related to privacy or information security?</td>
+<td>-</td>
+<td>partly <a href="#q81">#81</a></td>
+</tr>
+<tr class="even">
+<td><span id="q116">116</span></td>
+<td>Risk Assessment</td>
+<td>If yes, Please provide details (follow-up to #115)</td>
+<td>-</td>
+<td>partly <a href="#q82">#82</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q117">117</span></td>
+<td>Risk Assessment</td>
+<td>Has your organization, or any of its parent, subsidiaries, or
+controlled entities, been subject to any sanctions, fines, or penalties
+related to export controls, AML, or anti-corruption laws in the past
+five (5) years?</td>
+<td>-</td>
+<td>partly <a href="#q110">#110</a></td>
+</tr>
+<tr class="even">
+<td><span id="q118">118</span></td>
+<td>Risk Assessment</td>
+<td>If yes, please explain (follow-up to #117)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q119">119</span></td>
+<td>Risk Assessment</td>
+<td>Please upload Supporting Documentation (Sanctions Compliance,
+Beneficial Ownership, Regulatory Investigations)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q120">120</span></td>
+<td>Risk Assessment</td>
+<td>Please provide references from previous clients, partners, or
+relevant organizations who can validate your company’s reputation and
+performance history. At least two references are required; three are
+preferred.</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q121">121</span></td>
+<td>Risk Assessment</td>
+<td>Submitter Name:</td>
+<td>-</td>
+<td><a href="#q13">#13</a>, <a href="#q133">#133</a></td>
+</tr>
+<tr class="even">
+<td><span id="q122">122</span></td>
+<td>Risk Assessment</td>
+<td>Title:</td>
+<td>-</td>
+<td><a href="#q134">#134</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q123">123</span></td>
+<td>Risk Assessment</td>
+<td>Email</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q124">124</span></td>
+<td>Risk Assessment</td>
+<td>Phone</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q125">125</span></td>
+<td>Risk Assessment</td>
+<td>Authorized Signature ( Typed )</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q126">126</span></td>
+<td>Risk Assessment</td>
+<td>Date of submission</td>
+<td>-</td>
+<td><a href="#q135">#135</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q127">127</span></td>
+<td>Bank Verification</td>
+<td>Please Upload your bank verification letter.</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q128">128</span></td>
+<td>W-9 or W-8</td>
+<td>Please upload your completed and signed W-9 or applicable W-8 tax
+form.</td>
+<td>-</td>
+<td><a href="#q129">#129</a>; partly <a href="#q22">#22</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q129">129</span></td>
+<td>W-9 or W-8</td>
+<td>Upload contracts or documents</td>
+<td>-</td>
+<td><a href="#q128">#128</a>; partly <a href="#q22">#22</a></td>
+</tr>
+<tr class="even">
+<td><span id="q130">130</span></td>
+<td>Code of Conduct</td>
+<td>Do you electronically consent to MinIO’s Vendor Code of
+Conduct?</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td><span id="q131">131</span></td>
+<td>Code of Conduct</td>
+<td>If you do not consent, Please explain why (follow-up to #130)</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td><span id="q132">132</span></td>
+<td>Code of Conduct</td>
+<td>Company Name:</td>
+<td>-</td>
+<td><a href="#q1">#1</a>, <a href="#q16">#16</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q133">133</span></td>
+<td>Code of Conduct</td>
+<td>Name:</td>
+<td>-</td>
+<td><a href="#q121">#121</a>; partly <a href="#q13">#13</a></td>
+</tr>
+<tr class="even">
+<td><span id="q134">134</span></td>
+<td>Code of Conduct</td>
+<td>Title</td>
+<td>-</td>
+<td><a href="#q122">#122</a></td>
+</tr>
+<tr class="odd">
+<td><span id="q135">135</span></td>
+<td>Code of Conduct</td>
+<td>Select a date</td>
+<td>-</td>
+<td><a href="#q126">#126</a></td>
+</tr>
+<tr class="even">
+<td><span id="q136">136</span></td>
+<td>Certificate of Insurance</td>
+<td>Upload contracts or documents (description: “Proof of active
+business insurance coverage”)</td>
+<td>-</td>
+<td><a href="#q91">#91</a>, <a href="#q95">#95</a>; partly <a href="#q92">#92</a></td>
+</tr>
+</tbody>
+</table>
 </section>
 </main>
 
