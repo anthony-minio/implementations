@@ -1,0 +1,485 @@
+[
+  {
+    "title": "Title",
+    "description": "Name this request.\nPlease use the format 'Vendor – what you're buying'. For example: \"Figma – 10 Professional seats\" or \"AWS re:Invent 2027 – booth sponsorship\".",
+    "options": [],
+    "type": "Request name",
+    "required": true,
+    "source_screenshot": "20261211-full-page.pdf (page 1)",
+    "section": "(top level, before sections)",
+    "notes": "Checkbox label is 'Required' (checked). Second line of description is italic. The dashes in the description render as en dashes, not hyphens."
+  },
+  {
+    "title": "Frequency",
+    "description": "Will this be one time or recurring?",
+    "options": [],
+    "type": "Frequency",
+    "required": true,
+    "source_screenshot": "20261211-full-page.pdf (page 1)",
+    "section": "(top level, before sections)",
+    "notes": "'Required' is checked and greyed out (locked by Ramp)."
+  },
+  {
+    "title": "Purchase Request Detail",
+    "description": "List the specific items requested and how much they will cost?\nAdd a line for each item, use the vendor's quote (if you have one).\nProvide the following:\n• Description (item name)\n• Quantity (how many)\n• Rate (how much per unit $$)",
+    "options": [],
+    "type": "Amount",
+    "required": true,
+    "source_screenshot": "20261211-full-page.pdf (page 1)",
+    "section": "(top level, before sections)",
+    "notes": "'Required' is checked and greyed out (locked by Ramp). Everything after the first line is italic. Line items are enabled with item details Description*, Quantity*, Rate*, Amount*."
+  },
+  {
+    "title": "Pay with Virtual Card?",
+    "description": "If you intend to pay for this request with a virtual card, please indicate 'Yes'. On approval a virtual card will be issued.",
+    "options": [],
+    "type": "Virtual card selection",
+    "required": true,
+    "source_screenshot": "20261211-full-page.pdf (page 1)",
+    "section": "(top level, before sections)",
+    "notes": "Checkbox label is 'Required' (checked)."
+  },
+  {
+    "title": "Expense Category",
+    "description": "Choose the category that best describes this purchase request.",
+    "options": [
+      "Accounting & audit",
+      "Advertising",
+      "Agency & PR",
+      "Cloud infrastructure",
+      "Conferences & seminars",
+      "Consulting",
+      "Content & syndication",
+      "Contingent workforce",
+      "Customer & partner events",
+      "Data center & colocation",
+      "Employee benefits",
+      "Insurance",
+      "IT equipment & hardware",
+      "Legal services",
+      "Licenses & permits",
+      "Maintenance & repairs",
+      "Medical benefits",
+      "Memberships & research",
+      "Office supplies & furniture",
+      "Promotional items & swag",
+      "Recruiting",
+      "Rent & building costs",
+      "Shipping & logistics",
+      "Software subscriptions",
+      "Tax services",
+      "Team events & offsites",
+      "Trade shows",
+      "Training & development",
+      "Usage-based software",
+      "Utilities & telecom",
+      "Webinars & podcasts",
+      "Website",
+      "Other"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-full-page.pdf (pages 1-2); header also in 20261211-1.png",
+    "section": "Request Information",
+    "notes": "33 options. No condition."
+  },
+  {
+    "title": "Request Type",
+    "description": "Choose the type that best describes this request.",
+    "options": [
+      "Pilot, Proof of Concept, Trial",
+      "New Purchase",
+      "Renewal",
+      "Amendment"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-1.png; answer rules 20261211-57-request-type-rule-updated.png (supersedes 20261211-2.png)",
+    "section": "Request Information",
+    "notes": "Set available answers with 2 conditions (rules checked top to bottom, first match applies): If Vendor is New vendor -> Allow New Purchase and Pilot, Proof of Concept, Trial. If Vendor is Existing vendor -> Allow Renewal, Amendment, New Purchase, and Pilot, Proof of Concept, Trial. If no conditions are met -> no step. (Earlier version in 20261211-2.png allowed only Renewal and Amendment for Existing vendor.)"
+  },
+  {
+    "title": "Request Description",
+    "description": "Provide a short explanation of the goods or services being requested.",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-3.png",
+    "section": "Request Information",
+    "notes": "No condition."
+  },
+  {
+    "title": "Business Justification",
+    "description": "Provide a business justification for this request.\n• What happens if this request is approved (business impact)\n• What happens if this request is NOT approved\n• How specifically will success be measured?",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-4.png; condition 20261211-5.png",
+    "section": "Request Information",
+    "notes": "Bullets are italic. Show this question with 1 condition: \"Amount (total)\" is greater than or equal to answered \"$1,000.00\" (If Amount (total) is greater than or equal to 1,000 USD)."
+  },
+  {
+    "title": "On Behalf of",
+    "description": "Is this request on behalf of someone else, a different department, both?",
+    "options": [
+      "I'm the requestor - my department will be charged",
+      "I'm the requestor - different department will be charged",
+      "I'm NOT the requestor, it's someone else in my department",
+      "I'm NOT the requestor, it's someone else in a different department"
+    ],
+    "type": "Single select",
+    "required": false,
+    "source_screenshot": "20261211-6.png",
+    "section": "Request Information",
+    "notes": "'Always required' is unchecked; no asterisk on the title. No condition."
+  },
+  {
+    "title": "Different Requestor",
+    "description": "Please select who this purchase is for",
+    "options": [],
+    "type": "User",
+    "required": true,
+    "source_screenshot": "20261211-7.png; condition 20261211-8.png",
+    "section": "Request Information",
+    "notes": "Restrict available users: off. Show this question with 1 condition: \"On Behalf of\" is answered \"I'm NOT the requestor, it's someone else in my department, I'm NOT the requestor, it's someone else in a different department\"."
+  },
+  {
+    "title": "Different Department",
+    "description": "Select the department this request should be charged to",
+    "options": [],
+    "type": "Department",
+    "required": true,
+    "source_screenshot": "20261211-9.png; condition 20261211-10.png",
+    "section": "Request Information",
+    "notes": "Show this question with 1 condition: \"On Behalf of\" is answered \"I'm the requestor - different department will be charged, I'm NOT the requestor, it's someone else in a different department\"."
+  },
+  {
+    "title": "Vendor",
+    "description": "Please search for the vendor below. If this is a new vendor please enter the vendor name.",
+    "options": [],
+    "type": "Vendor",
+    "required": true,
+    "source_screenshot": "20261211-11.png",
+    "section": "Vendor Information",
+    "notes": "Restrict available vendors: off. No condition."
+  },
+  {
+    "title": "Vendor Selection Process",
+    "description": "Have other vendors been considered? If so, which ones and why was this vendor chosen?",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-12.png; condition 20261211-13.png",
+    "section": "Vendor Information",
+    "notes": "Show this question with 1 condition: \"Amount (total)\" is greater than or equal to answered \"$10,000.00\" (If Amount (total) is greater than or equal to 10,000 USD)."
+  },
+  {
+    "title": "Vendor Interaction",
+    "description": "Have you already been in contact with the vendor?",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-14.png",
+    "section": "Vendor Information",
+    "notes": "Boolean (Yes/No); answer choices are not listed in the editor. No condition."
+  },
+  {
+    "title": "Vendor Details",
+    "description": "Please provide any vendor detail you may have including:\n• Contact name\n• Contact email\n• Vendor Website\n• Vendor address",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-15.png; condition 20261211-16.png",
+    "section": "Vendor Information",
+    "notes": "Bullets are italic. Show this question with 1 condition: \"Vendor Interaction\" is answered \"Yes\"."
+  },
+  {
+    "title": "Vendor Negotiation",
+    "description": "Summarize any discussions or negotiations that have taken place.\nAlso include the current tone/ relationship status with vendor (any flags good or bad to be aware of)",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-17.png; condition 20261211-18-vendor-negotiation-condition.png",
+    "section": "Vendor Information",
+    "notes": "Second line is italic. Show this question with 1 condition: \"Vendor Interaction\" is answered \"Yes\"."
+  },
+  {
+    "title": "Pipeline Impact",
+    "description": "How much new business do you expect this to create?  Provide your best estimate, in dollars, of the sales opportunities this will lead to.\n• Will it come from new customers, existing customers buying more, or renewals?\n• How did a similar event or campaign do last time? (if you know)\nExample: \"About $250K from around 15 booth meetings, mostly new customers. Last year's event led to $180K.\"",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-19.png; section condition 20261211-20.png",
+    "section": "GTM Specifics",
+    "notes": "Two spaces appear after 'create?' in the screenshot. Bullets and Example line are italic. No question-level condition. Section condition (Show this section if...): \"Ramp department\" is answered \"2500 - Sales - Partners, 2100 - Sales - Leadership, 2300 - Sales - Commercial, 2400 - Sales - Field Architects, 2200 - Sales - Global Enterprise, 2700 - Sales - Ops (Revenue Ops), 3600 - Marketing - Design, 3800 - Marketing - Partner, 3100 - Marketing - Leadership, 3300 - Marketing - Demand Generation, 3700 - Marketing - Product Marketing, 3500 - Marketing - Website & Operations, 3200 - Marketing - Corporate Communications, 3400 - Marketing - Strategic Events & Field Mktg\" and \"Expense Category\" is answered \"Trade shows, Conferences & seminars, Customer & partner events, Advertising, Content & syndication, Webinars & podcasts\"."
+  },
+  {
+    "title": "Target Accounts",
+    "description": "Which customers (companies, partners) is this aimed at?\nName the companies you expect to meet or reach, and whether each is a customer, prospect or partner.\nExample: \"Acme (customer), Globex (prospect)\". If you don't know yet, write \"Not known yet\".",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-21.png",
+    "section": "GTM Specifics",
+    "notes": "Second and third lines are italic. No question-level condition (GTM Specifics section condition applies)."
+  },
+  {
+    "title": "Hardware Classification",
+    "description": "Classify this request based on the options below",
+    "options": [
+      "Replace existing laptop(s) or other hardware",
+      "Request new laptop(s) or other hardware"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-22.png; condition 20261211-24-hardware-classification-condition.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Expense Category\" is answered \"IT equipment & hardware\". Section condition (20261211-23.png): \"Expense Category\" is answered \"IT equipment & hardware, Software subscriptions, Usage-based software\"."
+  },
+  {
+    "title": "Helpdesk Reviewed",
+    "description": "Has IT reviewed the equipment to be replaced?",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-25.png; condition 20261211-26.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Hardware Classification\" is answered \"Replace existing laptop(s) or other hardware\"."
+  },
+  {
+    "title": "Existing hardware in inventory",
+    "description": "Have you checked with IT if existing inventory can satisfy your request?",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-27.png; condition 20261211-28.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Expense Category\" is answered \"IT equipment & hardware\"."
+  },
+  {
+    "title": "Software Classification",
+    "description": "Classify this request based on the options below\nTool in this instance refers to software, software as a service (SaaS), platform as a service (PaaS), integration platform as a services (IPaaS), etc.",
+    "options": [
+      "New tool",
+      "Replacement for existing tool",
+      "Add a new feature(s) or function(s) from the same vendor as existing tool",
+      "Add a new plugin(s) for an existing tool from a different vendor",
+      "Renew existing tool, no features or functionality added"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-29.png; condition 20261211-30.png; answer rules 20261211-31.png",
+    "section": "IT Specifics",
+    "notes": "Second line is italic. '2 rules applied'. Show this question if \"Expense Category\" is answered \"Software subscriptions, Usage-based software\". Limit available answers: If Request Type is Renewal -> Allow Add a new feature(s) or function(s) from the same vendor as existing tool and Renew existing tool, no features or functionality added. If Request Type is Amendment -> Allow Add a new feature(s) or function(s) from the same vendor as existing tool. If Request Type is Pilot, Proof of Concept, Trial / New Purchase -> Allow New tool, Replacement for existing tool, Add a new feature(s) or function(s) from the same vendor as existing tool, and Add a new plugin(s) for an existing tool from a different vendor. If no conditions are met -> no step."
+  },
+  {
+    "title": "New Feature, Function, Plugin",
+    "description": "Briefly describe the capability being added and why",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-32.png; condition 20261211-33.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Software Classification\" is answered \"Add a new feature(s) or function(s) from the same vendor as existing tool, Add a new plugin(s) for an existing tool from a different vendor\"."
+  },
+  {
+    "title": "Existing Alternatives",
+    "description": "Have you checked with IT if an existing tool or service can satisfy this request?",
+    "options": [
+      "No, I haven't checked with IT",
+      "Yes, I've checked with IT nothing at MinIO can satisfy this request",
+      "Yes, I've checked with IT, an existing tool(s) can satisfy or can be configured to satisfy this request"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-34.png; condition 20261211-35.png",
+    "section": "IT Specifics",
+    "notes": "Option 3 is cut off in 20261211-34.png at '...configured to satis'; its full text is taken from the condition summary in 20261211-37.png. Show this question with 1 condition: \"Software Classification\" is answered \"New tool, Replacement for existing tool\"."
+  },
+  {
+    "title": "Tool Comparisson",
+    "description": "Provide an explanation of why this new tool should be purchased over MinIO's existing solutions.",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-36.png; condition 20261211-37.png",
+    "section": "IT Specifics",
+    "notes": "Title typo 'Comparisson' is as shown. Show this question with 1 condition: \"Existing Alternatives\" is answered \"Yes, I've checked with IT, an existing tool(s) can satisfy or can be configured to satisfy this request\"."
+  },
+  {
+    "title": "Number of Users",
+    "description": "If approved, how many users would need access to this tool?",
+    "options": [],
+    "type": "Number",
+    "required": true,
+    "source_screenshot": "20261211-38.png; condition 20261211-39.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Software Classification\" is answered \"New tool, Add a new feature(s) or function(s) from the same vendor as existing tool, Add a new plugin(s) for an existing tool from a different vendor\"."
+  },
+  {
+    "title": "Single Sign-on (SSO) Supported",
+    "description": "Does the tool support Single Sign-on (SSO)?\n• Supporting SSO means users can use Okta to login\n• Supporting System for Cross-domain Identity Management (SCIM) means Okta can automatically provision and de-provision access from our HR Tool (Rippling)",
+    "options": [
+      "Yes, the tool supports SSO",
+      "Yes, the tool supports SSO and SCIM",
+      "No, the tool does not support SSO",
+      "Unknown"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-40.png; condition 20261211-41.png",
+    "section": "IT Specifics",
+    "notes": "Show this question with 1 condition: \"Software Classification\" is answered \"New tool, Replacement for existing tool\"."
+  },
+  {
+    "title": "Data Visibility and Processing",
+    "description": "Will this vendor or tool see, store or connect to any MinIO data or systems?\nFor example: customer or employee information, internal documents, source code, or a login to a MinIO system.\nIf you don't know or are unsure, choose 'Yes'",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-42.png",
+    "section": "Compliance Specifics",
+    "notes": "Second and third lines are italic. No condition."
+  },
+  {
+    "title": "Data Classification",
+    "description": "What data will the tool or vendor have access to?\nTick all that apply",
+    "options": [
+      "Customer data",
+      "Employee or personal data",
+      "Finance data",
+      "Source code",
+      "Internal documents",
+      "Account access (Google, Salesforce, etc)"
+    ],
+    "type": "Multi select",
+    "required": true,
+    "source_screenshot": "20261211-43.png; condition 20261211-44.png",
+    "section": "Compliance Specifics",
+    "notes": "Second line is italic. Show this question with 1 condition: \"Data Visibility and Processing\" is answered \"Yes\"."
+  },
+  {
+    "title": "AI Utilization",
+    "description": "Will this vendor or tool utilize AI as part of function or service for MinIO?\nIf you don't know or are unsure, choose 'Yes'",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-45.png; condition 20261211-46.png",
+    "section": "Compliance Specifics",
+    "notes": "Second line is italic. Show this question with 1 condition: \"Data Visibility and Processing\" is answered \"Yes\"."
+  },
+  {
+    "title": "AI Training",
+    "description": "Will MinIO data or transactions be used to train AI models?\nIf you don't know or are unsure, choose 'Yes'",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-58-ai-training-updated.png (supersedes 20261211-47.png); condition 20261211-48.png",
+    "section": "Compliance Specifics",
+    "notes": "Second line is italic. Earlier version (20261211-47.png) said \"If you don't know or are unsure, write 'unknown'\". Show this question with 1 condition: \"AI Utilization\" is answered \"Yes\"."
+  },
+  {
+    "title": "Connectivity and Actions",
+    "description": "Explain how the vendor or tool will connect to/ access our data? Include what action(s) will (vendor/ tool) take with our data?\nFor example: \"Reads Salesforce opportunities through an API to build reports.\"\nIf you don't know or are unsure, write 'unknown'",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-49.png; condition 20261211-50.png",
+    "section": "Compliance Specifics",
+    "notes": "Second and third lines are italic. Show this question with 1 condition: \"Data Visibility and Processing\" is answered \"Yes\"."
+  },
+  {
+    "title": "Third Party Involvement (Other Companies)",
+    "description": "Will the vendor or tool use any other company(s) to deliver this?\nFor Example: Subcontractors or other service providers who would do part of the work or handle our data.\nIf you don't know or are unsure, choose 'Yes'",
+    "options": [],
+    "type": "Boolean",
+    "required": true,
+    "source_screenshot": "20261211-51.png; condition 20261211-52.png",
+    "section": "Compliance Specifics",
+    "notes": "Second and third lines are italic. Show this question with 1 condition: \"Data Visibility and Processing\" is answered \"Yes\"."
+  },
+  {
+    "title": "Third Party Connectivity and Actions",
+    "description": "Share which companies, and what they will be doing?\nIf you don't know or are unsure, write 'unknown'",
+    "options": [],
+    "type": "Paragraph",
+    "required": true,
+    "source_screenshot": "20261211-53.png; condition 20261211-54.png",
+    "section": "Compliance Specifics",
+    "notes": "Second line is italic. Show this question with 1 condition: \"Third Party Involvement (Other Companies) \" is answered \"Yes\" (trailing space inside the quotes as shown)."
+  },
+  {
+    "title": "Compliance Documentation Upload",
+    "description": "Please upload the following documentation (as applicable):\n• A Master Service Agreement (MSA) or service agreement\n• Any terms and conditions\n• A Data Processing Agreement (DPA)\n• SOC 2 (Type II preferred)\n• ISO 27001 certificate or equivalent\n• A recent pen (penetration) test\nIf only links or a combination of files and links are what is available upload what files you have and provide links on the next question",
+    "options": [],
+    "type": "File upload",
+    "required": false,
+    "source_screenshot": "20261211-55.png",
+    "section": "Compliance Specifics",
+    "notes": "Bullets and last line are italic. 'Always required' unchecked; no asterisk. No condition."
+  },
+  {
+    "title": "Compliance Documentation Links",
+    "description": "Please provide links to the following documentation (as applicable):\n• A Master Service Agreement (MSA) or service agreement\n• Any terms and conditions\n• A Data Processing Agreement (DPA)\n• SOC 2 (Type II preferred)\n• ISO 27001 certificate or equivalent\n• A recent pen (penetration) test\nIf you have multiple links to share, press 'enter' after each link to start a new line.",
+    "options": [],
+    "type": "Paragraph",
+    "required": false,
+    "source_screenshot": "20261211-56.png",
+    "section": "Compliance Specifics",
+    "notes": "Bullets and last line are italic. 'Always required' unchecked; no asterisk. No condition."
+  },
+  {
+    "title": "Purchase Method",
+    "description": "If approved, how would the purchase be made?",
+    "options": [
+      "Contract signing",
+      "Online click-through agreement",
+      "No contract required (invoice-based purchase; no vendor terms, no data access)"
+    ],
+    "type": "Single select",
+    "required": true,
+    "source_screenshot": "20261211-59-purchase-method-updated.png",
+    "section": "Purchase Information",
+    "notes": "No condition row visible."
+  },
+  {
+    "title": "Payment Terms",
+    "description": "[TBC: description not in the screenshots]",
+    "options": [],
+    "type": "Number",
+    "required": true,
+    "source_screenshot": "20261211-59-purchase-method-updated.png (only the top edge of the collapsed header is visible)",
+    "section": "Purchase Information",
+    "notes": "Not shown in any screenshot. Only the cut-off top of its collapsed header ('Payment T...') and a type badge whose text is cut off are visible below Purchase Method. Title taken from the known question list. Type and required taken from the 2026-12-11 review table (sections/04-COMBINED-PROGRAM-REVIEW.md); the question body is not in any screenshot."
+  },
+  {
+    "title": "Purchase Documentation Upload",
+    "description": "Please upload the following documentation (as applicable):\n• An estimate, quote, or sales contract\n• Any remaining purchase related documentation not already provided\nIf only links or a combination of files and links are what is available upload what files you have and provide links on the next question",
+    "options": [],
+    "type": "File upload",
+    "required": "Conditional",
+    "source_screenshot": "20261211-60-purchase-upload-updated.png; condition 20261211-61-purchase-upload-require-condition.png",
+    "section": "Purchase Information",
+    "notes": "Bullets and last line are italic. 'Always required' unchecked and greyed out. Require this question with 1 condition: \"Purchase Method\" is answered \"Contract signing\"."
+  },
+  {
+    "title": "Purchase Documentation Links",
+    "description": "[unreadable]",
+    "options": [],
+    "type": "[unreadable]",
+    "required": "Conditional",
+    "source_screenshot": "20261211-62-purchase-links-require-condition.png (condition only)",
+    "section": "Purchase Information",
+    "notes": "The question itself (title, description, type) is not shown in any screenshot; title taken from the known question list and the file name of 20261211-62. Require this question if \"Purchase Method\" is answered \"Online click-through agreement\"."
+  },
+  {
+    "title": "Message for Approvers",
+    "description": "[unreadable]",
+    "options": [],
+    "type": "[unreadable]",
+    "required": "[unreadable]",
+    "source_screenshot": "none",
+    "section": "Purchase Information (assumed)",
+    "notes": "Not shown in any screenshot or in the full-page PDF. Title taken from the known question list only."
+  }
+]

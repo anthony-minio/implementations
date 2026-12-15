@@ -1508,13 +1508,17 @@ seconds to answer.</li>
 <h1>Question comparison</h1>
 <p>Every question on the six vendor forms in Ramp today, numbered 1 to
 136 across all forms. Follow-up questions (shown only on a given answer)
-have their own row and name the question they follow. Wording as in
-Ramp, without the required-field asterisk.</p>
+have their own row and name the question they follow. Each question is
+shown in full as in Ramp: title, description, answer options, type,
+whether required, and the condition that shows it. The Risk Assessment
+was pasted as text, which has no answer options or types; its required
+flag comes from the asterisk.</p>
 <ul>
 <li><strong>Purchase req</strong>: the comparable question already asked
 of the requester in the combined program, “Submit a purchase request at
-MinIO”. “Partly” means it covers some of the same ground. A dash means
-the requester is not asked.</li>
+MinIO”, shown in full: title, description, options, type, whether
+required, and when it is shown. “Partly” means it covers some of the
+same ground. A dash means the requester is not asked.</li>
 <li><strong>Duplicate</strong>: other vendor form questions that ask the
 same thing, by number. “Partly” means they overlap. Numbers link to the
 row.</li>
@@ -1592,1026 +1596,1545 @@ which may count as one question in Ramp. [TBC]</p>
 <tr class="odd">
 <td><span id="q1">1</span></td>
 <td>MinIO Vendor Form</td>
-<td>Legal Company Name</td>
-<td>Partly: Vendor</td>
+<td><strong>Legal Company Name</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Vendor</strong><br><em>Description:</em>
+Please search for the vendor below. If this is a new vendor please enter
+the vendor name.<br><em>Type:</em> Vendor<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q16">#16</a>, <a href="#q132">#132</a></td>
 </tr>
 <tr class="even">
 <td><span id="q2">2</span></td>
 <td>MinIO Vendor Form</td>
-<td>Country of Incorporation</td>
+<td><strong>Country of Incorporation</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q18">#18</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q3">3</span></td>
 <td>MinIO Vendor Form</td>
-<td>Year Established</td>
+<td><strong>Year Established</strong><br><em>Type:</em>
+Number<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q20">#20</a></td>
 </tr>
 <tr class="even">
 <td><span id="q4">4</span></td>
 <td>MinIO Vendor Form</td>
-<td>Company Website</td>
-<td>Vendor Details</td>
+<td><strong>Company Website</strong><br><em>Type:</em>
+Link<br><em>Required:</em> No</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q29">#29</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q5">5</span></td>
 <td>MinIO Vendor Form</td>
-<td>Primary Industry/Service Category</td>
-<td>Partly: Expense Category</td>
+<td><strong>Primary Industry/Service Category</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Expense
+Category</strong><br><em>Description:</em> Choose the category that best
+describes this purchase request.<br><em>Options:</em> Accounting &amp;
+audit; Advertising; Agency &amp; PR; Cloud infrastructure; Conferences
+&amp; seminars; Consulting; Content &amp; syndication; Contingent
+workforce; Customer &amp; partner events; Data center &amp; colocation;
+Employee benefits; Insurance; IT equipment &amp; hardware; Legal
+services; Licenses &amp; permits; Maintenance &amp; repairs; Medical
+benefits; Memberships &amp; research; Office supplies &amp; furniture;
+Promotional items &amp; swag; Recruiting; Rent &amp; building costs;
+Shipping &amp; logistics; Software subscriptions; Tax services; Team
+events &amp; offsites; Trade shows; Training &amp; development;
+Usage-based software; Utilities &amp; telecom; Webinars &amp; podcasts;
+Website; Other<br><em>Type:</em> Single select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q35">#35</a></td>
 </tr>
 <tr class="even">
 <td><span id="q6">6</span></td>
 <td>MinIO Vendor Form</td>
-<td>Primary Contact Name</td>
-<td>Vendor Details</td>
+<td><strong>Primary Contact Name</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q30">#30</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q7">7</span></td>
 <td>MinIO Vendor Form</td>
-<td>Title/Role</td>
+<td><strong>Title/Role</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q31">#31</a></td>
 </tr>
 <tr class="even">
 <td><span id="q8">8</span></td>
 <td>MinIO Vendor Form</td>
-<td>Email Address</td>
-<td>Vendor Details</td>
+<td><strong>Email Address</strong><br><em>Type:</em>
+Email<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q32">#32</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q9">9</span></td>
 <td>MinIO Vendor Form</td>
-<td>Phone Number</td>
+<td><strong>Phone Number</strong><br><em>Type:</em>
+Number<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q33">#33</a></td>
 </tr>
 <tr class="even">
 <td><span id="q10">10</span></td>
 <td>MinIO Vendor Form</td>
-<td>Secondary Contact</td>
+<td><strong>Secondary Contact</strong><br><em>Description:</em>
+optional<br><em>Type:</em> Text<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q34">#34</a>; partly <a href="#q106">#106</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q11">11</span></td>
 <td>MinIO Vendor Form</td>
-<td>Headquarters Address</td>
-<td>Vendor Details</td>
+<td><strong>Headquarters Address</strong><br><em>Type:</em>
+Address<br><em>Required:</em> No</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q24">#24</a>; partly <a href="#q25">#25</a>, <a href="#q99">#99</a></td>
 </tr>
 <tr class="even">
 <td><span id="q12">12</span></td>
 <td>MinIO Vendor Form</td>
-<td>Vendor net payment terms</td>
-<td>Payment Terms</td>
+<td><strong>Vendor net payment terms</strong><br><em>Type:</em> Vendor
+net payment terms<br><em>Required:</em> No</td>
+<td><strong>Payment Terms</strong><br><em>Description:</em> [TBC:
+description not in the screenshots]<br><em>Type:</em>
+Number<br><em>Required:</em> Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q98">#98</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q13">13</span></td>
 <td>MinIO Vendor Form</td>
-<td>Submitted By (Name)</td>
+<td><strong>Submitted By (Name)</strong><br><em>Type:</em>
+Text<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q121">#121</a>; partly <a href="#q133">#133</a></td>
 </tr>
 <tr class="even">
 <td><span id="q14">14</span></td>
 <td>Risk Assessment</td>
-<td>Do you have an active NDA with MinIO?</td>
+<td><strong>Do you have an active NDA with
+MinIO?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q15">15</span></td>
 <td>Risk Assessment</td>
-<td>If Yes, Please upload (follow-up to #14)</td>
+<td><strong>If Yes, Please upload</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do
+you have an active NDA with MinIO?” is answered “Yes- Please
+Upload”<br><em>Follow-up to</em> <a href="#q14">#14</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q16">16</span></td>
 <td>Risk Assessment</td>
-<td>Legal Company Name</td>
-<td>Partly: Vendor</td>
+<td><strong>Legal Company Name</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Vendor</strong><br><em>Description:</em>
+Please search for the vendor below. If this is a new vendor please enter
+the vendor name.<br><em>Type:</em> Vendor<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q1">#1</a>, <a href="#q132">#132</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q17">17</span></td>
 <td>Risk Assessment</td>
-<td>Doing Business As (DBA)</td>
-<td>Partly: Vendor</td>
+<td><strong>Doing Business As (DBA)</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Vendor</strong><br><em>Description:</em>
+Please search for the vendor below. If this is a new vendor please enter
+the vendor name.<br><em>Type:</em> Vendor<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q18">18</span></td>
 <td>Risk Assessment</td>
-<td>Country of Incorporation</td>
+<td><strong>Country of Incorporation</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q2">#2</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q19">19</span></td>
 <td>Risk Assessment</td>
-<td>State of Incorporation (if US-based)</td>
+<td><strong>State of Incorporation (if
+US-based)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q20">20</span></td>
 <td>Risk Assessment</td>
-<td>Year Established</td>
+<td><strong>Year Established</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q3">#3</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q21">21</span></td>
 <td>Risk Assessment</td>
-<td>Business Type</td>
+<td><strong>Business Type</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q22">22</span></td>
 <td>Risk Assessment</td>
-<td>Employer Identification Number (EIN) / Tax Identification Number
-(TIN)</td>
+<td><strong>Employer Identification Number (EIN) / Tax Identification
+Number (TIN)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q128">#128</a>, <a href="#q129">#129</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q23">23</span></td>
 <td>Risk Assessment</td>
-<td>Is your company Privately Owned or Publicly Traded?</td>
+<td><strong>Is your company Privately Owned or Publicly
+Traded?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q24">24</span></td>
 <td>Risk Assessment</td>
-<td>Headquarters Address</td>
-<td>Vendor Details</td>
+<td><strong>Headquarters Address</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q11">#11</a>; partly <a href="#q25">#25</a>, <a href="#q99">#99</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q25">25</span></td>
 <td>Risk Assessment</td>
-<td>Registered Address (if different from Headquarters)</td>
-<td>Partly: Vendor Details</td>
+<td><strong>Registered Address (if different from
+Headquarters)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><em>Partly:</em><br><strong>Vendor
+Details</strong><br><em>Description:</em> Please provide any vendor
+detail you may have including:<br>• Contact name<br>• Contact email<br>•
+Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td>partly <a href="#q11">#11</a>, <a href="#q24">#24</a></td>
 </tr>
 <tr class="even">
 <td><span id="q26">26</span></td>
 <td>Risk Assessment</td>
-<td>Company Registration Number</td>
+<td><strong>Company Registration Number</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q27">27</span></td>
 <td>Risk Assessment</td>
-<td>Ultimate Parent Company (if applicable)</td>
+<td><strong>Ultimate Parent Company (if
+applicable)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>partly <a href="#q28">#28</a>, <a href="#q112">#112</a></td>
 </tr>
 <tr class="even">
 <td><span id="q28">28</span></td>
 <td>Risk Assessment</td>
-<td>Ownership Structure (attach organizational chart if available)</td>
+<td><strong>Ownership Structure (attach organizational chart if
+available)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>partly <a href="#q27">#27</a>, <a href="#q112">#112</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q29">29</span></td>
 <td>Risk Assessment</td>
-<td>Website</td>
-<td>Vendor Details</td>
+<td><strong>Website</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q4">#4</a></td>
 </tr>
 <tr class="even">
 <td><span id="q30">30</span></td>
 <td>Risk Assessment</td>
-<td>Primary Contact Name</td>
-<td>Vendor Details</td>
+<td><strong>Primary Contact Name</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q6">#6</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q31">31</span></td>
 <td>Risk Assessment</td>
-<td>Title</td>
+<td><strong>Title</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q7">#7</a></td>
 </tr>
 <tr class="even">
 <td><span id="q32">32</span></td>
 <td>Risk Assessment</td>
-<td>Email address</td>
-<td>Vendor Details</td>
+<td><strong>Email address</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><strong>Vendor Details</strong><br><em>Description:</em> Please
+provide any vendor detail you may have including:<br>• Contact name<br>•
+Contact email<br>• Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td><a href="#q8">#8</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q33">33</span></td>
 <td>Risk Assessment</td>
-<td>Phone Number:</td>
+<td><strong>Phone Number:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q9">#9</a></td>
 </tr>
 <tr class="even">
 <td><span id="q34">34</span></td>
 <td>Risk Assessment</td>
-<td>Secondary Contact Information (optional)</td>
+<td><strong>Secondary Contact Information
+(optional)</strong><br><em>Description:</em> Please include Name, Title,
+Email, and Phone in your response<br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q10">#10</a>; partly <a href="#q106">#106</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q35">35</span></td>
 <td>Risk Assessment</td>
-<td>Primary Industry / Service Category</td>
-<td>Partly: Expense Category</td>
+<td><strong>Primary Industry / Service
+Category</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Expense
+Category</strong><br><em>Description:</em> Choose the category that best
+describes this purchase request.<br><em>Options:</em> Accounting &amp;
+audit; Advertising; Agency &amp; PR; Cloud infrastructure; Conferences
+&amp; seminars; Consulting; Content &amp; syndication; Contingent
+workforce; Customer &amp; partner events; Data center &amp; colocation;
+Employee benefits; Insurance; IT equipment &amp; hardware; Legal
+services; Licenses &amp; permits; Maintenance &amp; repairs; Medical
+benefits; Memberships &amp; research; Office supplies &amp; furniture;
+Promotional items &amp; swag; Recruiting; Rent &amp; building costs;
+Shipping &amp; logistics; Software subscriptions; Tax services; Team
+events &amp; offsites; Trade shows; Training &amp; development;
+Usage-based software; Utilities &amp; telecom; Webinars &amp; podcasts;
+Website; Other<br><em>Type:</em> Single select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q5">#5</a></td>
 </tr>
 <tr class="even">
 <td><span id="q36">36</span></td>
 <td>Risk Assessment</td>
-<td>Description of Product / Service Provided</td>
-<td>Request Description</td>
+<td><strong>Description of Product / Service
+Provided</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><strong>Request Description</strong><br><em>Description:</em>
+Provide a short explanation of the goods or services being
+requested.<br><em>Type:</em> Paragraph<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q37">37</span></td>
 <td>Risk Assessment</td>
-<td>What other products or services do you offer?</td>
+<td><strong>What other products or services do you
+offer?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q38">38</span></td>
 <td>Risk Assessment</td>
-<td>Regulatory Licenses Held (if any)</td>
+<td><strong>Regulatory Licenses Held (if
+any)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q39">39</span></td>
 <td>Risk Assessment</td>
-<td>Geographic Market Served</td>
+<td><strong>Geographic Market Served</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q40">40</span></td>
 <td>Risk Assessment</td>
-<td>Purpose of Vendor Relationship ( Select all that apply)</td>
-<td>Partly: Request Description; Business Justification</td>
+<td><strong>Purpose of Vendor Relationship ( Select all that
+apply)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Request
+Description</strong><br><em>Description:</em> Provide a short
+explanation of the goods or services being requested.<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em>
+Always<br><br><strong>Business
+Justification</strong><br><em>Description:</em> Provide a business
+justification for this request.<br>• What happens if this request is
+approved (business impact)<br>• What happens if this request is NOT
+approved<br>• How specifically will success be
+measured?<br><em>Type:</em> Paragraph<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Amount (total) is $1,000 or more</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q41">41</span></td>
 <td>Risk Assessment</td>
-<td>If other, Please specify (follow-up to #40)</td>
-<td>Partly: Request Description</td>
+<td><strong>If other, Please specify</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if
+“Purpose of Vendor Relationship ( Select all that apply)” is answered
+“Other ( Please Specify)”<br><em>Follow-up to</em> <a href="#q40">#40</a></td>
+<td><em>Partly:</em><br><strong>Request
+Description</strong><br><em>Description:</em> Provide a short
+explanation of the goods or services being requested.<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Always</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q42">42</span></td>
 <td>Risk Assessment</td>
-<td>Are there any unique aspects of your business model or service
-delivery relevant to this engagement?</td>
+<td><strong>Are there any unique aspects of your business model or
+service delivery relevant to this
+engagement?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q43">43</span></td>
 <td>Risk Assessment</td>
-<td>Please attach supporting documentation as necessary to clarify your
-business profile or regulatory status</td>
+<td><strong>Please attach supporting documentation as necessary to
+clarify your business profile or regulatory
+status</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q44">44</span></td>
 <td>Risk Assessment</td>
-<td>Will your product/service require access to MinIO systems or
-customer data?</td>
-<td>Data Visibility and Processing</td>
+<td><strong>Will your product/service require access to MinIO systems or
+customer data?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><strong>Data Visibility and
+Processing</strong><br><em>Description:</em> Will this vendor or tool
+see, store or connect to any MinIO data or systems?<br>For example:
+customer or employee information, internal documents, source code, or a
+login to a MinIO system.<br>If you don’t know or are unsure, choose
+‘Yes’<br><em>Type:</em> Boolean<br><em>Required:</em> Yes<br><em>Shown
+when:</em> Always</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q45">45</span></td>
 <td>Risk Assessment</td>
-<td>Which MinIO environments, APIs, or data repositories will your
-organization access? (follow-up to #44)</td>
-<td>Connectivity and Actions</td>
+<td><strong>Which MinIO environments, APIs, or data repositories will
+your organization access?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Will your
+product/service require access to MinIO systems or customer data?” is
+answered “Yes , Please Specify Details below”<br><em>Follow-up to</em>
+<a href="#q44">#44</a></td>
+<td><strong>Connectivity and Actions</strong><br><em>Description:</em>
+Explain how the vendor or tool will connect to/ access our data? Include
+what action(s) will (vendor/ tool) take with our data?<br>For example:
+“Reads Salesforce opportunities through an API to build reports.”<br>If
+you don’t know or are unsure, write ‘unknown’<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td>partly <a href="#q105">#105</a></td>
 </tr>
 <tr class="even">
 <td><span id="q46">46</span></td>
 <td>Risk Assessment</td>
-<td>What type(s) of data will be accessed? (follow-up to #44)</td>
-<td>Data Classification</td>
+<td><strong>What type(s) of data will be
+accessed?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Will your
+product/service require access to MinIO systems or customer data?” is
+answered “Yes , Please Specify Details below”<br><em>Follow-up to</em>
+<a href="#q44">#44</a></td>
+<td><strong>Data Classification</strong><br><em>Description:</em> What
+data will the tool or vendor have access to?<br>Tick all that
+apply<br><em>Options:</em> Customer data; Employee or personal data;
+Finance data; Source code; Internal documents; Account access (Google,
+Salesforce, etc)<br><em>Type:</em> Multi select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Data Visibility is Yes</td>
 <td><a href="#q70">#70</a>; partly <a href="#q47">#47</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q47">47</span></td>
 <td>Risk Assessment</td>
-<td>Please specify the classification of data to be accessed: (follow-up
-to #44)</td>
-<td>Data Classification</td>
+<td><strong>Please specify the classification of data to be
+accessed:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Will your
+product/service require access to MinIO systems or customer data?” is
+answered “Yes , Please Specify Details below”<br><em>Follow-up to</em>
+<a href="#q44">#44</a></td>
+<td><strong>Data Classification</strong><br><em>Description:</em> What
+data will the tool or vendor have access to?<br>Tick all that
+apply<br><em>Options:</em> Customer data; Employee or personal data;
+Finance data; Source code; Internal documents; Account access (Google,
+Salesforce, etc)<br><em>Type:</em> Multi select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Data Visibility is Yes</td>
 <td>partly <a href="#q46">#46</a>, <a href="#q70">#70</a></td>
 </tr>
 <tr class="even">
 <td><span id="q48">48</span></td>
 <td>Risk Assessment</td>
-<td>Other regulated data (please specify) (follow-up to #47)</td>
-<td>Partly: Data Classification</td>
+<td><strong>Other regulated data (please
+specify)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if “Please
+specify the classification of data to be accessed:” is answered “Other
+regulated data”<br><em>Follow-up to</em> <a href="#q47">#47</a></td>
+<td><em>Partly:</em><br><strong>Data
+Classification</strong><br><em>Description:</em> What data will the tool
+or vendor have access to?<br>Tick all that apply<br><em>Options:</em>
+Customer data; Employee or personal data; Finance data; Source code;
+Internal documents; Account access (Google, Salesforce,
+etc)<br><em>Type:</em> Multi select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Data Visibility is Yes</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q49">49</span></td>
 <td>Risk Assessment</td>
-<td>Does your company offshore or store any data in the cloud as part of
-this engagement? (follow-up to #44)</td>
-<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><strong>Does your company offshore or store any data in the cloud as
+part of this engagement?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if “Will your
+product/service require access to MinIO systems or customer data?” is
+answered “Yes , Please Specify Details below”<br><em>Follow-up to</em>
+<a href="#q44">#44</a></td>
+<td><em>Partly:</em><br><strong>Third Party Involvement (Other
+Companies)</strong><br><em>Description:</em> Will the vendor or tool use
+any other company(s) to deliver this?<br>For Example: Subcontractors or
+other service providers who would do part of the work or handle our
+data.<br>If you don’t know or are unsure, choose ‘Yes’<br><em>Type:</em>
+Boolean<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td>partly <a href="#q72">#72</a></td>
 </tr>
 <tr class="even">
 <td><span id="q50">50</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please specify the vendor(s), location(s), and process:
-(follow-up to #49)</td>
-<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><strong>If yes, please specify the vendor(s), location(s), and
+process:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Does your
+company offshore or store any data in the cloud as part of this
+engagement?” is answered “Yes”<br><em>Follow-up to</em> <a href="#q49">#49</a></td>
+<td><em>Partly:</em><br><strong>Third Party Involvement (Other
+Companies)</strong><br><em>Description:</em> Will the vendor or tool use
+any other company(s) to deliver this?<br>For Example: Subcontractors or
+other service providers who would do part of the work or handle our
+data.<br>If you don’t know or are unsure, choose ‘Yes’<br><em>Type:</em>
+Boolean<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td><a href="#q72">#72</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q51">51</span></td>
 <td>Risk Assessment</td>
-<td>Are there any data residency or localization requirements applicable
-to your company or this engagement? (follow-up to #44)</td>
+<td><strong>Are there any data residency or localization requirements
+applicable to your company or this
+engagement?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if “Will your
+product/service require access to MinIO systems or customer data?” is
+answered “Yes , Please Specify Details below”<br><em>Follow-up to</em>
+<a href="#q44">#44</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q52">52</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please describe (follow-up to #51)</td>
+<td><strong>If yes, please describe</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Are
+there any data residency or localization requirements applicable to your
+company or this engagement?” is answered “Yes”<br><em>Follow-up to</em>
+<a href="#q51">#51</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q53">53</span></td>
 <td>Risk Assessment</td>
-<td>Please Attach any relevant data flow diagrams, data processing
-agreements, or supporting documentation as appropriate.</td>
-<td>Partly: Compliance Documentation Upload</td>
+<td><strong>Please Attach any relevant data flow diagrams, data
+processing agreements, or supporting documentation as
+appropriate.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><em>Partly:</em><br><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="even">
 <td><span id="q54">54</span></td>
 <td>Risk Assessment</td>
-<td>Do you encrypt personal data in transit and at rest?</td>
+<td><strong>Do you encrypt personal data in transit and at
+rest?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q55">55</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please describe the encryption standards and protocols used:
-(follow-up to #54)</td>
+<td><strong>If yes, please describe the encryption standards and
+protocols used:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do you
+encrypt personal data in transit and at rest?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q54">#54</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q56">56</span></td>
 <td>Risk Assessment</td>
-<td>Do you have a formal Information Security Program in place?</td>
+<td><strong>Do you have a formal Information Security Program in
+place?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q57">57</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please provide a summary or attach your Information Security
-Policy below. (follow-up to #56)</td>
-<td>Partly: Compliance Documentation Upload</td>
+<td><strong>If yes, please provide a summary or attach your Information
+Security Policy below.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do you
+have a formal Information Security Program in place?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q56">#56</a></td>
+<td><em>Partly:</em><br><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td><a href="#q58">#58</a></td>
 </tr>
 <tr class="even">
 <td><span id="q58">58</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please attach your Information Security Policy (follow-up to
-#56)</td>
-<td>Partly: Compliance Documentation Upload</td>
+<td><strong>If yes, please attach your Information Security
+Policy</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if “Do you
+have a formal Information Security Program in place?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q56">#56</a></td>
+<td><em>Partly:</em><br><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td><a href="#q57">#57</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q59">59</span></td>
 <td>Risk Assessment</td>
-<td>Security Contact Name:</td>
+<td><strong>Security Contact Name:</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q60">60</span></td>
 <td>Risk Assessment</td>
-<td>Position Title</td>
+<td><strong>Position Title</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q61">61</span></td>
 <td>Risk Assessment</td>
-<td>Email address</td>
+<td><strong>Email address</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q62">62</span></td>
 <td>Risk Assessment</td>
-<td>Phone Number</td>
+<td><strong>Phone Number</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q63">63</span></td>
 <td>Risk Assessment</td>
-<td>Who is your Data Protection Officer (DPO), and what are their
-responsibilities?</td>
+<td><strong>Who is your Data Protection Officer (DPO), and what are
+their responsibilities?</strong><br><em>Description:</em> Please provide
+the Name, Title, Email, and a brief description of the DPO’s
+responsibilities.<br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q64">64</span></td>
 <td>Risk Assessment</td>
-<td>Do you regularly scan your systems for public vulnerabilities?</td>
+<td><strong>Do you regularly scan your systems for public
+vulnerabilities?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q65">65</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please describe the frequency and tools used: (follow-up to
-#64)</td>
+<td><strong>If yes, please describe the frequency and tools
+used:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do you
+regularly scan your systems for public vulnerabilities?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q64">#64</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q66">66</span></td>
 <td>Risk Assessment</td>
-<td>Please provide a summary or upload your Incident Response Plan
-below, including escalation procedures and notification timelines.
-[Attach file]</td>
+<td><strong>Please provide a summary or upload your Incident Response
+Plan below, including escalation procedures and notification timelines.
+[Attach file]</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q67">#67</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q67">67</span></td>
 <td>Risk Assessment</td>
-<td>Please upload Incident Response Plan if Applicable</td>
+<td><strong>Please upload Incident Response Plan if
+Applicable</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q66">#66</a></td>
 </tr>
 <tr class="even">
 <td><span id="q68">68</span></td>
 <td>Risk Assessment</td>
-<td>How do you vet and manage third-party vendors with access to MinIO
-systems or data?</td>
-<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><strong>How do you vet and manage third-party vendors with access to
+MinIO systems or data?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Third Party Involvement (Other
+Companies)</strong><br><em>Description:</em> Will the vendor or tool use
+any other company(s) to deliver this?<br>For Example: Subcontractors or
+other service providers who would do part of the work or handle our
+data.<br>If you don’t know or are unsure, choose ‘Yes’<br><em>Type:</em>
+Boolean<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q69">69</span></td>
 <td>Risk Assessment</td>
-<td>What employee training is provided on data privacy and information
-security?</td>
+<td><strong>What employee training is provided on data privacy and
+information security?</strong><br><em>Description:</em> Please describe
+the frequency, content, and method of delivery.<br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q70">70</span></td>
 <td>Risk Assessment</td>
-<td>Please list the specific categories of customer/employee/user data
-of COMPANY that will be collected.</td>
-<td>Data Classification</td>
+<td><strong>Please list the specific categories of
+customer/employee/user data of COMPANY that will be
+collected.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><strong>Data Classification</strong><br><em>Description:</em> What
+data will the tool or vendor have access to?<br>Tick all that
+apply<br><em>Options:</em> Customer data; Employee or personal data;
+Finance data; Source code; Internal documents; Account access (Google,
+Salesforce, etc)<br><em>Type:</em> Multi select<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Data Visibility is Yes</td>
 <td><a href="#q46">#46</a>; partly <a href="#q47">#47</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q71">71</span></td>
 <td>Risk Assessment</td>
-<td>Describe the retention policy of such data.</td>
+<td><strong>Describe the retention policy of such
+data.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q72">72</span></td>
 <td>Risk Assessment</td>
-<td>Describe how and where COMPANY data is stored. If you use cloud
-computing services, which providers</td>
-<td>Partly: Third Party Involvement (Other Companies)</td>
+<td><strong>Describe how and where COMPANY data is stored. If you use
+cloud computing services, which providers</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Third Party Involvement (Other
+Companies)</strong><br><em>Description:</em> Will the vendor or tool use
+any other company(s) to deliver this?<br>For Example: Subcontractors or
+other service providers who would do part of the work or handle our
+data.<br>If you don’t know or are unsure, choose ‘Yes’<br><em>Type:</em>
+Boolean<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td><a href="#q50">#50</a>; partly <a href="#q49">#49</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q73">73</span></td>
 <td>Risk Assessment</td>
-<td>If employees will have access to COMPANY data, describe any
+<td><strong>If employees will have access to COMPANY data, describe any
 applicable policies, procedures and training governing such employee’s
-access to customer data.</td>
+access to customer data.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q74">74</span></td>
 <td>Risk Assessment</td>
-<td>Do you have access control measures in place to ensure data is
-accessed strictly on a need-to-know basis?</td>
+<td><strong>Do you have access control measures in place to ensure data
+is accessed strictly on a need-to-know
+basis?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q75">75</span></td>
 <td>Risk Assessment</td>
-<td>Please describe your access control framework and review process:
-(follow-up to #74)</td>
+<td><strong>Please describe your access control framework and review
+process:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do you
+have access control measures in place to ensure data is accessed
+strictly on a need-to-know basis?” is answered “Yes”<br><em>Follow-up
+to</em> <a href="#q74">#74</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q76">76</span></td>
 <td>Risk Assessment</td>
-<td>Do you require Multi-Factor Authentication (MFA) for all remote or
-privileged access?</td>
+<td><strong>Do you require Multi-Factor Authentication (MFA) for all
+remote or privileged access?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q77">77</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please specify the MFA technologies in use: (follow-up to
-#76)</td>
+<td><strong>If yes, please specify the MFA technologies in
+use:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do you
+require Multi-Factor Authentication (MFA) for all remote or privileged
+access?” is answered “Yes”<br><em>Follow-up to</em> <a href="#q76">#76</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q78">78</span></td>
 <td>Risk Assessment</td>
-<td>List all security and privacy certifications or attestations
-currently held (e.g., ISO 27001, SOC 2, GDPR, CCPA, FedRAMP):</td>
-<td>Partly: Compliance Documentation Upload; Compliance Documentation
-Links</td>
+<td><strong>List all security and privacy certifications or attestations
+currently held (e.g., ISO 27001, SOC 2, GDPR, CCPA,
+FedRAMP):</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always<br><br><strong>Compliance
+Documentation Links</strong><br><em>Description:</em> Please provide
+links to the following documentation (as applicable):<br>• A Master
+Service Agreement (MSA) or service agreement<br>• Any terms and
+conditions<br>• A Data Processing Agreement (DPA)<br>• SOC 2 (Type II
+preferred)<br>• ISO 27001 certificate or equivalent<br>• A recent pen
+(penetration) test<br>If you have multiple links to share, press ‘enter’
+after each link to start a new line.<br><em>Type:</em>
+Paragraph<br><em>Required:</em> No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q79">79</span></td>
 <td>Risk Assessment</td>
-<td>Have you experienced any material security incidents or data
+<td><strong>Have you experienced any material security incidents or data
 breaches in the past three (5) years? If recent third-party audit
 reports identified any security gaps or issues, briefly summarize such
 issues and the steps taken to fully resolve them. Please also provide a
-copy of such audit reports.</td>
+copy of such audit reports.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q80">80</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please describe the nature of the incident(s), impact, and
-remediation steps taken: (follow-up to #79)</td>
+<td><strong>If yes, please describe the nature of the incident(s),
+impact, and remediation steps taken:</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if
+“Have you experienced any material security incidents or data breaches
+in the past three (5) years? If recent third-party audit reports
+identified any security gaps or issues, briefly summarize such issues
+and the steps taken to fully resolve them. Please also provide a copy of
+such audit reports.” is answered “Yes”<br><em>Follow-up to</em> <a href="#q79">#79</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q81">81</span></td>
 <td>Risk Assessment</td>
-<td>Are there any pending litigation matters that may impact your
-ability to deliver services to MinIO?</td>
+<td><strong>Are there any pending litigation matters that may impact
+your ability to deliver services to MinIO?</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q113">#113</a>, <a href="#q115">#115</a></td>
 </tr>
 <tr class="even">
 <td><span id="q82">82</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please provide details: (follow-up to #81)</td>
+<td><strong>If yes, please provide
+details:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Are there
+any pending litigation matters that may impact your ability to deliver
+services to MinIO?” is answered “Yes”<br><em>Follow-up to</em> <a href="#q81">#81</a></td>
 <td>-</td>
 <td>partly <a href="#q114">#114</a>, <a href="#q116">#116</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q83">83</span></td>
 <td>Risk Assessment</td>
-<td>Please upload your current compliance documents, including any
-applicable SOC 2 Report, ISO 27001 Certification, most recent
+<td><strong>Please upload your current compliance documents, including
+any applicable SOC 2 Report, ISO 27001 Certification, most recent
 penetration test summary (within the last 12 months), Data Processing
 Agreement (DPA), GDPR/CCPA compliance statement, and Privacy Policy.
-Link fields are below to add links</td>
-<td>Compliance Documentation Upload</td>
+Link fields are below to add links</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
+<td><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q53">#53</a>, <a href="#q78">#78</a>, <a href="#q84">#84</a>, <a href="#q85">#85</a>, <a href="#q88">#88</a>, <a href="#q89">#89</a></td>
 </tr>
 <tr class="even">
 <td><span id="q84">84</span></td>
 <td>Risk Assessment</td>
-<td>Include relevant links (description: GDPR/CCPA Compliance
-Statement)</td>
-<td>Compliance Documentation Links</td>
+<td><strong>Include relevant links</strong><br><em>Description:</em>
+GDPR/CCPA Compliance Statement<br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><strong>Compliance Documentation
+Links</strong><br><em>Description:</em> Please provide links to the
+following documentation (as applicable):<br>• A Master Service Agreement
+(MSA) or service agreement<br>• Any terms and conditions<br>• A Data
+Processing Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If you
+have multiple links to share, press ‘enter’ after each link to start a
+new line.<br><em>Type:</em> Paragraph<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q85">85</span></td>
 <td>Risk Assessment</td>
-<td>Include relevant links (description: Privacy Policy)</td>
-<td>Compliance Documentation Links</td>
+<td><strong>Include relevant links</strong><br><em>Description:</em>
+Privacy Policy<br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><strong>Compliance Documentation
+Links</strong><br><em>Description:</em> Please provide links to the
+following documentation (as applicable):<br>• A Master Service Agreement
+(MSA) or service agreement<br>• Any terms and conditions<br>• A Data
+Processing Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If you
+have multiple links to share, press ‘enter’ after each link to start a
+new line.<br><em>Type:</em> Paragraph<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="even">
 <td><span id="q86">86</span></td>
 <td>Risk Assessment</td>
-<td>Do your third-party vendors perform regular penetration
-testing?</td>
+<td><strong>Do your third-party vendors perform regular penetration
+testing?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q87">87</span></td>
 <td>Risk Assessment</td>
-<td>If yes, Please provide a summary of penetration testing (follow-up
-to #86)</td>
+<td><strong>If yes, Please provide a summary of penetration
+testing</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Do your
+third-party vendors perform regular penetration testing?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q86">#86</a></td>
 <td>-</td>
 <td><a href="#q88">#88</a></td>
 </tr>
 <tr class="even">
 <td><span id="q88">88</span></td>
 <td>Risk Assessment</td>
-<td>Penetration Testing Summary (attach if available) (follow-up to
-#86)</td>
-<td>Partly: Compliance Documentation Upload</td>
+<td><strong>Penetration Testing Summary (attach if
+available)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if “Do your
+third-party vendors perform regular penetration testing?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q86">#86</a></td>
+<td><em>Partly:</em><br><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td><a href="#q87">#87</a>; partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q89">89</span></td>
 <td>Risk Assessment</td>
-<td>Please upload any additional supporting compliance
-documentation</td>
-<td>Compliance Documentation Upload</td>
+<td><strong>Please upload any additional supporting compliance
+documentation</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><strong>Compliance Documentation
+Upload</strong><br><em>Description:</em> Please upload the following
+documentation (as applicable):<br>• A Master Service Agreement (MSA) or
+service agreement<br>• Any terms and conditions<br>• A Data Processing
+Agreement (DPA)<br>• SOC 2 (Type II preferred)<br>• ISO 27001
+certificate or equivalent<br>• A recent pen (penetration) test<br>If
+only links or a combination of files and links are what is available
+upload what files you have and provide links on the next
+question<br><em>Type:</em> File upload<br><em>Required:</em>
+No<br><em>Shown when:</em> Always</td>
 <td>partly <a href="#q83">#83</a></td>
 </tr>
 <tr class="even">
 <td><span id="q90">90</span></td>
 <td>Risk Assessment</td>
-<td>Secretary of State Verification (Optional)</td>
+<td><strong>Secretary of State Verification
+(Optional)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>partly <a href="#q94">#94</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q91">91</span></td>
 <td>Risk Assessment</td>
-<td>Please upload Certificate of Insurance ( Including Cyber Liability
-Coverage)</td>
+<td><strong>Please upload Certificate of Insurance ( Including Cyber
+Liability Coverage)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q95">#95</a>, <a href="#q136">#136</a>; partly <a href="#q93">#93</a></td>
 </tr>
 <tr class="even">
 <td><span id="q92">92</span></td>
 <td>Risk Assessment</td>
-<td>please upload Professional Liability Insurance Certificate ( if
-applicable)</td>
+<td><strong>please upload Professional Liability Insurance Certificate (
+if applicable)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>partly <a href="#q136">#136</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q93">93</span></td>
 <td>Risk Assessment</td>
-<td>Please specify the amount of Insurance and type of coverage
-maintained by your organization.</td>
+<td><strong>Please specify the amount of Insurance and type of coverage
+maintained by your organization.</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q91">#91</a>, <a href="#q95">#95</a></td>
 </tr>
 <tr class="even">
 <td><span id="q94">94</span></td>
 <td>Risk Assessment</td>
-<td>Please upload Business License</td>
+<td><strong>Please upload Business License</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q90">#90</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q95">95</span></td>
 <td>Risk Assessment</td>
-<td>Please upload Liability Insurance Certificate (if applicable)</td>
+<td><strong>Please upload Liability Insurance Certificate (if
+applicable)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q91">#91</a>, <a href="#q136">#136</a>; partly <a href="#q93">#93</a></td>
 </tr>
 <tr class="even">
 <td><span id="q96">96</span></td>
 <td>Risk Assessment</td>
-<td>Diversity Ownership Status</td>
+<td><strong>Diversity Ownership Status</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q97">97</span></td>
 <td>Risk Assessment</td>
-<td>If other, please specify (follow-up to #96)</td>
+<td><strong>If other, please specify</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> No<br><em>Condition:</em> Ask if
+“Diversity Ownership Status” is answered “Other ( Please
+specify)”<br><em>Follow-up to</em> <a href="#q96">#96</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q98">98</span></td>
 <td>Risk Assessment</td>
-<td>Vendor net payment terms</td>
-<td>Payment Terms</td>
+<td><strong>Vendor net payment terms</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes</td>
+<td><strong>Payment Terms</strong><br><em>Description:</em> [TBC:
+description not in the screenshots]<br><em>Type:</em>
+Number<br><em>Required:</em> Yes<br><em>Shown when:</em> Always</td>
 <td><a href="#q12">#12</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q99">99</span></td>
 <td>Risk Assessment</td>
-<td>Remit-To or Operational Address (if different from
-Headquarters)</td>
-<td>Partly: Vendor Details</td>
+<td><strong>Remit-To or Operational Address (if different from
+Headquarters)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><em>Partly:</em><br><strong>Vendor
+Details</strong><br><em>Description:</em> Please provide any vendor
+detail you may have including:<br>• Contact name<br>• Contact email<br>•
+Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td>partly <a href="#q11">#11</a>, <a href="#q24">#24</a></td>
 </tr>
 <tr class="even">
 <td><span id="q100">100</span></td>
 <td>Risk Assessment</td>
-<td>Target Go- Live Date or Implementation Deadline</td>
-<td>Partly: Frequency (start date)</td>
+<td><strong>Target Go- Live Date or Implementation
+Deadline</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
+<td><em>Partly:</em><br><strong>Frequency (start
+date)</strong><br><em>Description:</em> Will this be one time or
+recurring?<br><em>Type:</em> Frequency<br><em>Required:</em>
+Yes<br><em>Shown when:</em> Always</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q101">101</span></td>
 <td>Risk Assessment</td>
-<td>Business Continuity and Disaster Recovery Plan (Please upload if
-available)</td>
+<td><strong>Business Continuity and Disaster Recovery Plan (Please
+upload if available)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q102">102</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please upload a summary or attach the relevant documentation
-(follow-up to #101)</td>
+<td><strong>If yes, please upload a summary or attach the relevant
+documentation</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Business
+Continuity and Disaster Recovery Plan (Please upload if available)” is
+answered “Yes”<br><em>Follow-up to</em> <a href="#q101">#101</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q103">103</span></td>
 <td>Risk Assessment</td>
-<td>Please describe your support model (e.g., hours of operation,
-escalation procedures, response times) and upload standard SLAs if
-available.</td>
+<td><strong>Please describe your support model (e.g., hours of
+operation, escalation procedures, response times) and upload standard
+SLAs if available.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q104">#104</a></td>
 </tr>
 <tr class="even">
 <td><span id="q104">104</span></td>
 <td>Risk Assessment</td>
-<td>Please upload SLA’s if available</td>
+<td><strong>Please upload SLA’s if
+available</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td><a href="#q103">#103</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q105">105</span></td>
 <td>Risk Assessment</td>
-<td>Please describe any specific onboarding requirements, technical
-integrations, or dependencies necessary for successful implementation
-with MinIO systems.</td>
-<td>Partly: Connectivity and Actions</td>
+<td><strong>Please describe any specific onboarding requirements,
+technical integrations, or dependencies necessary for successful
+implementation with MinIO systems.</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Connectivity and
+Actions</strong><br><em>Description:</em> Explain how the vendor or tool
+will connect to/ access our data? Include what action(s) will (vendor/
+tool) take with our data?<br>For example: “Reads Salesforce
+opportunities through an API to build reports.”<br>If you don’t know or
+are unsure, write ‘unknown’<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Data
+Visibility is Yes</td>
 <td>partly <a href="#q45">#45</a></td>
 </tr>
 <tr class="even">
 <td><span id="q106">106</span></td>
 <td>Risk Assessment</td>
-<td>Please provide Key contacts for Implementation and Support</td>
-<td>Partly: Vendor Details</td>
+<td><strong>Please provide Key contacts for Implementation and
+Support</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
+<td><em>Partly:</em><br><strong>Vendor
+Details</strong><br><em>Description:</em> Please provide any vendor
+detail you may have including:<br>• Contact name<br>• Contact email<br>•
+Vendor Website<br>• Vendor address<br><em>Type:</em>
+Paragraph<br><em>Required:</em> Yes<br><em>Shown when:</em> Vendor
+Interaction is Yes</td>
 <td>partly <a href="#q10">#10</a>, <a href="#q34">#34</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q107">107</span></td>
 <td>Risk Assessment</td>
-<td>Are there any anticipated operational risks, dependencies, or
-constraints that may impact service delivery?</td>
+<td><strong>Are there any anticipated operational risks, dependencies,
+or constraints that may impact service
+delivery?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q108">108</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please describe: (follow-up to #107)</td>
+<td><strong>If yes, please describe:</strong><br><em>Options:</em> not
+in the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if
+“Are there any anticipated operational risks, dependencies, or
+constraints that may impact service delivery?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q107">#107</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q109">109</span></td>
 <td>Risk Assessment</td>
-<td>Please upload any additional documentation relevant to your
+<td><strong>Please upload any additional documentation relevant to your
 operational processes, support structure, or technical integration
-requirements</td>
+requirements</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q110">110</span></td>
 <td>Risk Assessment</td>
-<td>Does your company, or any of its parent, subsidiaries, or controlled
-entities, conduct business in or with any country, individual, or entity
-that is currently subject to U.S. trade sanctions or embargoes (e.g.,
-Cuba, Iran, North Korea, Syria, Russia)?</td>
+<td><strong>Does your company, or any of its parent, subsidiaries, or
+controlled entities, conduct business in or with any country,
+individual, or entity that is currently subject to U.S. trade sanctions
+or embargoes (e.g., Cuba, Iran, North Korea, Syria,
+Russia)?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q117">#117</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q111">111</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please explain: (follow-up to #110)</td>
+<td><strong>If yes, please explain:</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Does
+your company, or any of its parent, subsidiaries, or controlled
+entities, conduct business in or with any country, individual, or entity
+that is currently subject to U.S. trade sanctions or embargoes (e.g.,
+Cuba, Iran, North Korea, Syria, Russia)?” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q110">#110</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q112">112</span></td>
 <td>Risk Assessment</td>
-<td>Please disclose all beneficial owners with 25% or more ownership in
-your organization.</td>
+<td><strong>Please disclose all beneficial owners with 25% or more
+ownership in your organization.</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q27">#27</a>, <a href="#q28">#28</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q113">113</span></td>
 <td>Risk Assessment</td>
-<td>Are there any pending regulatory investigations or enforcement
-actions involving your company, parent, subsidiaries, or controlled
-entities?</td>
+<td><strong>Are there any pending regulatory investigations or
+enforcement actions involving your company, parent, subsidiaries, or
+controlled entities?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q81">#81</a></td>
 </tr>
 <tr class="even">
 <td><span id="q114">114</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please provide details (follow-up to #113)</td>
+<td><strong>If yes, please provide details</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if
+“Are there any pending regulatory investigations or enforcement actions
+involving your company, parent, subsidiaries, or controlled entities?”
+is answered “Yes”<br><em>Follow-up to</em> <a href="#q113">#113</a></td>
 <td>-</td>
 <td>partly <a href="#q82">#82</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q115">115</span></td>
 <td>Risk Assessment</td>
-<td>Are you subject to any enforcement actions, investigations or
-litigation related to privacy or information security?</td>
+<td><strong>Are you subject to any enforcement actions, investigations
+or litigation related to privacy or information
+security?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>partly <a href="#q81">#81</a></td>
 </tr>
 <tr class="even">
 <td><span id="q116">116</span></td>
 <td>Risk Assessment</td>
-<td>If yes, Please provide details (follow-up to #115)</td>
+<td><strong>If yes, Please provide details</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if
+“ Are you subject to any enforcement actions, investigations or
+litigation related to privacy or information security? ” is answered
+“Yes”<br><em>Follow-up to</em> <a href="#q115">#115</a></td>
 <td>-</td>
 <td>partly <a href="#q82">#82</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q117">117</span></td>
 <td>Risk Assessment</td>
-<td>Has your organization, or any of its parent, subsidiaries, or
-controlled entities, been subject to any sanctions, fines, or penalties
-related to export controls, AML, or anti-corruption laws in the past
-five (5) years?</td>
+<td><strong>Has your organization, or any of its parent, subsidiaries,
+or controlled entities, been subject to any sanctions, fines, or
+penalties related to export controls, AML, or anti-corruption laws in
+the past five (5) years?</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>partly <a href="#q110">#110</a></td>
 </tr>
 <tr class="even">
 <td><span id="q118">118</span></td>
 <td>Risk Assessment</td>
-<td>If yes, please explain (follow-up to #117)</td>
+<td><strong>If yes, please explain</strong><br><em>Options:</em> not in
+the paste<br><em>Required:</em> Yes<br><em>Condition:</em> Ask if “Has
+your organization, or any of its parent, subsidiaries, or controlled
+entities, been subject to any sanctions, fines, or penalties related to
+export controls, AML, or anti-corruption laws in the past five (5)
+years?” is answered “Yes”<br><em>Follow-up to</em> <a href="#q117">#117</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q119">119</span></td>
 <td>Risk Assessment</td>
-<td>Please upload Supporting Documentation (Sanctions Compliance,
-Beneficial Ownership, Regulatory Investigations)</td>
+<td><strong>Please upload Supporting Documentation (Sanctions
+Compliance, Beneficial Ownership, Regulatory
+Investigations)</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q120">120</span></td>
 <td>Risk Assessment</td>
-<td>Please provide references from previous clients, partners, or
-relevant organizations who can validate your company’s reputation and
+<td><strong>Please provide references from previous clients, partners,
+or relevant organizations who can validate your company’s reputation and
 performance history. At least two references are required; three are
-preferred.</td>
+preferred.</strong><br><em>Description:</em> For each reference,
+include: Reference Name Company/Organization Title/Position Email Phone
+Relationship Type (e.g., client, partner, regulator) Brief Description
+of Engagement or Relationship Context<br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q121">121</span></td>
 <td>Risk Assessment</td>
-<td>Submitter Name:</td>
+<td><strong>Submitter Name:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q13">#13</a>, <a href="#q133">#133</a></td>
 </tr>
 <tr class="even">
 <td><span id="q122">122</span></td>
 <td>Risk Assessment</td>
-<td>Title:</td>
+<td><strong>Title:</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q134">#134</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q123">123</span></td>
 <td>Risk Assessment</td>
-<td>Email</td>
+<td><strong>Email</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q124">124</span></td>
 <td>Risk Assessment</td>
-<td>Phone</td>
+<td><strong>Phone</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q125">125</span></td>
 <td>Risk Assessment</td>
-<td>Authorized Signature ( Typed )</td>
+<td><strong>Authorized Signature ( Typed )</strong><br><em>Options:</em>
+not in the paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q126">126</span></td>
 <td>Risk Assessment</td>
-<td>Date of submission</td>
+<td><strong>Date of submission</strong><br><em>Options:</em> not in the
+paste<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q135">#135</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q127">127</span></td>
 <td>Bank Verification</td>
-<td>Please Upload your bank verification letter.</td>
+<td><strong>Please Upload your bank verification
+letter.</strong><br><em>Type:</em> File upload<br><em>Required:</em>
+No</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q128">128</span></td>
 <td>W-9 or W-8</td>
-<td>Please upload your completed and signed W-9 or applicable W-8 tax
-form.</td>
+<td><strong>Please upload your completed and signed W-9 or applicable
+W-8 tax form.</strong><br><em>Type:</em> Text<br><em>Required:</em>
+No</td>
 <td>-</td>
 <td><a href="#q129">#129</a>; partly <a href="#q22">#22</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q129">129</span></td>
 <td>W-9 or W-8</td>
-<td>Upload contracts or documents</td>
+<td><strong>Upload contracts or documents</strong><br><em>Type:</em>
+File upload<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q128">#128</a>; partly <a href="#q22">#22</a></td>
 </tr>
 <tr class="even">
 <td><span id="q130">130</span></td>
 <td>Code of Conduct</td>
-<td>Do you electronically consent to MinIO’s Vendor Code of
-Conduct?</td>
+<td><strong>Do you electronically consent to MinIO’s Vendor Code of
+Conduct?</strong><br><em>Description:</em> By selecting “Yes,” you
+confirm that you have reviewed the Supplier Code of Conduct linked above
+and agree to comply with its requirements.<br><em>Options:</em> Yes, I
+electronically consent; No, I do not consent<br><em>Type:</em>
+Choice<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td><span id="q131">131</span></td>
 <td>Code of Conduct</td>
-<td>If you do not consent, Please explain why (follow-up to #130)</td>
+<td><strong>If you do not consent, Please explain
+why</strong><br><em>Type:</em> Text<br><em>Required:</em>
+Yes<br><em>Condition:</em> Ask if “Do you electronically consent to
+MinIO’s Vendor Code of Conduct?” is answ… [unreadable: rest cut off in
+screenshot]<br><em>Follow-up to</em> <a href="#q130">#130</a></td>
 <td>-</td>
 <td>-</td>
 </tr>
 <tr class="even">
 <td><span id="q132">132</span></td>
 <td>Code of Conduct</td>
-<td>Company Name:</td>
+<td><strong>Company Name:</strong><br><em>Description:</em> For
+questions or guidance, reach out to Compliance (compliance@minio.io) or
+Legal (legal@minio.io).<br><em>Type:</em> Text<br><em>Required:</em>
+Yes</td>
 <td>-</td>
 <td><a href="#q1">#1</a>, <a href="#q16">#16</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q133">133</span></td>
 <td>Code of Conduct</td>
-<td>Name:</td>
+<td><strong>Name:</strong><br><em>Type:</em> Text<br><em>Required:</em>
+Yes</td>
 <td>-</td>
 <td><a href="#q121">#121</a>; partly <a href="#q13">#13</a></td>
 </tr>
 <tr class="even">
 <td><span id="q134">134</span></td>
 <td>Code of Conduct</td>
-<td>Title</td>
+<td><strong>Title</strong><br><em>Type:</em> Text<br><em>Required:</em>
+Yes</td>
 <td>-</td>
 <td><a href="#q122">#122</a></td>
 </tr>
 <tr class="odd">
 <td><span id="q135">135</span></td>
 <td>Code of Conduct</td>
-<td>Select a date</td>
+<td><strong>Select a date</strong><br><em>Type:</em>
+Date<br><em>Required:</em> Yes</td>
 <td>-</td>
 <td><a href="#q126">#126</a></td>
 </tr>
 <tr class="even">
 <td><span id="q136">136</span></td>
 <td>Certificate of Insurance</td>
-<td>Upload contracts or documents (description: “Proof of active
-business insurance coverage”)</td>
+<td><strong>Upload contracts or
+documents</strong><br><em>Description:</em> Proof of active business
+insurance coverage<br><em>Type:</em> File upload<br><em>Required:</em>
+No</td>
 <td>-</td>
 <td><a href="#q91">#91</a>, <a href="#q95">#95</a>; partly <a href="#q92">#92</a></td>
 </tr>

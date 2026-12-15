@@ -218,7 +218,7 @@ def parts_vendor(r):
         parts.append(("Options", "not in the paste"))
         parts.append(("Required", "Yes" if "*" in raw else "No"))
         if ra["cond"]:
-            parts.append(("Shown if", ra["cond"]))
+            parts.append(("Condition", ra["cond"]))
         return parts
     q = VFJ[FORMJSON[key]]["questions"][i - 1]
     parts = [(None, q["title"].strip())]
@@ -229,7 +229,7 @@ def parts_vendor(r):
     parts.append(("Type", q.get("type") or ""))
     parts.append(("Required", yn(q.get("required"))))
     if (q.get("condition") or "").strip():
-        parts.append(("Shown if", q["condition"].strip()))
+        parts.append(("Condition", q["condition"].strip()))
     return parts
 
 
