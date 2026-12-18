@@ -46,3 +46,4 @@ All six forms captured 2026-12-12. Working document built with the create-doc sk
 | 2026-12-18 | Form 1 question 11 (Conflict of Interest Details) reworded as a list of what to include |
 | 2026-12-18 | Form 1 built in Ramp by Anthony ("Become a MinIO Authorized Vendor", 15 questions) and recorded as built, with review notes: Certificate of Insurance has no condition so every vendor must upload one; Work Type not required; instructions out of step with the form. Data and System Access cut (the purchase request asks it) |
 | 2026-12-18 | Form 1 last section renamed "Attestation and Sign-off" in Ramp (was "Completed By") |
+| 2026-12-18 | Form 2 proposal written ("MinIO Vendor Enhanced Security and Compliance Screen"): instructions, 42 questions in 8 sections with conditions, overlap with the purchase request marked per question, reasons and sources per question, Risk Assessment cut list, downstream check. Replaces the 2026-12-12 supplemental draft |

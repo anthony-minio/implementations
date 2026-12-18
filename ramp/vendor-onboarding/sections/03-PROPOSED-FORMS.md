@@ -1,6 +1,6 @@
 # Proposed forms
 
-Two forms replace the six: **Form 1. Vendor onboarding** (built in Ramp as "Become a MinIO Authorized Vendor") for every new vendor, and **Form 2. Supplemental: security and risk** for higher-risk vendors. Tax and bank details move out of the forms into Ramp's own steps.
+Two forms replace the six: **Form 1. Vendor onboarding** (built in Ramp as "Become a MinIO Authorized Vendor") for every new vendor, and **Form 2. Enhanced security and compliance screen** for higher-risk vendors. Tax and bank details move out of the forms into Ramp's own steps.
 
 ## What the vendor receives
 
@@ -11,14 +11,14 @@ One email from Ramp with one secure link, sent by the **Request vendor informati
 | **Tax details** | Ramp's own step, not a form. The vendor uploads a W-9 (US) or W-8 (outside the US), or types the details. Ramp reads the W-9 into structured fields (tax classification, legal name, tax ID, tax address), which feed 1099s; the tax ID syncs to NetSuite. Replaces the W-9 or W-8 Tax Form | Every new vendor |
 | **Payment details** | Ramp's own step, not a form. The vendor gives one of the payment methods MinIO allows: ACH, domestic wire, international wire or check, each of which can be turned off (recommended: no check), with "Ask vendor to confirm they own this account" required. Ramp shows only the last four digits of the account, so Form 1 also asks for a bank letter for NetSuite. Replaces the Bank Verification Letter or Voided Check form | Every new vendor |
 | **Form 1. Vendor onboarding** | Custom form: business details, billing contact and bank letter, compliance, confirmation | Every new vendor |
-| **Form 2. Supplemental: security and risk** | Custom form: data, security and business risk | Higher-risk vendors only (see below) |
+| **Form 2. Enhanced security and compliance screen** | Custom form: data, security certifications and practices, incidents, product-specific and business risk | Higher-risk vendors only (see below) |
 
 ## How the forms are sent
 
 | **Form** | **Sent when** |
 |---|---|
 | **Vendor onboarding** | Every new vendor, in the vendor onboarding step of the purchase request approval workflow, together with Ramp's native Tax details and Payment details requests. Turn on **Require completion** so approval waits for the vendor [TBC: before or after the request is approved] |
-| **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes |
+| **Enhanced security and compliance screen** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes |
 
 Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
 
@@ -116,84 +116,199 @@ The 2026-12-12 draft had 24 questions; the current proposal has 16 at most. Ever
 | **4.1** Your name and title | **15** Submitted By | No change |
 | **4.2** Confirm (Yes / No) | **16** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
 
-## Form 2. Supplemental: security and risk
+## Form 2. Enhanced security and compliance screen (proposal)
 
-**Vendor instructions (proposed):** "MinIO and our customers trust us with their data, so we review the security of vendors who handle it. Answer for the product or service you are providing to MinIO. If you have a SOC 2 or ISO 27001 report, most questions are skipped."
+**Proposal, 2026-12-18.** Waiting for Anthony's review. Form title in Ramp: **MinIO Vendor Enhanced Security and Compliance Screen**. Same format as Form 1, plus a column showing where the purchase request already asks something similar, so Anthony can decide whether to keep both. Built from the Risk Assessment questionnaire, Ramp's guidance (vendor onboarding, due diligence checklist, vendor management), common security questionnaires (SIG Lite, CAIQ) and what Ramp does downstream.
+
+**Sent when:** new vendor, and the purchase request's Expense Category is in the Technology group **or** its Data Visibility and Processing answer is Yes (see **How the forms are sent**).
+
+**How many questions:** 42 in all, but conditions keep each vendor to what applies. Estimates: a SaaS vendor with a SOC 2 Type II report and customer data answers about 25; the same vendor without SOC 2 or ISO 27001, about 35; a hardware vendor with no data access, about 12.
+
+**Vendor instructions (proposed):**
+
+> MinIO and our customers trust us with their data, so we review the security of vendors who will handle it or connect to our systems. Please answer for the product or service you are providing to MinIO.
+>
+> Before you start, have these ready, if you have them:
+>
+> - Your SOC 2 Type II report or ISO 27001 certificate (or a link to your trust center)
+> - Your Data Processing Agreement (DPA) and privacy policy
+> - Your most recent penetration test summary
+> - Your cyber liability insurance certificate
+>
+> If you have a current SOC 2 Type II report or ISO 27001 certificate, you can skip many of the security questions. Most vendors finish in 15 to 30 minutes.
+>
+> Questions? Please reach out to [TBC: Security team email, or accountspayable@min.io]
 
 ### Section 1. What you provide
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **1.1** | What are you providing to MinIO? | Multiple choice: Software we use online (SaaS or cloud service); Software installed on MinIO systems; Hardware; Services where your people access MinIO systems or data | Always |
-| **1.2** | Upload your signed NDA with MinIO, if one exists | File upload, optional | Always |
+Shown to every vendor who receives this form. The answer decides which later questions apply.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **1** | Service Type | What are you providing to MinIO? Choose all that apply. | Multi select: Software or a cloud service we use online (SaaS); Software installed on MinIO systems; Hardware; People who will access MinIO systems or data (for example consultants, contractors or support staff); Other | Yes | Always | Partly. The requester picks an **Expense Category** and, for IT purchases, **Hardware Classification** or **Software Classification**. Those describe the purchase; this asks the vendor what it will actually provide, and drives the questions below |
 
 ### Section 2. Data
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **2.1** | What MinIO or customer data will you see, store or process? | Multiple choice: None; Customer data; Employee or personal data; Financial data; Source code; Internal documents; Access to MinIO systems or accounts; Other | Always |
-| **2.2** | Where will the data be stored, and with which providers? Example: "AWS, us-east-1" | Paragraph | 2.1 is not None |
-| **2.3** | Do other companies (subprocessors) handle MinIO data for you? | Yes / No | 2.1 is not None |
-| **2.4** | List them and what they do | Paragraph | 2.3 is Yes |
-| **2.5** | Does your product use AI on MinIO data? | Yes / No | 2.1 is not None |
-| **2.6** | Will MinIO data be used to train AI models? | Yes / No | 2.5 is Yes |
-| **2.7** | Upload or link your Data Processing Agreement (DPA) and privacy policy | File upload and Paragraph | 2.1 includes Customer data or Employee or personal data |
+Shown to every vendor who receives this form; questions 3 to 12 only when the vendor will handle MinIO data (2 is not None).
 
-### Section 3. Security
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **2** | Data Types | Which MinIO or customer data will you see, store or process? Choose all that apply. | Multi select: None; Customer data; Employee or personal data; Finance data; Source code; Internal documents; Account access (Google, Salesforce, etc). Same options as the purchase request, plus None | Yes | Always | **Yes: Data Classification** (same options). The requester's answer routes the request; the vendor's answer confirms it |
+| **3** | Data Location | Where will MinIO data be stored or processed, and by which cloud or hosting providers?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: AWS us-east-1 (Virginia, US) and Google Cloud europe-west1 (Belgium).* | Paragraph | Yes | 2 is not None | No |
+| **4** | Connection Method | How will you connect to or receive MinIO data?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: API access to our Salesforce, a login to our Google Workspace, file uploads, or reports our team sends you.* | Paragraph | Yes | 2 is not None | **Yes: Connectivity and Actions** (how the vendor or tool will connect to our data, and what it will do with it) |
+| **5** | Subprocessors | Do other companies (subprocessors) handle MinIO data for you?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: your cloud host, support desk or email provider.* | Boolean | Yes | 2 is not None | **Yes: Third Party Involvement (Other Companies)** |
+| **6** | Subprocessor List | List each company and what it does with MinIO data, or paste a link to your published subprocessor list. | Paragraph | Yes | 5 is Yes | **Yes: Third Party Connectivity and Actions** |
+| **7** | AI Use | Does your product or service use AI on MinIO data?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: features that summarize, classify or generate content from our data.* | Boolean | Yes | 2 is not None | **Yes: AI Utilization** |
+| **8** | AI Training | Is MinIO data used to train or improve AI models, yours or anyone else's? | Boolean | Yes | 7 is Yes | **Yes: AI Training** |
+| **9** | AI Training Opt-Out | Can MinIO opt out of its data being used for AI training? If so, how? | Paragraph | Yes | 8 is Yes | No |
+| **10** | Data Return and Deletion | When our contract ends, how and how quickly will you return or delete MinIO data?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Deleted from all systems, including backups, within 30 days, with written confirmation on request."* | Paragraph | Yes | 2 is not None | No |
+| **11** | Privacy Documents Upload | Upload your Data Processing Agreement (DPA) and privacy policy.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you only have links, add them in the next question.* | File upload | No | 2 includes Customer data or Employee or personal data | **Partly: Compliance Documentation Upload** (lists the DPA; not the privacy policy) |
+| **12** | Privacy Documents Links | Links to your Data Processing Agreement (DPA) and privacy policy, if not uploaded above.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Press Enter after each link.* | Paragraph | No | As 11 | **Partly: Compliance Documentation Links** |
 
-A vendor with a current SOC 2 Type II or ISO 27001 report uploads it and skips 3.5 to 3.15: an independent auditor has already tested those controls. A vendor without one answers them, so MinIO gets the same information from the vendor directly.
+### Section 3. Security certifications
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **3.1** | Which of these do you hold? | Multiple choice: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; Working toward one; None | Always |
-| **3.2** | Upload or link the report or certificate | File upload and Paragraph | 3.1 includes SOC 2 Type II, SOC 2 Type I, ISO 27001 or FedRAMP |
-| **3.3** | Which one, and when do you expect it? | Text and Date | 3.1 is Working toward one |
-| **3.4** | Have you completed a standard security questionnaire (SIG Lite, CAIQ or similar) you can share instead? Upload it | File upload, optional | 3.1 is Working toward one or None |
-| **3.5** | Do you encrypt data in transit and at rest? | Yes / No | 3.1 is SOC 2 Type I, Working toward one or None |
-| **3.6** | Do you require multi-factor authentication (MFA) for all access to systems holding MinIO data? | Yes / No | As 3.5 |
-| **3.7** | Is access to customer data limited to staff who need it, and reviewed regularly? | Yes / No | As 3.5 |
-| **3.8** | How often do you scan your systems for vulnerabilities? | Single choice: Continuously; Monthly; Quarterly; Less often; We don't | As 3.5 |
-| **3.9** | When was your last penetration test by an outside firm? Upload the summary if you can | Date, then File upload (optional) | As 3.5 |
-| **3.10** | Do you have a written incident response plan? | Yes / No | As 3.5 |
-| **3.11** | Do your staff complete security and privacy training at least once a year? | Yes / No | As 3.5 |
-| **3.12** | How do you check the security of your own vendors who handle our data? | Paragraph | As 3.5, and 2.3 is Yes |
-| **3.13** | How do you return or delete MinIO data when our contract ends? | Paragraph | As 3.5, and 2.1 is not None |
-| **3.14** | Upload your information security policy, if you have one | File upload, optional | As 3.5 |
-| **3.15** | Anything else about your security program we should know? | Paragraph, optional | As 3.5 |
-| **3.16** | Have you had a security incident or data breach in the last 3 years? | Yes / No | Always |
-| **3.17** | What happened, and what did you fix? | Paragraph | 3.16 is Yes |
-| **3.18** | How quickly will you tell MinIO about a breach affecting our data? | Single choice: Within 24 hours; Within 72 hours; Longer | 2.1 is not None |
-| **3.19** | Security contact: name and email | Text, Email | Always |
+Shown to every vendor who receives this form. A current SOC 2 Type II report or ISO 27001 certificate means an independent auditor has tested the vendor's controls, so Section 4 is skipped.
 
-SOC 2 Type I is a point-in-time review of how controls are designed, not a test of whether they work over time, so a Type I holder also answers 3.5 to 3.15.
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **13** | Security Certifications | Which of these security certifications or reports do you currently hold? Choose all that apply. | Multi select: SOC 2 Type II; SOC 2 Type I; ISO 27001; FedRAMP; Other (for example PCI DSS or HITRUST); Working toward one; None | Yes | Always | Partly: the requester can upload SOC 2 and ISO 27001 in **Compliance Documentation Upload**, but is not asked which the vendor holds |
+| **14** | Certification Upload | Upload your current report or certificate.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*SOC 2 reports should cover a period ending within the last 12 months.* | File upload | No (see 15) | 13 includes SOC 2 Type II, SOC 2 Type I, ISO 27001, FedRAMP or Other | **Yes: Compliance Documentation Upload** (SOC 2, ISO 27001) |
+| **15** | Certification Links | If your reports are on a trust center, or need an NDA to access, paste the link here. | Paragraph | No | As 14 | **Yes: Compliance Documentation Links** |
+| **16** | Certification Timeline | Which certification are you working toward, and when do you expect it? | Text | Yes | 13 includes Working toward one | No |
+| **17** | Security Questionnaire | If you have completed a standard security questionnaire (SIG Lite, CAIQ or similar), upload it.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*It can answer many of the questions in the next section.* | File upload | No | 13 includes neither SOC 2 Type II nor ISO 27001 | No |
 
-### Section 4. Product-specific
+### Section 4. Security practices
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **4.1** | Does it support single sign-on (SSO), and automatic account set-up and removal (SCIM)? | Single choice: SSO and SCIM; SSO only; Neither | 1.1 includes Software we use online |
-| **4.2** | How do you provide security updates, and for how long? | Paragraph | 1.1 includes Software installed on MinIO systems or Hardware |
-| **4.3** | Are the people who access our systems background-checked? | Yes / No | 1.1 includes Services where your people access MinIO systems or data |
+Section shown only when 13 includes neither SOC 2 Type II nor ISO 27001, **and** the vendor will handle MinIO data (2 is not None). SOC 2 Type I tests only how controls are designed at one point in time, so a Type I holder answers this section too.
 
-### Section 5. Business risk
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **18** | Encryption | Do you encrypt MinIO data both in transit and at rest? | Boolean | Yes | Section | No |
+| **19** | Multi-Factor Authentication | Do you require multi-factor authentication (MFA) for all access to systems that hold MinIO data? | Boolean | Yes | Section | No |
+| **20** | Access Control | Is access to MinIO data limited to staff who need it, and reviewed at least once a year? | Boolean | Yes | Section | No |
+| **21** | Vulnerability Scanning | How often do you scan your systems for security vulnerabilities? | Single select: Continuously; Monthly; Quarterly; Less often; We don't | Yes | Section | No |
+| **22** | Penetration Testing | When was your last penetration test by an outside firm? | Single select: Within the last 12 months; More than 12 months ago; Never | Yes | Section | Partly: **Compliance Documentation Upload** lists "A recent pen (penetration) test" |
+| **23** | Penetration Test Summary | Upload the summary or letter from your most recent penetration test. | File upload | No | 22 is Within the last 12 months | Partly: as 22 |
+| **24** | Incident Response Plan | Do you have a written incident response plan, tested at least once a year? | Boolean | Yes | Section | No |
+| **25** | Security Training | Do all staff complete security and privacy training at least once a year? | Boolean | Yes | Section | No |
+| **26** | Background Checks | Do you background-check staff who can access customer data, where local law allows? | Boolean | Yes | Section | No |
+| **27** | Subprocessor Oversight | How do you check the security of the companies that handle MinIO data for you? | Paragraph | Yes | Section, and 5 is Yes | No |
+| **28** | Security Policy | Upload your information security policy, if you have one. | File upload | No | Section | No |
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **5.1** | Do you have a business continuity and disaster recovery plan? | Yes / No | 1.1 includes Software we use online |
-| **5.2** | Do you carry cyber liability insurance? | Yes / No | 2.1 is not None |
-| **5.3** | Upload the certificate | File upload | 5.2 is Yes |
-| **5.4** | Is there any pending litigation or regulatory investigation that could affect your service to MinIO? | Yes / No | Always |
-| **5.5** | Please describe | Paragraph | 5.4 is Yes |
-| **5.6** | List owners with 25% or more of your company | Paragraph | Always |
+### Section 5. Incidents and security contact
 
-### Section 6. Confirm
+Shown to every vendor who receives this form.
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **6.1** | Your name and title | Text | Always |
-| **6.2** | I confirm the information in this form is accurate | Yes / No | Always |
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **29** | Security Incidents | Have you had a security incident or data breach affecting customer data in the last 3 years? | Boolean | Yes | Always | No |
+| **30** | Security Incident Details | Please explain your Yes answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• What happened and what was affected`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• What you changed to stop it happening again | Paragraph | Yes | 29 is Yes | No |
+| **31** | Breach Notification | If a breach affects MinIO data, how quickly will you tell us? | Single select: Within 24 hours; Within 72 hours; Longer than 72 hours; No set commitment | Yes | 2 is not None | No |
+| **32** | Security Contact | Who should MinIO contact about security issues?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A security team inbox is best, for example security@example.com.* | Contact | Yes | Always | No |
 
-A SaaS vendor with a SOC 2 Type II report and customer data answers about 20 questions. The same vendor without a report answers about 31. A hardware vendor with no data access answers about 12.
+### Section 6. Product-specific
+
+Each question is shown only for the matching answer to question 1.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **33** | Single Sign-On | Does your product support single sign-on (SSO) with Okta, and automatic account set-up and removal (SCIM)? | Single select: Yes, SSO; Yes, SSO and SCIM; No; Not sure. Same answers as the purchase request | Yes | 1 includes Software or a cloud service we use online | **Yes: Single Sign-on (SSO) Supported**, but the requester is asked only when Software Classification is New tool or Replacement, and may not know. The vendor's answer is the reliable one |
+| **34** | Security Updates | How do you provide security updates, and for how long will you support the version MinIO buys? | Paragraph | Yes | 1 includes Software installed on MinIO systems or Hardware | No |
+
+### Section 7. Business risk
+
+Shown to every vendor who receives this form, except where stated.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **35** | Business Continuity | Do you have a business continuity and disaster recovery plan, tested at least once a year? | Boolean | Yes | 1 includes Software or a cloud service we use online | No |
+| **36** | Cyber Insurance | Do you carry cyber liability insurance? | Boolean | Yes | 2 is not None | No |
+| **37** | Cyber Insurance Certificate | Upload a current certificate showing your cyber liability coverage. | File upload | Yes | 36 is Yes | No |
+| **38** | Legal and Regulatory Matters | In the last 5 years, has your company, or its parent or subsidiaries, faced any lawsuit, regulatory investigation, enforcement action or penalty that could affect your service to MinIO?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Include matters on privacy, security, export controls, anti-money-laundering or anti-corruption.* | Boolean | Yes | Always | No |
+| **39** | Legal and Regulatory Details | Please explain your Yes answer: what it concerns, its status, and how it could affect your service to MinIO. | Paragraph | Yes | 38 is Yes | No |
+| **40** | Owners | List anyone who owns 25% or more of your company, and their country.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If your company is publicly traded, enter your stock exchange and ticker instead.* | Paragraph | Yes | Always | No |
+
+### Section 8. Attestation and Sign-off
+
+Shown to every vendor who receives this form. Same as Form 1.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** | **Already asked in the purchase request?** |
+|---|---|---|---|---|---|---|
+| **41** | Confirmation | I confirm the answers and information provided on this form are accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always | No |
+| **42** | Submitted By | Provide your full name and job title | Text | Yes | Always | No |
+
+### Overlap with the purchase request
+
+Nine questions are asked of the requester in "Submit a purchase request at MinIO" in much the same way: 2, 4, 5, 6, 7, 8, 14, 15 and 33. Six more overlap partly: 1, 11, 12, 13, 22 and 23. They are proposed here anyway, for Anthony to decide. Two ways to treat them:
+
+- **Keep both (recommended for 2, 4 to 8 and 33).** The requester answers at request time, so the approval can be routed; the vendor answers later and knows its own product. Security compares the two. The vendor's answers to 2 and 33 are the more reliable.
+- **Collect documents from the vendor only (recommended for 11, 12, 14 and 15).** Requesters often don't have a vendor's SOC 2 report or DPA. The purchase request's Compliance Documentation Upload and Links are already optional, so they can stay for requesters who have the documents, with Form 2 as the place they are expected.
+
+### Why each question
+
+Numbers in brackets are rows in **Question comparison**.
+
+| **#** | **From the old forms** | **Why** |
+|---|---|---|
+| 1 | Risk Assessment: purpose of the relationship (#40, #41), product description (#36) | Drives the product-specific questions. The old purpose question mixed buying reasons with risk |
+| 2 | Risk Assessment: access to MinIO systems or data (#44), types of data (#46), classification (#47), other regulated data (#48), categories of data collected (#70) | Four overlapping questions merged into one, with the purchase request's options so Security can compare requester and vendor answers |
+| 3 | Risk Assessment: offshore or cloud storage (#49, #50), data residency (#51, #52), where data is stored (#72) | Where data sits matters for customer contracts and privacy law (for example GDPR transfers). One question with an example replaces five |
+| 4 | Risk Assessment: environments, APIs or repositories accessed (#45), integrations (#105) | Tells Security and IT what access to grant and review |
+| 5, 6 | Risk Assessment: third-party vendor management (#68), cloud vendors (#50) | Subprocessors are where most data exposure happens; standard in DPAs and security questionnaires (SIG, CAIQ) |
+| 7, 8, 9 | New; the purchase request added AI questions (AI Utilization, AI Training) | Not in the old forms. Whether MinIO data trains AI models is now a standard due diligence question and a DPA clause; the opt-out question gives Legal something to act on |
+| 10 | Risk Assessment: retention policy (#71) | What happens to MinIO data at the end of the contract is the practical form of a retention policy |
+| 11, 12 | Risk Assessment: data flow diagrams or DPA (#53), compliance documents (#83), links (#84, #85) | DPA and privacy policy only when personal data is involved. Data flow diagrams cut: Security can ask for them |
+| 13 to 15 | Risk Assessment: certifications held (#78), compliance documents (#83, #89) | Ramp's due diligence checklist and vendor management guide both name the SOC 2 report. A current SOC 2 Type II or ISO 27001 lets the vendor skip Section 4 |
+| 16 | New | Gives Security a date to follow up on, instead of a vendor with nothing |
+| 17 | New | SIG Lite and CAIQ are the industry-standard questionnaires; many vendors already have one completed, which saves both sides time |
+| 18 to 28 | Risk Assessment: encryption (#54, #55), MFA (#76, #77), access control (#73 to #75), vulnerability scanning (#64, #65), penetration testing (#86 to #88), incident response (#66, #67), training (#69), third-party oversight (#68), security policy (#56 to #58). Background checks new | The core controls a SOC 2 audit would test, asked directly only when there is no SOC 2 Type II or ISO 27001. Yes/No and single choice instead of essays, so answers are comparable. "Do your third-party vendors perform penetration testing" fixed to ask about the vendor itself |
+| 29, 30 | Risk Assessment: incidents in the past "three (5)" years (#79, #80) | Period fixed to 3 years. Audit findings dropped: the SOC 2 report covers them |
+| 31 | New | Breach notification time is standard in DPAs; GDPR requires controllers to report within 72 hours, so MinIO needs to hear sooner |
+| 32 | Risk Assessment: security contact name, title, email, phone (#59 to #62), DPO (#63) | Four fields become one Contact question. DPO dropped: the security contact covers it |
+| 33 | Purchase request: Single Sign-on (SSO) Supported | IT needs SSO and SCIM for Okta; the vendor knows the answer for certain |
+| 34 | New | Installed software and hardware need patches; MinIO needs to know for how long |
+| 35 | Risk Assessment: business continuity and disaster recovery (#101, #102) | Asked only for online services, where an outage stops MinIO's work |
+| 36, 37 | Risk Assessment: insurance including cyber (#91), amount and type (#93) | Cyber insurance only matters when the vendor handles data. Other insurance is in Form 1 |
+| 38, 39 | Risk Assessment: pending litigation (#81, #82), regulatory investigations (#113, #114), privacy enforcement (#115, #116), export, AML and anti-corruption penalties (#117, #118) | Four question pairs merged into one; Ramp's due diligence checklist lists litigation history |
+| 40 | Risk Assessment: beneficial owners 25% or more (#112), ultimate parent (#27), ownership structure (#28) | Lets AP check owners as well as the company on the OFAC list. Public companies give a ticker instead |
+| 41, 42 | Risk Assessment: submitter name, title, email, phone, signature, date (#121 to #126) | Same sign-off as Form 1. Ramp records the date and the submitter's account |
+
+### Cut from the Risk Assessment
+
+Everything in the Risk Assessment not used in Form 1 or Form 2, and why:
+
+| **Old questions** | **Why cut** |
+|---|---|
+| NDA (#14, #15) | Legal holds MinIO's NDAs; asking the vendor to upload one adds nothing |
+| Company profile: DBA, incorporation, year established, business type, tax ID, private or public, addresses, registration number, website, contacts (#16 to #34) | In Form 1 or Ramp's Tax details step, or cut (see Form 1) |
+| Industry, other products, licences, geographic market, unique aspects, supporting documents (#35, #37 to #39, #42, #43) | Sales information, not due diligence; the purchase request covers what is being bought |
+| Data flow diagrams (#53, part) | Security can ask for them when needed |
+| Data Protection Officer (#63) | The security contact covers it; many vendors have no DPO |
+| Secretary of State verification, business license (#90, #94) | Rarely change a decision; AP's OFAC search and the tax ID check confirm the business |
+| Certificate of insurance, professional liability (#91, #92, #95) | In Form 1 (Insurance section) |
+| Diversity ownership (#96, #97) | Not asked unless MinIO reports on supplier diversity |
+| Payment terms, remit-to address (#98, #99) | AP sets terms; Ramp's Payment details step collects payment addresses |
+| Target go-live, support model and SLAs, onboarding requirements, implementation contacts, operational risks, operational documents (#100, #103 to #109) | Belong to the purchase request or the contract and statement of work |
+| Sanctions questions and documents (#110, #111, #119) | In Form 1; AP searches the OFAC list |
+| References (#120) | Belong in sourcing, before a vendor is chosen |
+
+### Downstream check
+
+| **Item** | **Finding** | **Effect** |
+|---|---|---|
+| **Documents (SOC 2, DPA, privacy policy, certificates)** | Ramp's vendor profile has a Documents tab with types including SOC 2, Questionnaire, Privacy policy and Certificate of insurance. Ramp's docs don't say whether file uploads on a vendor form are saved there | [TBC: test with a submitted form. If not, Security or AP files them on the vendor's Documents tab] |
+| **Expiry** | Ramp sends reminders for contract dates, but its docs describe no expiry tracking for other vendor documents | SOC 2 reports and insurance certificates expire yearly. Someone needs to ask for the new one [TBC: owner] |
+| **SSO answer (33)** | No Ramp field; used by IT for Okta set-up | IT reads it on the vendor's form |
+| **Routing on answers** | Ramp's docs say Split paths can use answers from custom forms earlier in the workflow | Workflow phase: who reviews answers that need attention (no certification, incidents, AI training, legal matters) [TBC: test] |
+
+### Open items
+
+| **#** | **Item** | **Owner** |
+|---|---|---|
+| **1** | Contact email in the instructions: Security team or accountspayable@min.io | Anthony |
+| **2** | Who reviews Form 2 answers, and who asks for renewed SOC 2 reports and certificates each year | Security; workflow phase |
+| **3** | Whether file uploads on vendor forms are saved to the vendor's Documents tab | Test after building |
+| **4** | Decisions on the overlapping questions (above) | Anthony |
 
 ## Downstream data check
 
@@ -220,22 +335,6 @@ Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp
 Sources: https://support.ramp.com/manage-vendor-tax-details, https://support.ramp.com/vendor-tin-verification, https://support.ramp.com/1099-filing-on-ramp, https://support.ramp.com/request-payment-tax-and-other-details-from-vendors, https://support.ramp.com/bank-account-confirmation, https://support.ramp.com/vendor-verification, https://support.ramp.com/configuring-procurement-workflows, https://support.ramp.com/two-way-vendor-information-sync, https://support.ramp.com/vendor-management-on-ramp (Vendor DBA Name), https://support.ramp.com/import-erp-vendors-into-ramp (Print on Check Name, Vendor Type)
 
 Rule for the forms: where Ramp offers a native step or a field type that writes to the vendor record, use it instead of Text or File upload.
-
-## Cut from the risk questionnaire
-
-Checked against the downstream data check above.
-
-| **Question** | **Reason** |
-|---|---|
-| **EIN / TIN** | Collected as a structured field by Ramp's native Tax details step; a free-text copy is flagged by Ramp as sensitive |
-| **Year established, business type, private or public, registration number, Secretary of State verification, business license** | Rarely change a decision; ask only if Legal needs them |
-| **Industry / service category, description of product or service, purpose of the relationship** | Already on the purchase request (Expense Category, Request Description) |
-| **Other products or services, geographic market, unique aspects of the business model** | Sales information, not due diligence |
-| **Target go-live, implementation requirements, implementation contacts, support model, operational risks** | Belong to the purchase request or the contract, not vendor onboarding |
-| **Vendor net payment terms** | Set by the contract and by AP. [TBC: the field may populate the vendor record; see the downstream data check] |
-| **Diversity ownership status** | [TBC: keep, optional, only if MinIO reports on supplier diversity] |
-| **References** | Rarely checked once a vendor is chosen; ask for them in sourcing for large purchases instead |
-| **Detailed security questions** (access control framework, vulnerability scanning tools, staff training, third-party vendor management, retention policy, employee access policies) | Kept in simpler form, but asked only when the vendor has no SOC 2 Type II or ISO 27001 report (Form 2, 3.5 to 3.15). Data flow diagrams and data residency cut; Security can ask for them |
 
 ## Errors to fix if the current forms stay in use
 

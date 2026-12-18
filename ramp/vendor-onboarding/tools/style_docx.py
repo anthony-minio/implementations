@@ -80,7 +80,8 @@ def column_fractions(table, kv):
     total = sum(weights)
     fractions = [w / total for w in weights]
     # Keep a single bold word, such as a header over an empty column, on one line.
-    floor = 0.135
+    # Lower floor for wide tables, so the # and Required columns don't take space from descriptions.
+    floor = min(0.135, 0.55 / len(table.columns))
     short = [f < floor for f in fractions]
     spare = 1 - floor * sum(short)
     rest = sum(f for f, s in zip(fractions, short) if not s)
