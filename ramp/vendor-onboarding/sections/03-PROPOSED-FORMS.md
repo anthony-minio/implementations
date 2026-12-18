@@ -1,6 +1,17 @@
 # Proposed forms
 
-Draft for review, 2026-12-12. Two forms replace the six. Plain language, short descriptions, and the right Ramp question type for each answer.
+Two forms replace the six: **Form 1. Vendor onboarding** for every new vendor, and **Form 2. Supplemental: security and risk** for higher-risk vendors. Tax and bank details move out of the forms into Ramp's own steps.
+
+## What the vendor receives
+
+One email from Ramp with one secure link, sent by the **Request vendor information** step in the purchase request approval workflow. Behind the link, the vendor completes:
+
+| **Part** | **What it is** | **Who** |
+|---|---|---|
+| **Tax details** | Ramp's own step, not a form. The vendor uploads a W-9 (US) or W-8 (outside the US), or types the details. Ramp reads the W-9 into structured fields (tax classification, legal name, tax ID, tax address), which feed 1099s; the tax ID syncs to NetSuite. Replaces the W-9 or W-8 Tax Form | Every new vendor |
+| **Payment details** | Ramp's own step, not a form. The vendor gives one of the payment methods offered: ACH (account and routing number), check (check mailing address) or international wire (SWIFT and IBAN), with bank account confirmation on. Replaces the Bank Verification Letter or Voided Check form | Every new vendor |
+| **Form 1. Vendor onboarding** | Custom form: business details, billing contact, compliance, confirmation | Every new vendor |
+| **Form 2. Supplemental: security and risk** | Custom form: data, security and business risk | Higher-risk vendors only (see below) |
 
 ## How the forms are sent
 
@@ -24,7 +35,7 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 **Current proposal, 2026-12-18.** Waiting for Anthony's review. In the format of the combined purchase request program: a short title, a plain-language description with an example where it helps, the question type and options, whether it is required, and when it is shown.
 
-Every vendor answers 10 questions; follow-ups add up to 3 more (13 at most). Legal name, tax ID, tax classification, tax address and bank details come from Ramp's own Tax details and Payment details steps, not from this form. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
+Every vendor answers 10 questions; follow-ups add up to 3 more (13 at most). Tax and bank details are not asked here: Ramp's own Tax details and Payment details steps collect them (see **What the vendor receives** above). What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
 
 **Vendor instructions (decided by Anthony, 2026-12-18):**
 
@@ -59,16 +70,6 @@ Shown to every vendor. Reviewed 2026-12-18: one billing contact instead of a pri
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
 | **4** | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com.* | Contact (first name, last name, phone, email). If vendor forms have no Contact type: Billing Contact Name (Text) and Billing Contact Email (Email) | Yes | Always |
-
-### Tax and payment details: Ramp's own steps
-
-Not questions in this form. The **Request vendor information** step in the approval workflow sends the vendor one secure link that covers:
-
-- **Tax details:** the vendor uploads a W-9 (US) or W-8 (outside the US), or types the details. Ramp reads the W-9 into structured fields: tax classification, legal name, tax ID and tax address. These feed 1099s and the TIN syncs to NetSuite.
-- **Payment details:** the vendor gives one of the payment methods offered: ACH (bank account and routing number), check (a check mailing address) or international wire (SWIFT code and IBAN). Bank account confirmation turned on.
-- **Custom forms:** this form (and Form 2 for higher-risk vendors).
-
-These replace the W-9 or W-8 Tax Form and the Bank Verification Letter or Voided Check forms, and the remit-to address questions: a vendor paid by check gives the check address in Payment details, and ACH and wire need no address.
 
 ### Section 3. Compliance
 

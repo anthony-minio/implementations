@@ -541,9 +541,61 @@ phone, relationship and context</td>
 </section>
 <section id="proposed-forms" class="level1">
 <h1>Proposed forms</h1>
-<p>Draft for review, 2026-12-12. Two forms replace the six. Plain
-language, short descriptions, and the right Ramp question type for each
-answer.</p>
+<p>Two forms replace the six: <strong>Form 1. Vendor onboarding</strong>
+for every new vendor, and <strong>Form 2. Supplemental: security and
+risk</strong> for higher-risk vendors. Tax and bank details move out of
+the forms into Ramp’s own steps.</p>
+<section id="what-the-vendor-receives" class="level2">
+<h2>What the vendor receives</h2>
+<p>One email from Ramp with one secure link, sent by the <strong>Request
+vendor information</strong> step in the purchase request approval
+workflow. Behind the link, the vendor completes:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Part</strong></th>
+<th><strong>What it is</strong></th>
+<th><strong>Who</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tax details</strong></td>
+<td>Ramp’s own step, not a form. The vendor uploads a W-9 (US) or W-8
+(outside the US), or types the details. Ramp reads the W-9 into
+structured fields (tax classification, legal name, tax ID, tax address),
+which feed 1099s; the tax ID syncs to NetSuite. Replaces the W-9 or W-8
+Tax Form</td>
+<td>Every new vendor</td>
+</tr>
+<tr class="even">
+<td><strong>Payment details</strong></td>
+<td>Ramp’s own step, not a form. The vendor gives one of the payment
+methods offered: ACH (account and routing number), check (check mailing
+address) or international wire (SWIFT and IBAN), with bank account
+confirmation on. Replaces the Bank Verification Letter or Voided Check
+form</td>
+<td>Every new vendor</td>
+</tr>
+<tr class="odd">
+<td><strong>Form 1. Vendor onboarding</strong></td>
+<td>Custom form: business details, billing contact, compliance,
+confirmation</td>
+<td>Every new vendor</td>
+</tr>
+<tr class="even">
+<td><strong>Form 2. Supplemental: security and risk</strong></td>
+<td>Custom form: data, security and business risk</td>
+<td>Higher-risk vendors only (see below)</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="how-the-forms-are-sent" class="level2">
 <h2>How the forms are sent</h2>
 <table>
@@ -610,11 +662,11 @@ title, a plain-language description with an example where it helps, the
 question type and options, whether it is required, and when it is
 shown.</p>
 <p>Every vendor answers 10 questions; follow-ups add up to 3 more (13 at
-most). Legal name, tax ID, tax classification, tax address and bank
-details come from Ramp’s own Tax details and Payment details steps, not
-from this form. What changed from the 2026-12-12 draft is under
-<strong>Form 1. Changes from the first draft</strong>; what is still
-open is under <strong>Form 1. Open items</strong>.</p>
+most). Tax and bank details are not asked here: Ramp’s own Tax details
+and Payment details steps collect them (see <strong>What the vendor
+receives</strong> above). What changed from the 2026-12-12 draft is
+under <strong>Form 1. Changes from the first draft</strong>; what is
+still open is under <strong>Form 1. Open items</strong>.</p>
 <p><strong>Vendor instructions (decided by Anthony,
 2026-12-18):</strong></p>
 <blockquote>
@@ -735,28 +787,6 @@ no Contact type: Billing Contact Name (Text) and Billing Contact Email
 </tr>
 </tbody>
 </table>
-</section>
-<section id="tax-and-payment-details-ramps-own-steps" class="level3">
-<h3>Tax and payment details: Ramp’s own steps</h3>
-<p>Not questions in this form. The <strong>Request vendor
-information</strong> step in the approval workflow sends the vendor one
-secure link that covers:</p>
-<ul>
-<li><strong>Tax details:</strong> the vendor uploads a W-9 (US) or W-8
-(outside the US), or types the details. Ramp reads the W-9 into
-structured fields: tax classification, legal name, tax ID and tax
-address. These feed 1099s and the TIN syncs to NetSuite.</li>
-<li><strong>Payment details:</strong> the vendor gives one of the
-payment methods offered: ACH (bank account and routing number), check (a
-check mailing address) or international wire (SWIFT code and IBAN). Bank
-account confirmation turned on.</li>
-<li><strong>Custom forms:</strong> this form (and Form 2 for higher-risk
-vendors).</li>
-</ul>
-<p>These replace the W-9 or W-8 Tax Form and the Bank Verification
-Letter or Voided Check forms, and the remit-to address questions: a
-vendor paid by check gives the check address in Payment details, and ACH
-and wire need no address.</p>
 </section>
 <section id="section-3.-compliance" class="level3">
 <h3>Section 3. Compliance</h3>
