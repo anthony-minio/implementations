@@ -64,8 +64,8 @@ Built by Anthony in Ramp, from the proposal; captured from the form preview, 202
 | **11** | General Compliance | Conflict of Interest Specifics | Provide an explanation for your answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• The MinIO employee's name`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• Their role at your company, or their family member's role (for example: owner, director or employee)`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If it is a family member, how they are related to the MinIO employee (for example: spouse or sibling) | Yes | 10 is Yes |
 | **12** | Insurance | Work Type | Which of these apply to your work for MinIO? Choose all that apply. | **No** (review note 2) | Always. [Options not visible in the preview] |
 | **13** | Insurance | Certificate of Insurance | Upload a current certificate of insurance showing your coverage.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• On-site work: general liability and workers' compensation`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• Professional services: professional liability (errors and omissions) | Yes | **Always** (no condition in the preview; review note 1) |
-| **14** | Completed By | Confirmation | I confirm the answers and information provided on this form are accurate and complete. | Yes | Always |
-| **15** | Completed By | Submitted By | Provide your full name and job title | Yes | Always |
+| **14** | Attestation and Sign-off | Confirmation | I confirm the answers and information provided on this form are accurate and complete. | Yes | Always |
+| **15** | Attestation and Sign-off | Submitted By | Provide your full name and job title | Yes | Always |
 
 Decisions made while building, compared with the proposal: Business Address kept (proposal: cut, as the tax form gives an address); Data and System Access cut, as the purchase request already asks it; Confirmation without "I am authorized to submit this form on behalf of my company"; Conflict of Interest Specifics asks for the employee's name, not job title; Bank Verification Letter no longer mentions a voided check or SWIFT and IBAN.
 
