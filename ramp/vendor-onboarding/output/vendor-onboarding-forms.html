@@ -609,7 +609,7 @@ review. In the format of the combined purchase request program: a short
 title, a plain-language description with an example where it helps, the
 question type and options, whether it is required, and when it is
 shown.</p>
-<p>Every vendor answers 13 questions; follow-ups add up to 4 more (17 at
+<p>Every vendor answers 10 questions; follow-ups add up to 3 more (13 at
 most). Legal name, tax ID, tax classification, tax address and bank
 details come from Ramp’s own Tax details and Payment details steps, not
 from this form. What changed from the 2026-12-12 draft is under
@@ -688,11 +688,18 @@ blank if you only use your legal name.</em></td>
 </tbody>
 </table>
 </section>
-<section id="section-2.-contacts" class="level3">
-<h3>Section 2. Contacts</h3>
-<p>Shown to every vendor. Ramp emails payment notices (remittance
-advice) to the contact email on the vendor record, so the billing email
-matters most.</p>
+<section id="section-2.-billing-contact" class="level3">
+<h3>Section 2. Billing contact</h3>
+<p>Shown to every vendor. Reviewed 2026-12-18: one billing contact
+instead of a primary contact plus an optional billing contact. The form
+exists to get the vendor paid, and Ramp sends payment notices and later
+requests for tax or bank details to the contact email on the vendor
+record, so that should be the vendor’s billing (AR) team. MinIO already
+has the relationship contact: the requester gives it in the purchase
+request (Vendor Details), and the person who receives this form is
+someone at the vendor MinIO is already talking to. Titled “Billing
+Contact”, not “AR Contact”, so freelancers and small vendors understand
+it; the description says accounts receivable for larger vendors.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -715,49 +722,16 @@ matters most.</p>
 <tbody>
 <tr class="odd">
 <td><strong>4</strong></td>
-<td>Primary Contact</td>
-<td>Name and job title of the person MinIO should contact about this
-relationship.<br><em>For example: “Jane Smith, Account
-Manager”</em></td>
-<td>Text</td>
+<td>Billing Contact</td>
+<td>The person or team who sends your invoices and receives payments,
+often called accounts receivable (AR). We’ll send payment notices
+here.<br><em>A shared inbox is best, for example
+ar@example.com.</em></td>
+<td>Contact (first name, last name, phone, email). If vendor forms have
+no Contact type: Billing Contact Name (Text) and Billing Contact Email
+(Email)</td>
 <td>Yes</td>
 <td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>5</strong></td>
-<td>Primary Contact Email</td>
-<td>Email address for your primary contact.</td>
-<td>Email</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>6</strong></td>
-<td>Primary Contact Phone</td>
-<td>Phone number for your primary contact, including country
-code.<br><em>For example: +1 415 555 0100</em></td>
-<td>Text (not Number, which drops the + and leading zeros)</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>7</strong></td>
-<td>Separate Billing Contact</td>
-<td>Should payment notices and invoice questions go to a different
-person or inbox than your primary contact?<br><em>We email a notice each
-time we pay you.</em></td>
-<td>Boolean</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="odd">
-<td><strong>8</strong></td>
-<td>Billing Contact Email</td>
-<td>Email address for payment notices and invoice questions.<br><em>A
-shared inbox is best, for example ar@example.com.</em></td>
-<td>Email</td>
-<td>Yes</td>
-<td>7 is Yes</td>
 </tr>
 </tbody>
 </table>
@@ -809,7 +783,7 @@ whatever the vendor’s risk level.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>9</strong></td>
+<td><strong>5</strong></td>
 <td>Supplier Code of Conduct</td>
 <td>Do you agree to follow MinIO’s Supplier Code of
 Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
@@ -818,16 +792,16 @@ Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>10</strong></td>
+<td><strong>6</strong></td>
 <td>Code of Conduct Exceptions</td>
 <td>Which parts can’t you agree to, and why?<br><em>MinIO Legal will
 follow up with you.</em></td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>9 is No</td>
+<td>5 is No</td>
 </tr>
 <tr class="odd">
-<td><strong>11</strong></td>
+<td><strong>7</strong></td>
 <td>Sanctions</td>
 <td>Does your company, or its parent or subsidiaries, do business with
 any country, person or company under US sanctions?<br><em>For example:
@@ -837,16 +811,16 @@ Cuba, Iran, North Korea, Syria or Russia.</em></td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>12</strong></td>
+<td><strong>8</strong></td>
 <td>Sanctions Details</td>
 <td>Which countries or parties, what business, and how do you comply
 with sanctions laws?</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>11 is Yes</td>
+<td>7 is Yes</td>
 </tr>
 <tr class="odd">
-<td><strong>13</strong></td>
+<td><strong>9</strong></td>
 <td>On-Site Work</td>
 <td>Will your team work on site at a MinIO office or event?</td>
 <td>Boolean</td>
@@ -854,16 +828,16 @@ with sanctions laws?</td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>14</strong></td>
+<td><strong>10</strong></td>
 <td>Certificate of Insurance</td>
 <td>Upload a current certificate of insurance showing your general
 liability coverage.</td>
 <td>File upload</td>
 <td>Yes</td>
-<td>13 is Yes</td>
+<td>9 is Yes</td>
 </tr>
 <tr class="odd">
-<td><strong>15</strong></td>
+<td><strong>11</strong></td>
 <td>Data and System Access</td>
 <td>Will you see, store or connect to any MinIO or customer data or
 systems?<br><em>For example: customer or employee information, internal
@@ -902,7 +876,7 @@ no date question.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>16</strong></td>
+<td><strong>12</strong></td>
 <td>Submitted By</td>
 <td>Your full name and job title.</td>
 <td>Text</td>
@@ -910,7 +884,7 @@ no date question.</p>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>17</strong></td>
+<td><strong>13</strong></td>
 <td>Confirmation</td>
 <td>I confirm the information in this form is accurate and
 complete.</td>
@@ -962,30 +936,31 @@ decision</td>
 <td><strong>3</strong></td>
 <td>What does the step’s <strong>Business verification</strong>
 screening cover?</td>
-<td>If it includes sanctions (OFAC) screening, questions 11 and 12 could
+<td>If it includes sanctions (OFAC) screening, questions 7 and 8 could
 go</td>
 <td>Workflow step settings or Ramp CSM</td>
 </tr>
 <tr class="even">
 <td><strong>4</strong></td>
 <td>Do vendor forms offer Ramp’s <strong>Contact</strong> question type,
-or a way to save an answer to a vendor field (contact email, phone,
-address, DBA)?</td>
-<td>Questions 1, 3, 4 to 8</td>
+and are its first and last name required (awkward for a shared
+inbox)?</td>
+<td>Question 4. Without it, use Billing Contact Name (Text) and Billing
+Contact Email (Email)</td>
 <td>Screenshot of the vendor form question type list</td>
 </tr>
 <tr class="odd">
 <td><strong>5</strong></td>
-<td>When the billing email differs from the primary contact, which goes
-on the vendor record as the contact email?</td>
-<td>Questions 5 and 8; where remittance emails go</td>
-<td>AP decision. Recommendation: the billing email</td>
+<td>Can a vendor form answer be saved to a vendor field (contact email,
+phone, address, DBA)?</td>
+<td>Questions 1, 3 and 4; otherwise AP copies the answers</td>
+<td>Vendor form builder</td>
 </tr>
 <tr class="even">
 <td><strong>6</strong></td>
 <td>Can the workflow branch on a vendor form answer, to send Form 2 when
-question 15 is Yes or Not sure?</td>
-<td>Question 15</td>
+question 11 is Yes or Not sure?</td>
+<td>Question 11</td>
 <td>Ramp docs say Split paths can use “responses from custom forms …
 earlier in the workflow”; confirm it includes vendor forms</td>
 </tr>
@@ -994,7 +969,7 @@ earlier in the workflow”; confirm it includes vendor forms</td>
 </section>
 <section id="form-1.-changes-from-the-first-draft" class="level2">
 <h2>Form 1. Changes from the first draft</h2>
-<p>The 2026-12-12 draft had 24 questions; the current proposal has 17 at
+<p>The 2026-12-12 draft had 24 questions; the current proposal has 13 at
 most. Every draft question and where it went:</p>
 <table>
 <colgroup>
@@ -1059,37 +1034,32 @@ which Ramp uses for the check and syncs to NetSuite</td>
 before paying</td>
 </tr>
 <tr class="even">
-<td><strong>2.1</strong> Main contact: name and title</td>
-<td><strong>4</strong> Primary Contact</td>
-<td>Same question, titled as in the purchase request</td>
+<td><strong>2.1</strong> Main contact: name and title;
+<strong>2.2</strong> email; <strong>2.3</strong> phone</td>
+<td><strong>4</strong> Billing Contact</td>
+<td>Replaced by one billing contact. MinIO already has the relationship
+contact from the purchase request (Vendor Details); the vendor record’s
+contact email should be the billing team, because Ramp sends payment
+notices and later tax or bank requests there. Contact type collects
+name, phone and email in one question</td>
 </tr>
 <tr class="odd">
-<td><strong>2.2</strong> Main contact: email</td>
-<td><strong>5</strong> Primary Contact Email</td>
-<td>No change</td>
-</tr>
-<tr class="even">
-<td><strong>2.3</strong> Main contact: phone</td>
-<td><strong>6</strong> Primary Contact Phone</td>
-<td>Kept as Text, not Number, so “+” and leading zeros are kept</td>
-</tr>
-<tr class="odd">
-<td><strong>2.4</strong>, <strong>2.5</strong> Billing contact</td>
-<td><strong>7</strong>, <strong>8</strong> Separate Billing Contact,
-Billing Contact Email</td>
-<td>Reworded around payment notices: Ramp emails remittance advice to
-the vendor’s contact email</td>
+<td><strong>2.4</strong>, <strong>2.5</strong> Separate billing contact,
+billing email</td>
+<td><strong>4</strong> Billing Contact</td>
+<td>No longer needed: the billing contact is the only contact asked
+for</td>
 </tr>
 <tr class="even">
 <td><strong>3.1</strong>, <strong>3.2</strong> Code of Conduct</td>
-<td><strong>9</strong>, <strong>10</strong> Supplier Code of Conduct,
+<td><strong>5</strong>, <strong>6</strong> Supplier Code of Conduct,
 Code of Conduct Exceptions</td>
 <td>“Yes, I agree / No, I do not agree” instead of Yes / No: a clearer
 record of agreement</td>
 </tr>
 <tr class="odd">
 <td><strong>3.3</strong>, <strong>3.4</strong> Sanctions</td>
-<td><strong>11</strong>, <strong>12</strong> Sanctions, Sanctions
+<td><strong>7</strong>, <strong>8</strong> Sanctions, Sanctions
 Details</td>
 <td>Follow-up asks how the vendor complies, not just “please
 explain”</td>
@@ -1097,25 +1067,25 @@ explain”</td>
 <tr class="even">
 <td><strong>3.5</strong>, <strong>3.6</strong> On-site work,
 insurance</td>
-<td><strong>13</strong>, <strong>14</strong> On-Site Work, Certificate
-of Insurance</td>
+<td><strong>9</strong>, <strong>10</strong> On-Site Work, Certificate of
+Insurance</td>
 <td>No change</td>
 </tr>
 <tr class="odd">
 <td><strong>3.7</strong> Data access</td>
-<td><strong>15</strong> Data and System Access</td>
+<td><strong>11</strong> Data and System Access</td>
 <td>Same wording as the purchase request’s Data Visibility and
 Processing question, so Security can compare the requester’s and the
 vendor’s answers</td>
 </tr>
 <tr class="even">
 <td><strong>4.1</strong> Your name and title</td>
-<td><strong>16</strong> Submitted By</td>
+<td><strong>12</strong> Submitted By</td>
 <td>No change</td>
 </tr>
 <tr class="odd">
 <td><strong>4.2</strong> Confirm (Yes / No)</td>
-<td><strong>17</strong> Confirmation</td>
+<td><strong>13</strong> Confirmation</td>
 <td>One option, “Yes, I confirm”, so the form cannot be submitted with
 No</td>
 </tr>
@@ -1589,9 +1559,12 @@ payment terms” question type). Keep it as that type, or set terms in AP
 </tr>
 <tr class="odd">
 <td><strong>Contact email and phone</strong></td>
-<td>Sync to NetSuite Email and Phone (contact name does not sync)</td>
-<td>Keep as Email and Text questions [TBC: whether a vendor form
-question can map to the vendor contact fields]</td>
+<td>Sync to NetSuite Email and Phone (contact name does not sync). Ramp
+sends payment notices and later information requests to the vendor
+contact email</td>
+<td>Form 1 asks for the billing contact (Contact type), so the vendor
+record holds the billing team [TBC: whether a vendor form question can
+map to the vendor contact fields; otherwise AP copies it]</td>
 </tr>
 <tr class="even">
 <td><strong>Mailing address</strong></td>

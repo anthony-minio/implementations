@@ -24,7 +24,7 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 **Current proposal, 2026-12-18.** Waiting for Anthony's review. In the format of the combined purchase request program: a short title, a plain-language description with an example where it helps, the question type and options, whether it is required, and when it is shown.
 
-Every vendor answers 13 questions; follow-ups add up to 4 more (17 at most). Legal name, tax ID, tax classification, tax address and bank details come from Ramp's own Tax details and Payment details steps, not from this form. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
+Every vendor answers 10 questions; follow-ups add up to 3 more (13 at most). Legal name, tax ID, tax classification, tax address and bank details come from Ramp's own Tax details and Payment details steps, not from this form. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
 
 **Vendor instructions (decided by Anthony, 2026-12-18):**
 
@@ -52,17 +52,13 @@ Shown to every vendor.
 | **2** | Website | Your company website.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: https://www.example.com* | Link | No | Always |
 | **3** | DBA / Trading Name | If you do business under a name other than your legal name (a DBA or trading name), enter it here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Acme Labs" for Acme Laboratories Inc., or "Smith Design" for Jane Smith.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Leave blank if you only use your legal name.* | Text | No | Always |
 
-### Section 2. Contacts
+### Section 2. Billing contact
 
-Shown to every vendor. Ramp emails payment notices (remittance advice) to the contact email on the vendor record, so the billing email matters most.
+Shown to every vendor. Reviewed 2026-12-18: one billing contact instead of a primary contact plus an optional billing contact. The form exists to get the vendor paid, and Ramp sends payment notices and later requests for tax or bank details to the contact email on the vendor record, so that should be the vendor's billing (AR) team. MinIO already has the relationship contact: the requester gives it in the purchase request (Vendor Details), and the person who receives this form is someone at the vendor MinIO is already talking to. Titled "Billing Contact", not "AR Contact", so freelancers and small vendors understand it; the description says accounts receivable for larger vendors.
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **4** | Primary Contact | Name and job title of the person MinIO should contact about this relationship.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Jane Smith, Account Manager"* | Text | Yes | Always |
-| **5** | Primary Contact Email | Email address for your primary contact. | Email | Yes | Always |
-| **6** | Primary Contact Phone | Phone number for your primary contact, including country code.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: +1 415 555 0100* | Text (not Number, which drops the + and leading zeros) | Yes | Always |
-| **7** | Separate Billing Contact | Should payment notices and invoice questions go to a different person or inbox than your primary contact?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*We email a notice each time we pay you.* | Boolean | Yes | Always |
-| **8** | Billing Contact Email | Email address for payment notices and invoice questions.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com.* | Email | Yes | 7 is Yes |
+| **4** | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com.* | Contact (first name, last name, phone, email). If vendor forms have no Contact type: Billing Contact Name (Text) and Billing Contact Email (Email) | Yes | Always |
 
 ### Tax and payment details: Ramp's own steps
 
@@ -80,13 +76,13 @@ Shown to every vendor. The Code of Conduct and sanctions apply whatever the vend
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **9** | Supplier Code of Conduct | Do you agree to follow MinIO's Supplier Code of Conduct?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}https://www.min.io/legal/supplier-code-of-conduct | Single select: Yes, I agree; No, I do not agree | Yes | Always |
-| **10** | Code of Conduct Exceptions | Which parts can't you agree to, and why?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*MinIO Legal will follow up with you.* | Paragraph | Yes | 9 is No |
-| **11** | Sanctions | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran, North Korea, Syria or Russia.* | Boolean | Yes | Always |
-| **12** | Sanctions Details | Which countries or parties, what business, and how do you comply with sanctions laws? | Paragraph | Yes | 11 is Yes |
-| **13** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
-| **14** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 13 is Yes |
-| **15** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure means MinIO sends the supplemental form if it has not been sent |
+| **5** | Supplier Code of Conduct | Do you agree to follow MinIO's Supplier Code of Conduct?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}https://www.min.io/legal/supplier-code-of-conduct | Single select: Yes, I agree; No, I do not agree | Yes | Always |
+| **6** | Code of Conduct Exceptions | Which parts can't you agree to, and why?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*MinIO Legal will follow up with you.* | Paragraph | Yes | 5 is No |
+| **7** | Sanctions | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran, North Korea, Syria or Russia.* | Boolean | Yes | Always |
+| **8** | Sanctions Details | Which countries or parties, what business, and how do you comply with sanctions laws? | Paragraph | Yes | 7 is Yes |
+| **9** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
+| **10** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 9 is Yes |
+| **11** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure means MinIO sends the supplemental form if it has not been sent |
 
 ### Section 4. Confirm
 
@@ -94,8 +90,8 @@ Shown to every vendor. Ramp records the submission date, so there is no date que
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **16** | Submitted By | Your full name and job title. | Text | Yes | Always |
-| **17** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
+| **12** | Submitted By | Your full name and job title. | Text | Yes | Always |
+| **13** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
 
 ## Form 1. Open items
 
@@ -103,14 +99,14 @@ Shown to every vendor. Ramp records the submission date, so there is no date que
 |---|---|---|---|
 | **1** | Does the Tax details classification ("Individual/sole proprietor") set the vendor's **Vendor Type**, which syncs to NetSuite Person type? | If not, add back "Company or individual?" as a Single select in Section 1 | Look at a vendor that came in through Tax details as an individual |
 | **2** | Which payment methods can the workflow step offer, and does MinIO want to offer check at all? | Payment details step; nothing in this form | Workflow step settings, or a test request to yourself; AP decision |
-| **3** | What does the step's **Business verification** screening cover? | If it includes sanctions (OFAC) screening, questions 11 and 12 could go | Workflow step settings or Ramp CSM |
-| **4** | Do vendor forms offer Ramp's **Contact** question type, or a way to save an answer to a vendor field (contact email, phone, address, DBA)? | Questions 1, 3, 4 to 8 | Screenshot of the vendor form question type list |
-| **5** | When the billing email differs from the primary contact, which goes on the vendor record as the contact email? | Questions 5 and 8; where remittance emails go | AP decision. Recommendation: the billing email |
-| **6** | Can the workflow branch on a vendor form answer, to send Form 2 when question 15 is Yes or Not sure? | Question 15 | Ramp docs say Split paths can use "responses from custom forms ... earlier in the workflow"; confirm it includes vendor forms |
+| **3** | What does the step's **Business verification** screening cover? | If it includes sanctions (OFAC) screening, questions 7 and 8 could go | Workflow step settings or Ramp CSM |
+| **4** | Do vendor forms offer Ramp's **Contact** question type, and are its first and last name required (awkward for a shared inbox)? | Question 4. Without it, use Billing Contact Name (Text) and Billing Contact Email (Email) | Screenshot of the vendor form question type list |
+| **5** | Can a vendor form answer be saved to a vendor field (contact email, phone, address, DBA)? | Questions 1, 3 and 4; otherwise AP copies the answers | Vendor form builder |
+| **6** | Can the workflow branch on a vendor form answer, to send Form 2 when question 11 is Yes or Not sure? | Question 11 | Ramp docs say Split paths can use "responses from custom forms ... earlier in the workflow"; confirm it includes vendor forms |
 
 ## Form 1. Changes from the first draft
 
-The 2026-12-12 draft had 24 questions; the current proposal has 17 at most. Every draft question and where it went:
+The 2026-12-12 draft had 24 questions; the current proposal has 13 at most. Every draft question and where it went:
 
 | **Draft** | **Now** | **Change and why** |
 |---|---|---|
@@ -121,16 +117,14 @@ The 2026-12-12 draft had 24 questions; the current proposal has 17 at most. Ever
 | **1.7** Business address | **1** Business Address | Now the first question |
 | **1.8**, **1.9** Remit-to address | Cut | Most vendors are paid by ACH, which needs no address. A vendor paid by check gives the check mailing address in Ramp's Payment details step, which Ramp uses for the check and syncs to NetSuite |
 | **1.10** Website | **2** Website | Shown to every vendor, optional. Lets AP check the vendor is real before paying |
-| **2.1** Main contact: name and title | **4** Primary Contact | Same question, titled as in the purchase request |
-| **2.2** Main contact: email | **5** Primary Contact Email | No change |
-| **2.3** Main contact: phone | **6** Primary Contact Phone | Kept as Text, not Number, so "+" and leading zeros are kept |
-| **2.4**, **2.5** Billing contact | **7**, **8** Separate Billing Contact, Billing Contact Email | Reworded around payment notices: Ramp emails remittance advice to the vendor's contact email |
-| **3.1**, **3.2** Code of Conduct | **9**, **10** Supplier Code of Conduct, Code of Conduct Exceptions | "Yes, I agree / No, I do not agree" instead of Yes / No: a clearer record of agreement |
-| **3.3**, **3.4** Sanctions | **11**, **12** Sanctions, Sanctions Details | Follow-up asks how the vendor complies, not just "please explain" |
-| **3.5**, **3.6** On-site work, insurance | **13**, **14** On-Site Work, Certificate of Insurance | No change |
-| **3.7** Data access | **15** Data and System Access | Same wording as the purchase request's Data Visibility and Processing question, so Security can compare the requester's and the vendor's answers |
-| **4.1** Your name and title | **16** Submitted By | No change |
-| **4.2** Confirm (Yes / No) | **17** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
+| **2.1** Main contact: name and title; **2.2** email; **2.3** phone | **4** Billing Contact | Replaced by one billing contact. MinIO already has the relationship contact from the purchase request (Vendor Details); the vendor record's contact email should be the billing team, because Ramp sends payment notices and later tax or bank requests there. Contact type collects name, phone and email in one question |
+| **2.4**, **2.5** Separate billing contact, billing email | **4** Billing Contact | No longer needed: the billing contact is the only contact asked for |
+| **3.1**, **3.2** Code of Conduct | **5**, **6** Supplier Code of Conduct, Code of Conduct Exceptions | "Yes, I agree / No, I do not agree" instead of Yes / No: a clearer record of agreement |
+| **3.3**, **3.4** Sanctions | **7**, **8** Sanctions, Sanctions Details | Follow-up asks how the vendor complies, not just "please explain" |
+| **3.5**, **3.6** On-site work, insurance | **9**, **10** On-Site Work, Certificate of Insurance | No change |
+| **3.7** Data access | **11** Data and System Access | Same wording as the purchase request's Data Visibility and Processing question, so Security can compare the requester's and the vendor's answers |
+| **4.1** Your name and title | **12** Submitted By | No change |
+| **4.2** Confirm (Yes / No) | **13** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
 
 ## Form 2. Supplemental: security and risk
 
@@ -225,7 +219,7 @@ Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp
 | **W-8 (non-US vendors)** | Tax record; upload only | Native Tax details step |
 | **Bank details (ACH, international wire)** | Bill Pay payment methods; not synced to NetSuite | Native **Payment details** step, with **require bank account confirmation** on. A bank letter is only needed when Ramp's ownership check asks for one; a custom upload question adds nothing |
 | **Payment terms** | Vendor record; syncs to NetSuite Terms | A form question can map to the vendor's payment terms ("Vendor net payment terms" question type). Keep it as that type, or set terms in AP [TBC: decide who sets terms] |
-| **Contact email and phone** | Sync to NetSuite Email and Phone (contact name does not sync) | Keep as Email and Text questions [TBC: whether a vendor form question can map to the vendor contact fields] |
+| **Contact email and phone** | Sync to NetSuite Email and Phone (contact name does not sync). Ramp sends payment notices and later information requests to the vendor contact email | Form 1 asks for the billing contact (Contact type), so the vendor record holds the billing team [TBC: whether a vendor form question can map to the vendor contact fields; otherwise AP copies it] |
 | **Mailing address** | Syncs to NetSuite default address | Keep as an Address question [TBC: whether it maps to the vendor record] |
 | **Currency and subsidiary** | Not in Ramp's NetSuite vendor sync; managed in NetSuite | Not asked on the form |
 | **DBA / trading name** (checked 2026-12-18) | The Ramp vendor record has an optional **Vendor DBA Name** field. It is not in the NetSuite vendor sync, and the Tax details step does not collect it (classification, legal name, address and TIN only). No documented vendor form question type maps to it | Text question (Form 1, DBA / Trading Name). AP copies the answer into the vendor's DBA Name field [TBC: whether the vendor form builder offers a question type or mapping for it] |
