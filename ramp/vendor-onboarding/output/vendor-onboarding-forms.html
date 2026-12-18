@@ -604,15 +604,17 @@ purchase request program.</li>
 </section>
 <section id="form-1.-vendor-onboarding" class="level2">
 <h2>Form 1. Vendor onboarding</h2>
-<p>Proposed question flow, 2026-12-18, in the format of the combined
-purchase request program: a short title, a description in plain language
-with an example where it helps, the question type and options, whether
-it is required, and when it is shown. Waiting for Anthony’s review. What
-changed from the 2026-12-12 draft, and why, is under <strong>Form 1.
-Changes from the first draft</strong> below.</p>
-<p>Every vendor sees 14 questions; follow-ups add up to 5 more (19 at
-most). Tax and bank details are collected by Ramp’s own steps, not by
-this form.</p>
+<p><strong>Current proposal, 2026-12-18.</strong> Waiting for Anthony’s
+review. In the format of the combined purchase request program: a short
+title, a plain-language description with an example where it helps, the
+question type and options, whether it is required, and when it is
+shown.</p>
+<p>Every vendor answers 13 questions; follow-ups add up to 4 more (17 at
+most). Legal name, tax ID, tax classification, tax address and bank
+details come from Ramp’s own Tax details and Payment details steps, not
+from this form. What changed from the 2026-12-12 draft is under
+<strong>Form 1. Changes from the first draft</strong>; what is still
+open is under <strong>Form 1. Open items</strong>.</p>
 <p><strong>Vendor instructions (decided by Anthony,
 2026-12-18):</strong></p>
 <blockquote>
@@ -634,8 +636,7 @@ get a request like that, contact us before acting on it.</p>
 </blockquote>
 <section id="section-1.-about-your-business" class="level3">
 <h3>Section 1. About your business</h3>
-<p>Shown to every vendor. Legal name, tax classification and tax address
-come from Ramp’s Tax details step, not this form.</p>
+<p>Shown to every vendor.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -658,47 +659,29 @@ come from Ramp’s Tax details step, not this form.</p>
 <tbody>
 <tr class="odd">
 <td><strong>1</strong></td>
-<td>Trading Name</td>
-<td>If your business uses a different name than its legal name (on
-invoices, your website or bank statements), enter it here.<br><em>For
-example: “Acme Labs” for Acme Laboratories Inc.</em><br><em>Leave blank
-if it is the same as your legal name.</em></td>
-<td>Text</td>
-<td>No</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>2</strong></td>
 <td>Business Address</td>
 <td>Your main business address, including country.</td>
 <td>Address</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="odd">
-<td><strong>3</strong></td>
-<td>Separate Remit-To Address</td>
-<td>Should payments by check go to a different address than your
-business address?</td>
-<td>Boolean</td>
-<td>Yes</td>
-<td>Always [TBC: cut 3 and 4 if Ramp’s Payment details step asks for a
-check mailing address]</td>
-</tr>
 <tr class="even">
-<td><strong>4</strong></td>
-<td>Remit-To Address</td>
-<td>The address where we should send payments by check.</td>
-<td>Address</td>
-<td>Yes</td>
-<td>3 is Yes</td>
-</tr>
-<tr class="odd">
-<td><strong>5</strong></td>
+<td><strong>2</strong></td>
 <td>Website</td>
 <td>Your company website.<br><em>For example:
 https://www.example.com</em></td>
 <td>Link</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>DBA / Trading Name</td>
+<td>If you do business under a name other than your legal name (a DBA or
+trading name), enter it here.<br><em>For example: “Acme Labs” for Acme
+Laboratories Inc., or “Smith Design” for Jane Smith.</em><br><em>Leave
+blank if you only use your legal name.</em></td>
+<td>Text</td>
 <td>No</td>
 <td>Always</td>
 </tr>
@@ -707,10 +690,9 @@ https://www.example.com</em></td>
 </section>
 <section id="section-2.-contacts" class="level3">
 <h3>Section 2. Contacts</h3>
-<p>Shown to every vendor. Contact email and phone sync to the NetSuite
-vendor record [TBC: whether a vendor form answer writes to the vendor
-record, and whether vendor forms offer Ramp’s Contact question type,
-which would replace 6 to 8].</p>
+<p>Shown to every vendor. Ramp emails payment notices (remittance
+advice) to the contact email on the vendor record, so the billing email
+matters most.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -732,7 +714,7 @@ which would replace 6 to 8].</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>6</strong></td>
+<td><strong>4</strong></td>
 <td>Primary Contact</td>
 <td>Name and job title of the person MinIO should contact about this
 relationship.<br><em>For example: “Jane Smith, Account
@@ -742,7 +724,7 @@ Manager”</em></td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>7</strong></td>
+<td><strong>5</strong></td>
 <td>Primary Contact Email</td>
 <td>Email address for your primary contact.</td>
 <td>Email</td>
@@ -750,7 +732,7 @@ Manager”</em></td>
 <td>Always</td>
 </tr>
 <tr class="odd">
-<td><strong>8</strong></td>
+<td><strong>6</strong></td>
 <td>Primary Contact Phone</td>
 <td>Phone number for your primary contact, including country
 code.<br><em>For example: +1 415 555 0100</em></td>
@@ -759,41 +741,53 @@ code.<br><em>For example: +1 415 555 0100</em></td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>9</strong></td>
+<td><strong>7</strong></td>
 <td>Separate Billing Contact</td>
-<td>Should invoices, remittance advice and payment questions go to a
-different person or inbox?</td>
+<td>Should payment notices and invoice questions go to a different
+person or inbox than your primary contact?<br><em>We email a notice each
+time we pay you.</em></td>
 <td>Boolean</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
 <tr class="odd">
-<td><strong>10</strong></td>
+<td><strong>8</strong></td>
 <td>Billing Contact Email</td>
-<td>Email address for invoices and payment questions.<br><em>A shared
-inbox is best, for example ar@example.com.</em></td>
+<td>Email address for payment notices and invoice questions.<br><em>A
+shared inbox is best, for example ar@example.com.</em></td>
 <td>Email</td>
 <td>Yes</td>
-<td>9 is Yes</td>
+<td>7 is Yes</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="tax-and-payment-details-ramps-own-steps" class="level3">
 <h3>Tax and payment details: Ramp’s own steps</h3>
-<p>Not questions in the custom form. The vendor onboarding step in the
-approval workflow also requests <strong>Tax details</strong> (W-9, or
-W-8 outside the US; Ramp reads the W-9 into structured fields: legal
-name, tax ID, tax classification and tax address, used for 1099s and
-synced to NetSuite) and <strong>Payment details</strong> (ACH,
-international wire or check, with bank account confirmation turned on).
-These replace the W-9 or W-8 Tax Form and the Bank Verification Letter
-or Voided Check forms.</p>
+<p>Not questions in this form. The <strong>Request vendor
+information</strong> step in the approval workflow sends the vendor one
+secure link that covers:</p>
+<ul>
+<li><strong>Tax details:</strong> the vendor uploads a W-9 (US) or W-8
+(outside the US), or types the details. Ramp reads the W-9 into
+structured fields: tax classification, legal name, tax ID and tax
+address. These feed 1099s and the TIN syncs to NetSuite.</li>
+<li><strong>Payment details:</strong> the vendor gives one of the
+payment methods offered: ACH (bank account and routing number), check (a
+check mailing address) or international wire (SWIFT code and IBAN). Bank
+account confirmation turned on.</li>
+<li><strong>Custom forms:</strong> this form (and Form 2 for higher-risk
+vendors).</li>
+</ul>
+<p>These replace the W-9 or W-8 Tax Form and the Bank Verification
+Letter or Voided Check forms, and the remit-to address questions: a
+vendor paid by check gives the check address in Payment details, and ACH
+and wire need no address.</p>
 </section>
 <section id="section-3.-compliance" class="level3">
 <h3>Section 3. Compliance</h3>
-<p>Shown to every vendor. Code of Conduct and sanctions apply whatever
-the vendor’s risk level.</p>
+<p>Shown to every vendor. The Code of Conduct and sanctions apply
+whatever the vendor’s risk level.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -815,7 +809,7 @@ the vendor’s risk level.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>11</strong></td>
+<td><strong>9</strong></td>
 <td>Supplier Code of Conduct</td>
 <td>Do you agree to follow MinIO’s Supplier Code of
 Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
@@ -824,16 +818,16 @@ Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>12</strong></td>
+<td><strong>10</strong></td>
 <td>Code of Conduct Exceptions</td>
 <td>Which parts can’t you agree to, and why?<br><em>MinIO Legal will
 follow up with you.</em></td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>11 is No</td>
+<td>9 is No</td>
 </tr>
 <tr class="odd">
-<td><strong>13</strong></td>
+<td><strong>11</strong></td>
 <td>Sanctions</td>
 <td>Does your company, or its parent or subsidiaries, do business with
 any country, person or company under US sanctions?<br><em>For example:
@@ -843,16 +837,16 @@ Cuba, Iran, North Korea, Syria or Russia.</em></td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>14</strong></td>
+<td><strong>12</strong></td>
 <td>Sanctions Details</td>
 <td>Which countries or parties, what business, and how do you comply
 with sanctions laws?</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>13 is Yes</td>
+<td>11 is Yes</td>
 </tr>
 <tr class="odd">
-<td><strong>15</strong></td>
+<td><strong>13</strong></td>
 <td>On-Site Work</td>
 <td>Will your team work on site at a MinIO office or event?</td>
 <td>Boolean</td>
@@ -860,16 +854,16 @@ with sanctions laws?</td>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>16</strong></td>
+<td><strong>14</strong></td>
 <td>Certificate of Insurance</td>
 <td>Upload a current certificate of insurance showing your general
 liability coverage.</td>
 <td>File upload</td>
 <td>Yes</td>
-<td>15 is Yes</td>
+<td>13 is Yes</td>
 </tr>
 <tr class="odd">
-<td><strong>17</strong></td>
+<td><strong>15</strong></td>
 <td>Data and System Access</td>
 <td>Will you see, store or connect to any MinIO or customer data or
 systems?<br><em>For example: customer or employee information, internal
@@ -878,16 +872,15 @@ don’t know or are unsure, choose “Not sure”.</em></td>
 <td>Single select: Yes; No; Not sure</td>
 <td>Yes</td>
 <td>Always. Yes or Not sure means MinIO sends the supplemental form if
-it has not been sent [TBC: whether the workflow can branch on a vendor
-form answer]</td>
+it has not been sent</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="section-4.-confirm" class="level3">
 <h3>Section 4. Confirm</h3>
-<p>Shown to every vendor. Ramp records the submission date, so no date
-question.</p>
+<p>Shown to every vendor. Ramp records the submission date, so there is
+no date question.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -909,7 +902,7 @@ question.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>18</strong></td>
+<td><strong>16</strong></td>
 <td>Submitted By</td>
 <td>Your full name and job title.</td>
 <td>Text</td>
@@ -917,7 +910,7 @@ question.</p>
 <td>Always</td>
 </tr>
 <tr class="even">
-<td><strong>19</strong></td>
+<td><strong>17</strong></td>
 <td>Confirmation</td>
 <td>I confirm the information in this form is accurate and
 complete.</td>
@@ -929,135 +922,80 @@ complete.</td>
 </table>
 </section>
 </section>
-<section id="form-1.-changes-from-the-first-draft" class="level2">
-<h2>Form 1. Changes from the first draft</h2>
-<p>The 2026-12-12 draft had 24 questions. The proposed flow above has 19
-at most, and 14 that every vendor sees.</p>
-<section id="section-1.-about-you-cut-in-favour-of-ramps-tax-details-step" class="level3">
-<h3>Section 1. About you: cut in favour of Ramp’s Tax details step</h3>
-<p>Ramp’s native <strong>Tax details</strong> step already collects the
-legal name, tax classification and tax address as structured fields, so
-the custom form does not ask for them again (downstream rule). Cut
-questions are kept here for the record.</p>
-<table style="width:100%;">
+<section id="form-1.-open-items" class="level2">
+<h2>Form 1. Open items</h2>
+<table>
 <colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th><strong>#</strong></th>
-<th><strong>Question</strong></th>
-<th><strong>Type</strong></th>
-<th><strong>Shown when</strong></th>
-<th><strong>Recommendation</strong></th>
-<th><strong>Why</strong></th>
+<th><strong>Item</strong></th>
+<th><strong>Affects</strong></th>
+<th><strong>How to close it</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>1.1</strong></td>
-<td>Are you a company or an individual (sole proprietor or
-freelancer)?</td>
-<td>Single choice: Company; Individual</td>
-<td>Always</td>
-<td><strong>Cut</strong></td>
-<td>The W-9 or W-8 in the Tax details step records this as the tax
-classification, which is what 1099s use. Here it would only switch
-between two name questions</td>
+<td><strong>1</strong></td>
+<td>Does the Tax details classification (“Individual/sole proprietor”)
+set the vendor’s <strong>Vendor Type</strong>, which syncs to NetSuite
+Person type?</td>
+<td>If not, add back “Company or individual?” as a Single select in
+Section 1</td>
+<td>Look at a vendor that came in through Tax details as an
+individual</td>
 </tr>
 <tr class="even">
-<td><strong>1.2</strong></td>
-<td>Legal company name</td>
-<td>Text</td>
-<td>1.1 is Company</td>
-<td><strong>Cut</strong></td>
-<td>Tax details collects the legal name as it appears on the tax form,
-which is the copy AP and the IRS check use</td>
+<td><strong>2</strong></td>
+<td>Which payment methods can the workflow step offer, and does MinIO
+want to offer check at all?</td>
+<td>Payment details step; nothing in this form</td>
+<td>Workflow step settings, or a test request to yourself; AP
+decision</td>
 </tr>
 <tr class="odd">
-<td><strong>1.3</strong></td>
-<td>Your full legal name</td>
-<td>Text</td>
-<td>1.1 is Individual</td>
-<td><strong>Cut</strong></td>
-<td>As 1.2</td>
+<td><strong>3</strong></td>
+<td>What does the step’s <strong>Business verification</strong>
+screening cover?</td>
+<td>If it includes sanctions (OFAC) screening, questions 11 and 12 could
+go</td>
+<td>Workflow step settings or Ramp CSM</td>
 </tr>
 <tr class="even">
-<td><strong>1.4</strong></td>
-<td>Business or trading name, if different</td>
-<td>Text, optional</td>
-<td>Always</td>
-<td><strong>Keep</strong>, optional</td>
-<td>Invoices and bank statements often show the trading name, and the
-W-8 has no field for it</td>
+<td><strong>4</strong></td>
+<td>Do vendor forms offer Ramp’s <strong>Contact</strong> question type,
+or a way to save an answer to a vendor field (contact email, phone,
+address, DBA)?</td>
+<td>Questions 1, 3, 4 to 8</td>
+<td>Screenshot of the vendor form question type list</td>
 </tr>
 <tr class="odd">
-<td><strong>1.5</strong></td>
-<td>Where is your business based?</td>
-<td>Single choice: United States; Outside the United States</td>
-<td>Always</td>
-<td><strong>Cut</strong></td>
-<td>The Address question includes the country, and the Tax details step
-picks the right tax form itself</td>
+<td><strong>5</strong></td>
+<td>When the billing email differs from the primary contact, which goes
+on the vendor record as the contact email?</td>
+<td>Questions 5 and 8; where remittance emails go</td>
+<td>AP decision. Recommendation: the billing email</td>
 </tr>
 <tr class="even">
-<td><strong>1.6</strong></td>
-<td>Country</td>
-<td>Text [TBC: country list]</td>
-<td>1.5 is Outside the United States</td>
-<td><strong>Cut</strong></td>
-<td>As 1.5</td>
-</tr>
-<tr class="odd">
-<td><strong>1.7</strong></td>
-<td>Business address</td>
-<td>Address</td>
-<td>Always</td>
-<td><strong>Keep</strong>, Address type</td>
-<td>Address syncs to the NetSuite default address [TBC: whether a form
-answer writes to the vendor record]</td>
-</tr>
-<tr class="even">
-<td><strong>1.8</strong></td>
-<td>Is your payment (remit-to) address the same as your business
-address?</td>
-<td>Yes / No</td>
-<td>Always</td>
-<td><strong>Keep for now</strong></td>
-<td>Needed only for check payments. Cut 1.8 and 1.9 if the Payment
-details step asks for a check mailing address [TBC: screenshot of the
-step’s settings]</td>
-</tr>
-<tr class="odd">
-<td><strong>1.9</strong></td>
-<td>Remit-to address</td>
-<td>Address</td>
-<td>1.8 is No</td>
-<td><strong>Keep for now</strong></td>
-<td>As 1.8</td>
-</tr>
-<tr class="even">
-<td><strong>1.10</strong></td>
-<td>Website</td>
-<td>Link, optional</td>
-<td>1.1 is Company</td>
-<td><strong>Keep</strong>, optional, shown always</td>
-<td>Lets AP check the vendor is real before paying. With 1.1 cut, it is
-shown to everyone</td>
+<td><strong>6</strong></td>
+<td>Can the workflow branch on a vendor form answer, to send Form 2 when
+question 15 is Yes or Not sure?</td>
+<td>Question 15</td>
+<td>Ramp docs say Split paths can use “responses from custom forms …
+earlier in the workflow”; confirm it includes vendor forms</td>
 </tr>
 </tbody>
 </table>
-<p>If accepted, Section 1 goes from 10 questions to 3 that every vendor
-sees (1.4, 1.7, 1.10), plus 1.9 when the remit-to address is
-different.</p>
 </section>
-<section id="sections-2-to-4" class="level3">
-<h3>Sections 2 to 4</h3>
+<section id="form-1.-changes-from-the-first-draft" class="level2">
+<h2>Form 1. Changes from the first draft</h2>
+<p>The 2026-12-12 draft had 24 questions; the current proposal has 17 at
+most. Every draft question and where it went:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1067,76 +1005,122 @@ different.</p>
 <thead>
 <tr class="header">
 <th><strong>Draft</strong></th>
-<th><strong>Proposed</strong></th>
+<th><strong>Now</strong></th>
 <th><strong>Change and why</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
+<td><strong>1.1</strong> Company or individual?</td>
+<td>Cut, pending open item 1</td>
+<td>The W-9 or W-8 records this as the tax classification. Restore it if
+the classification does not set Ramp’s Vendor Type, which syncs to
+NetSuite</td>
+</tr>
+<tr class="even">
+<td><strong>1.2</strong> Legal company name; <strong>1.3</strong> Your
+full legal name</td>
+<td>Cut</td>
+<td>Tax details collects the legal name as it appears on the tax form,
+the copy AP and the IRS check use</td>
+</tr>
+<tr class="odd">
+<td><strong>1.4</strong> Business or trading name, if different</td>
+<td><strong>3</strong> DBA / Trading Name</td>
+<td>Uses “DBA”, the term US vendors know, with “trading name” for
+vendors outside the US. Moved after address and website so the form
+doesn’t open with an optional question. Text: the Ramp vendor record has
+a DBA Name field, but it does not sync to NetSuite and no question type
+is documented to fill it, so AP copies the answer</td>
+</tr>
+<tr class="even">
+<td><strong>1.5</strong> Based in the US?; <strong>1.6</strong>
+Country</td>
+<td>Cut</td>
+<td>The Address question includes the country, and the Tax details step
+offers the right tax form itself</td>
+</tr>
+<tr class="odd">
+<td><strong>1.7</strong> Business address</td>
+<td><strong>1</strong> Business Address</td>
+<td>Now the first question</td>
+</tr>
+<tr class="even">
+<td><strong>1.8</strong>, <strong>1.9</strong> Remit-to address</td>
+<td>Cut</td>
+<td>Most vendors are paid by ACH, which needs no address. A vendor paid
+by check gives the check mailing address in Ramp’s Payment details step,
+which Ramp uses for the check and syncs to NetSuite</td>
+</tr>
+<tr class="odd">
+<td><strong>1.10</strong> Website</td>
+<td><strong>2</strong> Website</td>
+<td>Shown to every vendor, optional. Lets AP check the vendor is real
+before paying</td>
+</tr>
+<tr class="even">
 <td><strong>2.1</strong> Main contact: name and title</td>
-<td><strong>6</strong> Primary Contact</td>
+<td><strong>4</strong> Primary Contact</td>
 <td>Same question, titled as in the purchase request</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>2.2</strong> Main contact: email</td>
-<td><strong>7</strong> Primary Contact Email</td>
+<td><strong>5</strong> Primary Contact Email</td>
 <td>No change</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>2.3</strong> Main contact: phone</td>
-<td><strong>8</strong> Primary Contact Phone</td>
+<td><strong>6</strong> Primary Contact Phone</td>
 <td>Kept as Text, not Number, so “+” and leading zeros are kept</td>
 </tr>
-<tr class="even">
-<td><strong>2.4</strong>, <strong>2.5</strong> Billing contact</td>
-<td><strong>9</strong>, <strong>10</strong> Separate Billing Contact,
-Billing Contact Email</td>
-<td>Reworded to “a different person or inbox”; the description suggests
-a shared inbox</td>
-</tr>
 <tr class="odd">
+<td><strong>2.4</strong>, <strong>2.5</strong> Billing contact</td>
+<td><strong>7</strong>, <strong>8</strong> Separate Billing Contact,
+Billing Contact Email</td>
+<td>Reworded around payment notices: Ramp emails remittance advice to
+the vendor’s contact email</td>
+</tr>
+<tr class="even">
 <td><strong>3.1</strong>, <strong>3.2</strong> Code of Conduct</td>
-<td><strong>11</strong>, <strong>12</strong> Supplier Code of Conduct,
+<td><strong>9</strong>, <strong>10</strong> Supplier Code of Conduct,
 Code of Conduct Exceptions</td>
 <td>“Yes, I agree / No, I do not agree” instead of Yes / No: a clearer
-record of agreement. Follow-up tells the vendor Legal will follow
-up</td>
+record of agreement</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>3.3</strong>, <strong>3.4</strong> Sanctions</td>
-<td><strong>13</strong>, <strong>14</strong> Sanctions, Sanctions
+<td><strong>11</strong>, <strong>12</strong> Sanctions, Sanctions
 Details</td>
 <td>Follow-up asks how the vendor complies, not just “please
 explain”</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>3.5</strong>, <strong>3.6</strong> On-site work,
 insurance</td>
-<td><strong>15</strong>, <strong>16</strong> On-Site Work, Certificate
+<td><strong>13</strong>, <strong>14</strong> On-Site Work, Certificate
 of Insurance</td>
 <td>No change</td>
 </tr>
-<tr class="even">
-<td><strong>3.7</strong> Data access</td>
-<td><strong>17</strong> Data and System Access</td>
-<td>Same wording as the purchase request’s Data Visibility and
-Processing question, so requester and vendor answer the same question
-and Security can compare them</td>
-</tr>
 <tr class="odd">
+<td><strong>3.7</strong> Data access</td>
+<td><strong>15</strong> Data and System Access</td>
+<td>Same wording as the purchase request’s Data Visibility and
+Processing question, so Security can compare the requester’s and the
+vendor’s answers</td>
+</tr>
+<tr class="even">
 <td><strong>4.1</strong> Your name and title</td>
-<td><strong>18</strong> Submitted By</td>
+<td><strong>16</strong> Submitted By</td>
 <td>No change</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>4.2</strong> Confirm (Yes / No)</td>
-<td><strong>19</strong> Confirmation</td>
+<td><strong>17</strong> Confirmation</td>
 <td>One option, “Yes, I confirm”, so the form cannot be submitted with
 No</td>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 <section id="form-2.-supplemental-security-and-risk" class="level2">
 <h2>Form 2. Supplemental: security and risk</h2>
