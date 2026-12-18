@@ -1,6 +1,6 @@
 # Proposed forms
 
-Two forms replace the six: **Form 1. Vendor onboarding** for every new vendor, and **Form 2. Supplemental: security and risk** for higher-risk vendors. Tax and bank details move out of the forms into Ramp's own steps.
+Two forms replace the six: **Form 1. Vendor onboarding** (built in Ramp as "Become a MinIO Authorized Vendor") for every new vendor, and **Form 2. Supplemental: security and risk** for higher-risk vendors. Tax and bank details move out of the forms into Ramp's own steps.
 
 ## What the vendor receives
 
@@ -18,9 +18,9 @@ One email from Ramp with one secure link, sent by the **Request vendor informati
 | **Form** | **Sent when** |
 |---|---|
 | **Vendor onboarding** | Every new vendor, in the vendor onboarding step of the purchase request approval workflow, together with Ramp's native Tax details and Payment details requests. Turn on **Require completion** so approval waits for the vendor [TBC: before or after the request is approved] |
-| **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes **or** the vendor answers Yes or Not sure to Form 1 question 14 (Data and System Access) |
+| **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes |
 
-Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. A Split paths step after the vendor's Form 1 can also branch on the vendor's own answers: Ramp's docs say Split paths can use answers from custom forms earlier in the workflow [TBC: test]. Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
+Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
 
 ## Design principles
 
@@ -31,13 +31,11 @@ Vendor forms support the same logic as the purchase request program: sections, a
 - **Every "Yes" that needs detail opens its own follow-up;** a "No" moves on.
 - **Plain language and one-line descriptions,** as in the purchase request program.
 
-## Form 1. Vendor onboarding
+## Form 1. Vendor onboarding (as built)
 
-**Current proposal, 2026-12-18.** Waiting for Anthony's review. In the format of the combined purchase request program: a short title, a plain-language description with an example where it helps, the question type and options, whether it is required, and when it is shown. "Map to" means the question is set to update that field on the vendor record when the form is approved [TBC: Ramp's AI assistant says contact, phone, address and DBA can be mapped; confirm the option in the vendor form builder].
+Built by Anthony in Ramp, from the proposal; captured from the form preview, 2026-12-18. Form title: **Become a MinIO Authorized Vendor**. 15 questions: 12 for every vendor, plus 3 follow-ups. Question types are not shown in the preview. Tax and bank details are entered in Ramp's own Tax details and Payment details steps (see **What the vendor receives** above).
 
-Every vendor answers 12 questions; follow-ups add up to 4 more (16 at most). Tax and bank details are entered in Ramp's own Tax details and Payment details steps (see **What the vendor receives** above); question 5 adds the bank letter AP needs for NetSuite. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
-
-**Vendor instructions (decided by Anthony, 2026-12-18):**
+**Vendor instructions, as built:**
 
 > Welcome to MinIO's vendor onboarding. We look forward to partnering with you, and need to ask a few details and screening questions to get you setup for payment.
 >
@@ -47,88 +45,54 @@ Every vendor answers 12 questions; follow-ups add up to 4 more (16 at most). Tax
 > - Your bank details
 > - Your certificate of insurance, if your team will work on site at a MinIO office or event
 >
-> Please also review our Vendor Code of Conduct at https://www.min.io/legal/supplier-code-of-conduct
->
-> MinIO will never ask you to change your bank details by email. If you get a request like that, contact us before acting on it.
+> Please also review our Supplier Code of Conduct at https://www.min.io/legal/supplier-code-of-conduct
 >
 > Questions? Please reach out to accountspayable@min.io
 
-### Section 1. About your business
-
-Shown to every vendor.
-
-| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
+| **#** | **Section** | **Title** | **Description** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **1** | Business Address | Your main business address, including country. | Address. Map to the vendor's address [TBC: mapping option in the form builder] | Yes | Always |
-| **2** | Website | Your company website.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: https://www.example.com* | Link | No | Always |
-| **3** | DBA / Trading Name | If you do business under a name other than your legal name (a DBA or trading name), enter it here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Acme Labs" for Acme Laboratories Inc., or "Smith Design" for Jane Smith.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Leave blank if you only use your legal name.* | Text. Map to the vendor's DBA name [TBC: mapping option in the form builder] | No | Always |
+| **1** | About You | Main Business Address | Provide your main business address, including country. | Yes | Always |
+| **2** | About You | Company Website | Provide your company website. For example: https://www.example.com | No | Always |
+| **3** | About You | Trading Name | If you do business under a name other than your legal name (a DBA or trading name), enter it here. For example: "Acme Labs" for Acme Laboratories Inc., or "Smith Design" for Jane Smith. Leave blank if you only use your legal name. | No | Always |
+| **4** | About You | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here. A shared inbox is best, for example ar@example-dot-com | Yes | Always |
+| **5** | About You | Bank Verification Letter | Upload a letter from your bank. It must match the bank details you enter in the payment step. | Yes | Always |
+| **6** | General Compliance | Code of Conduct Acknowledgment | Do you agree to follow MinIO's Supplier Code of Conduct? https://www.min.io/legal/supplier-code-of-conduct | Yes | Always |
+| **7** | General Compliance | Code of Conduct Exception | Which parts can't you agree to, and why? MinIO Legal will follow up with you. | Yes | 6 is No |
+| **8** | General Compliance | Sanctions | Is your company, or any of its owners, officers or parent companies, on a US sanctions list (such as the OFAC SDN list)? Or does your company do business in or with a country, person or company under US sanctions? For example: Iran or North Korea. | Yes | Always |
+| **9** | General Compliance | Sanction Specifics | Provide an explanation for your answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If your company, an owner or a parent company is on a sanctions list: who is on it, and which list`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If you do business in a sanctioned country, or with a sanctioned company or person: which country or who, and what the business is`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• How you comply with US sanctions laws | Yes | 8 is Yes |
+| **10** | General Compliance | Conflict of Interest | Is any MinIO employee, or a member of their family, an owner, officer or employee of your company? Family includes a spouse or partner, parent, child or sibling. | Yes | Always |
+| **11** | General Compliance | Conflict of Interest Specifics | Provide an explanation for your answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• The MinIO employee's name`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• Their role at your company, or their family member's role (for example: owner, director or employee)`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If it is a family member, how they are related to the MinIO employee (for example: spouse or sibling) | Yes | 10 is Yes |
+| **12** | Insurance | Work Type | Which of these apply to your work for MinIO? Choose all that apply. | **No** (review note 2) | Always. [Options not visible in the preview] |
+| **13** | Insurance | Certificate of Insurance | Upload a current certificate of insurance showing your coverage.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• On-site work: general liability and workers' compensation`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• Professional services: professional liability (errors and omissions) | Yes | **Always** (no condition in the preview; review note 1) |
+| **14** | Completed By | Confirmation | I confirm the answers and information provided on this form are accurate and complete. | Yes | Always |
+| **15** | Completed By | Submitted By | Provide your full name and job title | Yes | Always |
 
-### Section 2. Billing and payment
+Decisions made while building, compared with the proposal: Business Address kept (proposal: cut, as the tax form gives an address); Data and System Access cut, as the purchase request already asks it; Confirmation without "I am authorized to submit this form on behalf of my company"; Conflict of Interest Specifics asks for the employee's name, not job title; Bank Verification Letter no longer mentions a voided check or SWIFT and IBAN.
 
-Shown to every vendor. One billing contact instead of a primary contact plus an optional billing contact: the form exists to get the vendor paid, and Ramp sends payment notices and later requests for tax or bank details to the vendor's contact email, so that should be the billing (AR) team. MinIO already has the relationship contact from the purchase request (Vendor Details). Titled "Billing Contact", not "AR Contact", so freelancers and small vendors understand it.
+### Review notes, 2026-12-18
 
-The bank letter is needed because Ramp shows only the last four digits of a vendor's bank account (Ramp's API returns only the last four digits; Ramp's AI assistant says the app masks them for every role), and bank details do not sync to NetSuite. AP copies the full account and routing numbers from the letter into NetSuite, for emergency payments through JPMorgan.
-
-| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
-|---|---|---|---|---|---|
-| **4** | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com. For a shared inbox, put the team name in the name fields, for example "Billing Team".* | Contact (first name, last name, phone, email). Map to the vendor's primary contact [TBC: mapping option, and whether the name fields are required] | Yes | Always |
-| **5** | Bank Verification Letter | Upload a letter from your bank, or a voided check, showing the account name, account number and routing number (or SWIFT and IBAN outside the US).`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*It must match the bank details you enter in the payment step.* | File upload | Yes | Always |
-
-### Section 3. Compliance
-
-Shown to every vendor. The Code of Conduct, sanctions and conflict-of-interest questions apply whatever the vendor's risk level. Decided by Anthony, 2026-12-18: keep the sanctions questions and add the conflict-of-interest questions. The vendor's answers are its own statement on record, asked the same way every time; they are checked as follows:
-
-| **Check** | **What it gives** | **Reliable?** |
+| **#** | **Note** | **Suggested fix** |
 |---|---|---|
-| **Form 1 answers** (8 to 11) | The vendor's own statement, on record | Yes: same question, recorded answer |
-| **AP search of the legal name** on Treasury's OFAC Sanctions List Search (https://sanctionssearch.ofac.treas.gov/), result noted on the vendor | Official sanctions list match | Yes. Free, about a minute per new vendor |
-| **MinIO's AI agent** "Vendor Sanctions & Legitimacy Screening" in the workflow | Background research: web, registries, news, breach history, with a risk rating for approvers | No: AI research, results can vary. In the current workflow it runs before the vendor answers, so it cannot check them [TBC: move it after the Request vendor information step in the workflow phase] |
+| **1** | **Certificate of Insurance is required for every vendor.** It has no condition, so a vendor with no on-site or professional work cannot submit without uploading insurance | Add "Ask if Work Type is On-site work or Professional services" |
+| **2** | **Work Type is not required,** and its options are not visible in the preview. With fix 1, a vendor who skips it never sees the insurance question | Make it required; check the options include "Neither" |
+| **3** | **Instructions no longer match the form:** the insurance bullet says on-site only; the bank letter is required but not in the "have these ready" list; the line "MinIO will never ask you to change your bank details by email. If you get a request like that, contact us before acting on it." was dropped; "get you setup" should be "get you set up" | Insurance bullet: "Your certificate of insurance, if you will work on site or provide professional services". Bank bullet: "Your bank details, and a letter from your bank". Put the bank email line back unless dropped on purpose |
+| **4** | Optional: Confirmation does not say the person is authorized to answer for the company | Add "I am authorized to submit this form on behalf of my company" |
+| **5** | Optional: the title "Become a MinIO Authorized Vendor" could be read as a partner or certification program | "MinIO Vendor Onboarding" |
 
-| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
-|---|---|---|---|---|---|
-| **6** | Supplier Code of Conduct | Do you agree to follow MinIO's Supplier Code of Conduct?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}https://www.min.io/legal/supplier-code-of-conduct | Single select: Yes, I agree; No, I do not agree | Yes | Always |
-| **7** | Code of Conduct Exceptions | Which parts can't you agree to, and why?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*MinIO Legal will follow up with you.* | Paragraph | Yes | 6 is No |
-| **8** | Sanctions | Is your company, or any of its owners, officers or parent companies, on a US sanctions list (such as the OFAC SDN list)? Or does your company do business in or with a country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran or North Korea.* | Boolean | Yes | Always |
-| **9** | Sanctions Details | Please explain your Yes answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If your company, an owner or a parent company is on a sanctions list: who is on it, and which list`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If you do business in a sanctioned country, or with a sanctioned company or person: which country or who, and what the business is`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• How you comply with US sanctions laws | Paragraph | Yes | 8 is Yes |
-| **10** | Conflict of Interest | Is any MinIO employee, or a member of their family, an owner, officer or employee of your company?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Family includes a spouse or partner, parent, child or sibling.* | Boolean | Yes | Always |
-| **11** | Conflict of Interest Details | Please explain your Yes answer:`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• The MinIO employee's name and job title`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• Their role at your company, or their family member's role (for example: owner, director or employee)`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}• If it is a family member, how they are related to the MinIO employee (for example: spouse or sibling) | Paragraph | Yes | 10 is Yes |
-| **12** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
-| **13** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 12 is Yes |
-| **14** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure: a Split paths step after this form sends Form 2 if it has not been sent [TBC: test; Ramp's docs say Split paths can use answers from custom forms earlier in the workflow] |
+### Open items
 
-### Section 4. Confirm
-
-Shown to every vendor. Ramp records the submission date, so there is no date question.
-
-| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
-|---|---|---|---|---|---|
-| **15** | Submitted By | Your full name and job title. | Text | Yes | Always |
-| **16** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
-
-## Form 1. Open items
-
-Decisions still to make:
-
-| **#** | **Decision** | **Recommendation** |
+| **#** | **Item** | **Owner** |
 |---|---|---|
-| **1** | Which payment methods does the Payment details step offer? The step has ACH, domestic wire, international wire and check, each can be turned off, and "Ask vendor to confirm they own this account" can be required (Anthony's screen, 2026-12-18) | **ACH and wires only, no check, with ownership confirmation required.** AFP fraud guidance says to stop using checks. AP decision |
-| **2** | Instructions: the bullet "Your bank details" | Change to "Your bank details, and a bank letter or voided check" so vendors have question 5 ready. Anthony's wording, so his call |
-| **3** | Sanctions question examples (question 8) | Legal or Compliance to confirm which countries to name; US sanctions programs change |
+| **1** | Payment methods in the Payment details step: recommended ACH and wires only, no check, with "Ask vendor to confirm they own this account" required | AP |
+| **2** | Sanctions country examples in question 8 | Legal or Compliance |
+| **3** | Insurance types and minimum amounts, and who reviews certificates and tracks expiry | Legal; AP |
+| **4** | Whether questions 1, 3 and 4 can be mapped to vendor fields (address, DBA, primary contact) in the form builder; otherwise AP copies them | Anthony |
+| **5** | AP process: search each new vendor's legal name on Treasury's OFAC Sanctions List Search (https://sanctionssearch.ofac.treas.gov/) and note the result; set Vendor Type for individuals before the first NetSuite sync; copy bank details from the bank letter into NetSuite | AP |
+| **6** | Workflow phase: who reviews Code of Conduct No, sanctions Yes and conflict of interest Yes answers; move the AI screening agent after the Request vendor information step; vendor approvals | Workflow phase |
 
-Answers from Ramp's in-app AI assistant, 2026-12-18. These came from Ramp's AI assistant, not Ramp staff, and it gave at least one wrong answer, so each is marked with how far it can be trusted:
+## Form 1. History: first draft to proposal
 
-| **Question** | **Assistant's answer** | **Status** | **Effect** |
-|---|---|---|---|
-| Can MinIO limit payment methods and require bank ownership confirmation? | Yes | **Confirmed** on Anthony's screen | Decision 1 |
-| Can AP see full bank account numbers? | No, only the last four digits, for every role | **Very likely true**: Ramp's API also returns only the last four digits | Question 5 (bank letter) |
-| Is there a Business verification (sanctions) option in the Request vendor information step? | First yes, then no | **Wrong**: not on Anthony's screen. Ramp's help article on procurement workflows lists it, so the article is out of date or the feature is not on MinIO's account | Sanctions checked by the vendor's answer plus AP's OFAC search (Section 3) |
-| Does Ramp screen payees for sanctions at payment time? | Yes, always | **Unconfirmed** | Not relied on |
-| Can vendor form answers update vendor fields (contact, phone, address, DBA)? | Yes, for questions that support mapping | **Unconfirmed**: look for a mapping option when editing a question in the vendor form builder | Questions 1, 3 and 4 marked TBC |
-| Does the Contact question require first and last name? | Yes, and email | **Unconfirmed**: visible when adding a Contact question | Question 4 |
-| Does "Individual/sole proprietor" on the tax form set Vendor Type? | Classification is recorded; Company or Individual in NetSuite depends on sync settings | **Unconfirmed** | No question either way: AP checks Vendor Type for individuals before the first NetSuite sync |
-| Can the workflow branch on a vendor form answer? | Yes | **Partly supported**: Ramp's docs say Split paths can use answers from custom forms earlier in the workflow | Question 14 sends Form 2 [TBC: test] |
-
-## Form 1. Changes from the first draft
+For the record. Numbers in the "Now" column refer to the 2026-12-18 proposal, before Anthony built the form; the form as built is above.
 
 The 2026-12-12 draft had 24 questions; the current proposal has 16 at most. Every draft question and where it went:
 

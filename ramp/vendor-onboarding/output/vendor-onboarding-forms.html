@@ -542,9 +542,10 @@ phone, relationship and context</td>
 <section id="proposed-forms" class="level1">
 <h1>Proposed forms</h1>
 <p>Two forms replace the six: <strong>Form 1. Vendor onboarding</strong>
-for every new vendor, and <strong>Form 2. Supplemental: security and
-risk</strong> for higher-risk vendors. Tax and bank details move out of
-the forms into Ramp’s own steps.</p>
+(built in Ramp as “Become a MinIO Authorized Vendor”) for every new
+vendor, and <strong>Form 2. Supplemental: security and risk</strong> for
+higher-risk vendors. Tax and bank details move out of the forms into
+Ramp’s own steps.</p>
 <section id="what-the-vendor-receives" class="level2">
 <h2>What the vendor receives</h2>
 <p>One email from Ramp with one secure link, sent by the <strong>Request
@@ -626,19 +627,15 @@ approved]</td>
 group (Cloud infrastructure, Data center &amp; colocation, IT equipment
 &amp; hardware, Software subscriptions, Usage-based software)
 <strong>or</strong> the request’s Data Visibility and Processing answer
-is Yes <strong>or</strong> the vendor answers Yes or Not sure to Form 1
-question 14 (Data and System Access)</td>
+is Yes</td>
 </tr>
 </tbody>
 </table>
 <p>Ramp’s workflow <strong>Split paths</strong> can branch on request
 answers (single and multi select, Boolean, Number, Vendor, Department),
-so the supplemental form can be sent only on the higher-risk path. A
-Split paths step after the vendor’s Form 1 can also branch on the
-vendor’s own answers: Ramp’s docs say Split paths can use answers from
-custom forms earlier in the workflow [TBC: test]. Vendor forms
-themselves support sections, question logic and the same range of
-question types (confirmed by Anthony in the form builder,
+so the supplemental form can be sent only on the higher-risk path.
+Vendor forms themselves support sections, question logic and the same
+range of question types (confirmed by Anthony in the form builder,
 2026-12-18).</p>
 </section>
 <section id="design-principles" class="level2">
@@ -660,25 +657,15 @@ follow-up;</strong> a “No” moves on.</li>
 purchase request program.</li>
 </ul>
 </section>
-<section id="form-1.-vendor-onboarding" class="level2">
-<h2>Form 1. Vendor onboarding</h2>
-<p><strong>Current proposal, 2026-12-18.</strong> Waiting for Anthony’s
-review. In the format of the combined purchase request program: a short
-title, a plain-language description with an example where it helps, the
-question type and options, whether it is required, and when it is shown.
-“Map to” means the question is set to update that field on the vendor
-record when the form is approved [TBC: Ramp’s AI assistant says contact,
-phone, address and DBA can be mapped; confirm the option in the vendor
-form builder].</p>
-<p>Every vendor answers 12 questions; follow-ups add up to 4 more (16 at
-most). Tax and bank details are entered in Ramp’s own Tax details and
-Payment details steps (see <strong>What the vendor receives</strong>
-above); question 5 adds the bank letter AP needs for NetSuite. What
-changed from the 2026-12-12 draft is under <strong>Form 1. Changes from
-the first draft</strong>; what is still open is under <strong>Form 1.
-Open items</strong>.</p>
-<p><strong>Vendor instructions (decided by Anthony,
-2026-12-18):</strong></p>
+<section id="form-1.-vendor-onboarding-as-built" class="level2">
+<h2>Form 1. Vendor onboarding (as built)</h2>
+<p>Built by Anthony in Ramp, from the proposal; captured from the form
+preview, 2026-12-18. Form title: <strong>Become a MinIO Authorized
+Vendor</strong>. 15 questions: 12 for every vendor, plus 3 follow-ups.
+Question types are not shown in the preview. Tax and bank details are
+entered in Ramp’s own Tax details and Payment details steps (see
+<strong>What the vendor receives</strong> above).</p>
+<p><strong>Vendor instructions, as built:</strong></p>
 <blockquote>
 <p>Welcome to MinIO’s vendor onboarding. We look forward to partnering
 with you, and need to ask a few details and screening questions to get
@@ -690,15 +677,10 @@ you setup for payment.</p>
 <li>Your certificate of insurance, if your team will work on site at a
 MinIO office or event</li>
 </ul>
-<p>Please also review our Vendor Code of Conduct at
+<p>Please also review our Supplier Code of Conduct at
 https://www.min.io/legal/supplier-code-of-conduct</p>
-<p>MinIO will never ask you to change your bank details by email. If you
-get a request like that, contact us before acting on it.</p>
 <p>Questions? Please reach out to accountspayable@min.io</p>
 </blockquote>
-<section id="section-1.-about-your-business" class="level3">
-<h3>Section 1. About your business</h3>
-<p>Shown to every vendor.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -711,9 +693,9 @@ get a request like that, contact us before acting on it.</p>
 <thead>
 <tr class="header">
 <th><strong>#</strong></th>
+<th><strong>Section</strong></th>
 <th><strong>Title</strong></th>
 <th><strong>Description</strong></th>
-<th><strong>Type and options</strong></th>
 <th><strong>Required</strong></th>
 <th><strong>Shown when</strong></th>
 </tr>
@@ -721,309 +703,163 @@ get a request like that, contact us before acting on it.</p>
 <tbody>
 <tr class="odd">
 <td><strong>1</strong></td>
-<td>Business Address</td>
-<td>Your main business address, including country.</td>
-<td>Address. Map to the vendor’s address [TBC: mapping option in the
-form builder]</td>
+<td>About You</td>
+<td>Main Business Address</td>
+<td>Provide your main business address, including country.</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
 <tr class="even">
 <td><strong>2</strong></td>
-<td>Website</td>
-<td>Your company website.<br><em>For example:
-https://www.example.com</em></td>
-<td>Link</td>
+<td>About You</td>
+<td>Company Website</td>
+<td>Provide your company website. For example:
+https://www.example.com</td>
 <td>No</td>
 <td>Always</td>
 </tr>
 <tr class="odd">
 <td><strong>3</strong></td>
-<td>DBA / Trading Name</td>
+<td>About You</td>
+<td>Trading Name</td>
 <td>If you do business under a name other than your legal name (a DBA or
-trading name), enter it here.<br><em>For example: “Acme Labs” for Acme
-Laboratories Inc., or “Smith Design” for Jane Smith.</em><br><em>Leave
-blank if you only use your legal name.</em></td>
-<td>Text. Map to the vendor’s DBA name [TBC: mapping option in the form
-builder]</td>
+trading name), enter it here. For example: “Acme Labs” for Acme
+Laboratories Inc., or “Smith Design” for Jane Smith. Leave blank if you
+only use your legal name.</td>
 <td>No</td>
 <td>Always</td>
 </tr>
-</tbody>
-</table>
-</section>
-<section id="section-2.-billing-and-payment" class="level3">
-<h3>Section 2. Billing and payment</h3>
-<p>Shown to every vendor. One billing contact instead of a primary
-contact plus an optional billing contact: the form exists to get the
-vendor paid, and Ramp sends payment notices and later requests for tax
-or bank details to the vendor’s contact email, so that should be the
-billing (AR) team. MinIO already has the relationship contact from the
-purchase request (Vendor Details). Titled “Billing Contact”, not “AR
-Contact”, so freelancers and small vendors understand it.</p>
-<p>The bank letter is needed because Ramp shows only the last four
-digits of a vendor’s bank account (Ramp’s API returns only the last four
-digits; Ramp’s AI assistant says the app masks them for every role), and
-bank details do not sync to NetSuite. AP copies the full account and
-routing numbers from the letter into NetSuite, for emergency payments
-through JPMorgan.</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Title</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Type and options</strong></th>
-<th><strong>Required</strong></th>
-<th><strong>Shown when</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
+<tr class="even">
 <td><strong>4</strong></td>
+<td>About You</td>
 <td>Billing Contact</td>
 <td>The person or team who sends your invoices and receives payments,
-often called accounts receivable (AR). We’ll send payment notices
-here.<br><em>A shared inbox is best, for example ar@example.com. For a
-shared inbox, put the team name in the name fields, for example “Billing
-Team”.</em></td>
-<td>Contact (first name, last name, phone, email). Map to the vendor’s
-primary contact [TBC: mapping option, and whether the name fields are
-required]</td>
+often called accounts receivable (AR). We’ll send payment notices here.
+A shared inbox is best, for example ar@example-dot-com</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>5</strong></td>
+<td>About You</td>
 <td>Bank Verification Letter</td>
-<td>Upload a letter from your bank, or a voided check, showing the
-account name, account number and routing number (or SWIFT and IBAN
-outside the US).<br><em>It must match the bank details you enter in the
-payment step.</em></td>
-<td>File upload</td>
+<td>Upload a letter from your bank. It must match the bank details you
+enter in the payment step.</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-</tbody>
-</table>
-</section>
-<section id="section-3.-compliance" class="level3">
-<h3>Section 3. Compliance</h3>
-<p>Shown to every vendor. The Code of Conduct, sanctions and
-conflict-of-interest questions apply whatever the vendor’s risk level.
-Decided by Anthony, 2026-12-18: keep the sanctions questions and add the
-conflict-of-interest questions. The vendor’s answers are its own
-statement on record, asked the same way every time; they are checked as
-follows:</p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Check</strong></th>
-<th><strong>What it gives</strong></th>
-<th><strong>Reliable?</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Form 1 answers</strong> (8 to 11)</td>
-<td>The vendor’s own statement, on record</td>
-<td>Yes: same question, recorded answer</td>
-</tr>
 <tr class="even">
-<td><strong>AP search of the legal name</strong> on Treasury’s OFAC
-Sanctions List Search (https://sanctionssearch.ofac.treas.gov/), result
-noted on the vendor</td>
-<td>Official sanctions list match</td>
-<td>Yes. Free, about a minute per new vendor</td>
-</tr>
-<tr class="odd">
-<td><strong>MinIO’s AI agent</strong> “Vendor Sanctions &amp; Legitimacy
-Screening” in the workflow</td>
-<td>Background research: web, registries, news, breach history, with a
-risk rating for approvers</td>
-<td>No: AI research, results can vary. In the current workflow it runs
-before the vendor answers, so it cannot check them [TBC: move it after
-the Request vendor information step in the workflow phase]</td>
-</tr>
-</tbody>
-</table>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Title</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Type and options</strong></th>
-<th><strong>Required</strong></th>
-<th><strong>Shown when</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
 <td><strong>6</strong></td>
-<td>Supplier Code of Conduct</td>
-<td>Do you agree to follow MinIO’s Supplier Code of
-Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
-<td>Single select: Yes, I agree; No, I do not agree</td>
+<td>General Compliance</td>
+<td>Code of Conduct Acknowledgment</td>
+<td>Do you agree to follow MinIO’s Supplier Code of Conduct?
+https://www.min.io/legal/supplier-code-of-conduct</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>7</strong></td>
-<td>Code of Conduct Exceptions</td>
-<td>Which parts can’t you agree to, and why?<br><em>MinIO Legal will
-follow up with you.</em></td>
-<td>Paragraph</td>
+<td>General Compliance</td>
+<td>Code of Conduct Exception</td>
+<td>Which parts can’t you agree to, and why? MinIO Legal will follow up
+with you.</td>
 <td>Yes</td>
 <td>6 is No</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>8</strong></td>
+<td>General Compliance</td>
 <td>Sanctions</td>
 <td>Is your company, or any of its owners, officers or parent companies,
 on a US sanctions list (such as the OFAC SDN list)? Or does your company
-do business in or with a country, person or company under US
-sanctions?<br><em>For example: Cuba, Iran or North Korea.</em></td>
-<td>Boolean</td>
+do business in or with a country, person or company under US sanctions?
+For example: Iran or North Korea.</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>9</strong></td>
-<td>Sanctions Details</td>
-<td>Please explain your Yes answer:<br>• If your company, an owner or a
-parent company is on a sanctions list: who is on it, and which list<br>•
-If you do business in a sanctioned country, or with a sanctioned company
-or person: which country or who, and what the business is<br>• How you
-comply with US sanctions laws</td>
-<td>Paragraph</td>
+<td>General Compliance</td>
+<td>Sanction Specifics</td>
+<td>Provide an explanation for your answer:<br>• If your company, an
+owner or a parent company is on a sanctions list: who is on it, and
+which list<br>• If you do business in a sanctioned country, or with a
+sanctioned company or person: which country or who, and what the
+business is<br>• How you comply with US sanctions laws</td>
 <td>Yes</td>
 <td>8 is Yes</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>10</strong></td>
+<td>General Compliance</td>
 <td>Conflict of Interest</td>
 <td>Is any MinIO employee, or a member of their family, an owner,
-officer or employee of your company?<br><em>Family includes a spouse or
-partner, parent, child or sibling.</em></td>
-<td>Boolean</td>
+officer or employee of your company? Family includes a spouse or
+partner, parent, child or sibling.</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>11</strong></td>
-<td>Conflict of Interest Details</td>
-<td>Please explain your Yes answer:<br>• The MinIO employee’s name and
-job title<br>• Their role at your company, or their family member’s role
-(for example: owner, director or employee)<br>• If it is a family
-member, how they are related to the MinIO employee (for example: spouse
-or sibling)</td>
-<td>Paragraph</td>
+<td>General Compliance</td>
+<td>Conflict of Interest Specifics</td>
+<td>Provide an explanation for your answer:<br>• The MinIO employee’s
+name<br>• Their role at your company, or their family member’s role (for
+example: owner, director or employee)<br>• If it is a family member, how
+they are related to the MinIO employee (for example: spouse or
+sibling)</td>
 <td>Yes</td>
 <td>10 is Yes</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>12</strong></td>
-<td>On-Site Work</td>
-<td>Will your team work on site at a MinIO office or event?</td>
-<td>Boolean</td>
+<td>Insurance</td>
+<td>Work Type</td>
+<td>Which of these apply to your work for MinIO? Choose all that
+apply.</td>
+<td><strong>No</strong> (review note 2)</td>
+<td>Always. [Options not visible in the preview]</td>
+</tr>
+<tr class="odd">
+<td><strong>13</strong></td>
+<td>Insurance</td>
+<td>Certificate of Insurance</td>
+<td>Upload a current certificate of insurance showing your
+coverage.<br>• On-site work: general liability and workers’
+compensation<br>• Professional services: professional liability (errors
+and omissions)</td>
+<td>Yes</td>
+<td><strong>Always</strong> (no condition in the preview; review note
+1)</td>
+</tr>
+<tr class="even">
+<td><strong>14</strong></td>
+<td>Completed By</td>
+<td>Confirmation</td>
+<td>I confirm the answers and information provided on this form are
+accurate and complete.</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
-<tr class="even">
-<td><strong>13</strong></td>
-<td>Certificate of Insurance</td>
-<td>Upload a current certificate of insurance showing your general
-liability coverage.</td>
-<td>File upload</td>
-<td>Yes</td>
-<td>12 is Yes</td>
-</tr>
-<tr class="odd">
-<td><strong>14</strong></td>
-<td>Data and System Access</td>
-<td>Will you see, store or connect to any MinIO or customer data or
-systems?<br><em>For example: customer or employee information, internal
-documents, source code, or a login to a MinIO system.</em><br><em>If you
-don’t know or are unsure, choose “Not sure”.</em></td>
-<td>Single select: Yes; No; Not sure</td>
-<td>Yes</td>
-<td>Always. Yes or Not sure: a Split paths step after this form sends
-Form 2 if it has not been sent [TBC: test; Ramp’s docs say Split paths
-can use answers from custom forms earlier in the workflow]</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="section-4.-confirm" class="level3">
-<h3>Section 4. Confirm</h3>
-<p>Shown to every vendor. Ramp records the submission date, so there is
-no date question.</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Title</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Type and options</strong></th>
-<th><strong>Required</strong></th>
-<th><strong>Shown when</strong></th>
-</tr>
-</thead>
-<tbody>
 <tr class="odd">
 <td><strong>15</strong></td>
+<td>Completed By</td>
 <td>Submitted By</td>
-<td>Your full name and job title.</td>
-<td>Text</td>
-<td>Yes</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>16</strong></td>
-<td>Confirmation</td>
-<td>I confirm the information in this form is accurate and
-complete.</td>
-<td>Single select, one option: Yes, I confirm</td>
+<td>Provide your full name and job title</td>
 <td>Yes</td>
 <td>Always</td>
 </tr>
 </tbody>
 </table>
-</section>
-</section>
-<section id="form-1.-open-items" class="level2">
-<h2>Form 1. Open items</h2>
-<p>Decisions still to make:</p>
+<p>Decisions made while building, compared with the proposal: Business
+Address kept (proposal: cut, as the tax form gives an address); Data and
+System Access cut, as the purchase request already asks it; Confirmation
+without “I am authorized to submit this form on behalf of my company”;
+Conflict of Interest Specifics asks for the employee’s name, not job
+title; Bank Verification Letter no longer mentions a voided check or
+SWIFT and IBAN.</p>
+<section id="review-notes-2026-12-18" class="level3">
+<h3>Review notes, 2026-12-18</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1033,120 +869,118 @@ complete.</td>
 <thead>
 <tr class="header">
 <th><strong>#</strong></th>
-<th><strong>Decision</strong></th>
-<th><strong>Recommendation</strong></th>
+<th><strong>Note</strong></th>
+<th><strong>Suggested fix</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>1</strong></td>
-<td>Which payment methods does the Payment details step offer? The step
-has ACH, domestic wire, international wire and check, each can be turned
-off, and “Ask vendor to confirm they own this account” can be required
-(Anthony’s screen, 2026-12-18)</td>
-<td><strong>ACH and wires only, no check, with ownership confirmation
-required.</strong> AFP fraud guidance says to stop using checks. AP
-decision</td>
+<td><strong>Certificate of Insurance is required for every
+vendor.</strong> It has no condition, so a vendor with no on-site or
+professional work cannot submit without uploading insurance</td>
+<td>Add “Ask if Work Type is On-site work or Professional services”</td>
 </tr>
 <tr class="even">
 <td><strong>2</strong></td>
-<td>Instructions: the bullet “Your bank details”</td>
-<td>Change to “Your bank details, and a bank letter or voided check” so
-vendors have question 5 ready. Anthony’s wording, so his call</td>
+<td><strong>Work Type is not required,</strong> and its options are not
+visible in the preview. With fix 1, a vendor who skips it never sees the
+insurance question</td>
+<td>Make it required; check the options include “Neither”</td>
 </tr>
 <tr class="odd">
 <td><strong>3</strong></td>
-<td>Sanctions question examples (question 8)</td>
-<td>Legal or Compliance to confirm which countries to name; US sanctions
-programs change</td>
-</tr>
-</tbody>
-</table>
-<p>Answers from Ramp’s in-app AI assistant, 2026-12-18. These came from
-Ramp’s AI assistant, not Ramp staff, and it gave at least one wrong
-answer, so each is marked with how far it can be trusted:</p>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Question</strong></th>
-<th><strong>Assistant’s answer</strong></th>
-<th><strong>Status</strong></th>
-<th><strong>Effect</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Can MinIO limit payment methods and require bank ownership
-confirmation?</td>
-<td>Yes</td>
-<td><strong>Confirmed</strong> on Anthony’s screen</td>
-<td>Decision 1</td>
+<td><strong>Instructions no longer match the form:</strong> the
+insurance bullet says on-site only; the bank letter is required but not
+in the “have these ready” list; the line “MinIO will never ask you to
+change your bank details by email. If you get a request like that,
+contact us before acting on it.” was dropped; “get you setup” should be
+“get you set up”</td>
+<td>Insurance bullet: “Your certificate of insurance, if you will work
+on site or provide professional services”. Bank bullet: “Your bank
+details, and a letter from your bank”. Put the bank email line back
+unless dropped on purpose</td>
 </tr>
 <tr class="even">
-<td>Can AP see full bank account numbers?</td>
-<td>No, only the last four digits, for every role</td>
-<td><strong>Very likely true</strong>: Ramp’s API also returns only the
-last four digits</td>
-<td>Question 5 (bank letter)</td>
+<td><strong>4</strong></td>
+<td>Optional: Confirmation does not say the person is authorized to
+answer for the company</td>
+<td>Add “I am authorized to submit this form on behalf of my
+company”</td>
 </tr>
 <tr class="odd">
-<td>Is there a Business verification (sanctions) option in the Request
-vendor information step?</td>
-<td>First yes, then no</td>
-<td><strong>Wrong</strong>: not on Anthony’s screen. Ramp’s help article
-on procurement workflows lists it, so the article is out of date or the
-feature is not on MinIO’s account</td>
-<td>Sanctions checked by the vendor’s answer plus AP’s OFAC search
-(Section 3)</td>
-</tr>
-<tr class="even">
-<td>Does Ramp screen payees for sanctions at payment time?</td>
-<td>Yes, always</td>
-<td><strong>Unconfirmed</strong></td>
-<td>Not relied on</td>
-</tr>
-<tr class="odd">
-<td>Can vendor form answers update vendor fields (contact, phone,
-address, DBA)?</td>
-<td>Yes, for questions that support mapping</td>
-<td><strong>Unconfirmed</strong>: look for a mapping option when editing
-a question in the vendor form builder</td>
-<td>Questions 1, 3 and 4 marked TBC</td>
-</tr>
-<tr class="even">
-<td>Does the Contact question require first and last name?</td>
-<td>Yes, and email</td>
-<td><strong>Unconfirmed</strong>: visible when adding a Contact
-question</td>
-<td>Question 4</td>
-</tr>
-<tr class="odd">
-<td>Does “Individual/sole proprietor” on the tax form set Vendor
-Type?</td>
-<td>Classification is recorded; Company or Individual in NetSuite
-depends on sync settings</td>
-<td><strong>Unconfirmed</strong></td>
-<td>No question either way: AP checks Vendor Type for individuals before
-the first NetSuite sync</td>
-</tr>
-<tr class="even">
-<td>Can the workflow branch on a vendor form answer?</td>
-<td>Yes</td>
-<td><strong>Partly supported</strong>: Ramp’s docs say Split paths can
-use answers from custom forms earlier in the workflow</td>
-<td>Question 14 sends Form 2 [TBC: test]</td>
+<td><strong>5</strong></td>
+<td>Optional: the title “Become a MinIO Authorized Vendor” could be read
+as a partner or certification program</td>
+<td>“MinIO Vendor Onboarding”</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="form-1.-changes-from-the-first-draft" class="level2">
-<h2>Form 1. Changes from the first draft</h2>
+<section id="open-items" class="level3">
+<h3>Open items</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Item</strong></th>
+<th><strong>Owner</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Payment methods in the Payment details step: recommended ACH and
+wires only, no check, with “Ask vendor to confirm they own this account”
+required</td>
+<td>AP</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Sanctions country examples in question 8</td>
+<td>Legal or Compliance</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Insurance types and minimum amounts, and who reviews certificates
+and tracks expiry</td>
+<td>Legal; AP</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Whether questions 1, 3 and 4 can be mapped to vendor fields
+(address, DBA, primary contact) in the form builder; otherwise AP copies
+them</td>
+<td>Anthony</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>AP process: search each new vendor’s legal name on Treasury’s OFAC
+Sanctions List Search (https://sanctionssearch.ofac.treas.gov/) and note
+the result; set Vendor Type for individuals before the first NetSuite
+sync; copy bank details from the bank letter into NetSuite</td>
+<td>AP</td>
+</tr>
+<tr class="even">
+<td><strong>6</strong></td>
+<td>Workflow phase: who reviews Code of Conduct No, sanctions Yes and
+conflict of interest Yes answers; move the AI screening agent after the
+Request vendor information step; vendor approvals</td>
+<td>Workflow phase</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="form-1.-history-first-draft-to-proposal" class="level2">
+<h2>Form 1. History: first draft to proposal</h2>
+<p>For the record. Numbers in the “Now” column refer to the 2026-12-18
+proposal, before Anthony built the form; the form as built is above.</p>
 <p>The 2026-12-12 draft had 24 questions; the current proposal has 16 at
 most. Every draft question and where it went:</p>
 <table>
