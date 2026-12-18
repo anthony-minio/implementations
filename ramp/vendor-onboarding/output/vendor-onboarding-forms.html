@@ -604,6 +604,15 @@ purchase request program.</li>
 </section>
 <section id="form-1.-vendor-onboarding" class="level2">
 <h2>Form 1. Vendor onboarding</h2>
+<p>Proposed question flow, 2026-12-18, in the format of the combined
+purchase request program: a short title, a description in plain language
+with an example where it helps, the question type and options, whether
+it is required, and when it is shown. Waiting for Anthony’s review. What
+changed from the 2026-12-12 draft, and why, is under <strong>Form 1.
+Changes from the first draft</strong> below.</p>
+<p>Every vendor sees 14 questions; follow-ups add up to 5 more (19 at
+most). Tax and bank details are collected by Ramp’s own steps, not by
+this form.</p>
 <p><strong>Vendor instructions (decided by Anthony,
 2026-12-18):</strong></p>
 <blockquote>
@@ -623,13 +632,313 @@ https://www.min.io/legal/supplier-code-of-conduct</p>
 get a request like that, contact us before acting on it.</p>
 <p>Questions? Please reach out to accountspayable@min.io</p>
 </blockquote>
-<section id="section-1.-about-you" class="level3">
-<h3>Section 1. About you</h3>
-<p>Reviewed 2026-12-18. Recommendations are waiting for Anthony’s
-decision. They follow the downstream rule: Ramp’s native <strong>Tax
-details</strong> step already collects the legal name, tax
-classification and tax address as structured fields, so the custom form
-should not ask for them again.</p>
+<section id="section-1.-about-your-business" class="level3">
+<h3>Section 1. About your business</h3>
+<p>Shown to every vendor. Legal name, tax classification and tax address
+come from Ramp’s Tax details step, not this form.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Title</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Type and options</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Trading Name</td>
+<td>If your business uses a different name than its legal name (on
+invoices, your website or bank statements), enter it here.<br><em>For
+example: “Acme Labs” for Acme Laboratories Inc.</em><br><em>Leave blank
+if it is the same as your legal name.</em></td>
+<td>Text</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Business Address</td>
+<td>Your main business address, including country.</td>
+<td>Address</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Separate Remit-To Address</td>
+<td>Should payments by check go to a different address than your
+business address?</td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>Always [TBC: cut 3 and 4 if Ramp’s Payment details step asks for a
+check mailing address]</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Remit-To Address</td>
+<td>The address where we should send payments by check.</td>
+<td>Address</td>
+<td>Yes</td>
+<td>3 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Website</td>
+<td>Your company website.<br><em>For example:
+https://www.example.com</em></td>
+<td>Link</td>
+<td>No</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-2.-contacts" class="level3">
+<h3>Section 2. Contacts</h3>
+<p>Shown to every vendor. Contact email and phone sync to the NetSuite
+vendor record [TBC: whether a vendor form answer writes to the vendor
+record, and whether vendor forms offer Ramp’s Contact question type,
+which would replace 6 to 8].</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Title</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Type and options</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td>Primary Contact</td>
+<td>Name and job title of the person MinIO should contact about this
+relationship.<br><em>For example: “Jane Smith, Account
+Manager”</em></td>
+<td>Text</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>7</strong></td>
+<td>Primary Contact Email</td>
+<td>Email address for your primary contact.</td>
+<td>Email</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td>Primary Contact Phone</td>
+<td>Phone number for your primary contact, including country
+code.<br><em>For example: +1 415 555 0100</em></td>
+<td>Text (not Number, which drops the + and leading zeros)</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>9</strong></td>
+<td>Separate Billing Contact</td>
+<td>Should invoices, remittance advice and payment questions go to a
+different person or inbox?</td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="odd">
+<td><strong>10</strong></td>
+<td>Billing Contact Email</td>
+<td>Email address for invoices and payment questions.<br><em>A shared
+inbox is best, for example ar@example.com.</em></td>
+<td>Email</td>
+<td>Yes</td>
+<td>9 is Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tax-and-payment-details-ramps-own-steps" class="level3">
+<h3>Tax and payment details: Ramp’s own steps</h3>
+<p>Not questions in the custom form. The vendor onboarding step in the
+approval workflow also requests <strong>Tax details</strong> (W-9, or
+W-8 outside the US; Ramp reads the W-9 into structured fields: legal
+name, tax ID, tax classification and tax address, used for 1099s and
+synced to NetSuite) and <strong>Payment details</strong> (ACH,
+international wire or check, with bank account confirmation turned on).
+These replace the W-9 or W-8 Tax Form and the Bank Verification Letter
+or Voided Check forms.</p>
+</section>
+<section id="section-3.-compliance" class="level3">
+<h3>Section 3. Compliance</h3>
+<p>Shown to every vendor. Code of Conduct and sanctions apply whatever
+the vendor’s risk level.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Title</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Type and options</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>11</strong></td>
+<td>Supplier Code of Conduct</td>
+<td>Do you agree to follow MinIO’s Supplier Code of
+Conduct?<br>https://www.min.io/legal/supplier-code-of-conduct</td>
+<td>Single select: Yes, I agree; No, I do not agree</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>12</strong></td>
+<td>Code of Conduct Exceptions</td>
+<td>Which parts can’t you agree to, and why?<br><em>MinIO Legal will
+follow up with you.</em></td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>11 is No</td>
+</tr>
+<tr class="odd">
+<td><strong>13</strong></td>
+<td>Sanctions</td>
+<td>Does your company, or its parent or subsidiaries, do business with
+any country, person or company under US sanctions?<br><em>For example:
+Cuba, Iran, North Korea, Syria or Russia.</em></td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>14</strong></td>
+<td>Sanctions Details</td>
+<td>Which countries or parties, what business, and how do you comply
+with sanctions laws?</td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>13 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>15</strong></td>
+<td>On-Site Work</td>
+<td>Will your team work on site at a MinIO office or event?</td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>16</strong></td>
+<td>Certificate of Insurance</td>
+<td>Upload a current certificate of insurance showing your general
+liability coverage.</td>
+<td>File upload</td>
+<td>Yes</td>
+<td>15 is Yes</td>
+</tr>
+<tr class="odd">
+<td><strong>17</strong></td>
+<td>Data and System Access</td>
+<td>Will you see, store or connect to any MinIO or customer data or
+systems?<br><em>For example: customer or employee information, internal
+documents, source code, or a login to a MinIO system.</em><br><em>If you
+don’t know or are unsure, choose “Not sure”.</em></td>
+<td>Single select: Yes; No; Not sure</td>
+<td>Yes</td>
+<td>Always. Yes or Not sure means MinIO sends the supplemental form if
+it has not been sent [TBC: whether the workflow can branch on a vendor
+form answer]</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-4.-confirm" class="level3">
+<h3>Section 4. Confirm</h3>
+<p>Shown to every vendor. Ramp records the submission date, so no date
+question.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>#</strong></th>
+<th><strong>Title</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Type and options</strong></th>
+<th><strong>Required</strong></th>
+<th><strong>Shown when</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>18</strong></td>
+<td>Submitted By</td>
+<td>Your full name and job title.</td>
+<td>Text</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+<tr class="even">
+<td><strong>19</strong></td>
+<td>Confirmation</td>
+<td>I confirm the information in this form is accurate and
+complete.</td>
+<td>Single select, one option: Yes, I confirm</td>
+<td>Yes</td>
+<td>Always</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="form-1.-changes-from-the-first-draft" class="level2">
+<h2>Form 1. Changes from the first draft</h2>
+<p>The 2026-12-12 draft had 24 questions. The proposed flow above has 19
+at most, and 14 that every vendor sees.</p>
+<section id="section-1.-about-you-cut-in-favour-of-ramps-tax-details-step" class="level3">
+<h3>Section 1. About you: cut in favour of Ramp’s Tax details step</h3>
+<p>Ramp’s native <strong>Tax details</strong> step already collects the
+legal name, tax classification and tax address as structured fields, so
+the custom form does not ask for them again (downstream rule). Cut
+questions are kept here for the record.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -747,169 +1056,86 @@ shown to everyone</td>
 sees (1.4, 1.7, 1.10), plus 1.9 when the remit-to address is
 different.</p>
 </section>
-<section id="section-2.-contacts" class="level3">
-<h3>Section 2. Contacts</h3>
+<section id="sections-2-to-4" class="level3">
+<h3>Sections 2 to 4</h3>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Question</strong></th>
-<th><strong>Type</strong></th>
-<th><strong>Shown when</strong></th>
+<th><strong>Draft</strong></th>
+<th><strong>Proposed</strong></th>
+<th><strong>Change and why</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>2.1</strong></td>
-<td>Main contact: name and title</td>
-<td>Text</td>
-<td>Always</td>
+<td><strong>2.1</strong> Main contact: name and title</td>
+<td><strong>6</strong> Primary Contact</td>
+<td>Same question, titled as in the purchase request</td>
 </tr>
 <tr class="even">
-<td><strong>2.2</strong></td>
-<td>Main contact: email</td>
-<td>Email</td>
-<td>Always</td>
+<td><strong>2.2</strong> Main contact: email</td>
+<td><strong>7</strong> Primary Contact Email</td>
+<td>No change</td>
 </tr>
 <tr class="odd">
-<td><strong>2.3</strong></td>
-<td>Main contact: phone, with country code</td>
-<td>Text</td>
-<td>Always</td>
+<td><strong>2.3</strong> Main contact: phone</td>
+<td><strong>8</strong> Primary Contact Phone</td>
+<td>Kept as Text, not Number, so “+” and leading zeros are kept</td>
 </tr>
 <tr class="even">
-<td><strong>2.4</strong></td>
-<td>Should invoices and payment questions go to the same person?</td>
-<td>Yes / No</td>
-<td>Always</td>
+<td><strong>2.4</strong>, <strong>2.5</strong> Billing contact</td>
+<td><strong>9</strong>, <strong>10</strong> Separate Billing Contact,
+Billing Contact Email</td>
+<td>Reworded to “a different person or inbox”; the description suggests
+a shared inbox</td>
 </tr>
 <tr class="odd">
-<td><strong>2.5</strong></td>
-<td>Billing contact email</td>
-<td>Email</td>
-<td>2.4 is No</td>
+<td><strong>3.1</strong>, <strong>3.2</strong> Code of Conduct</td>
+<td><strong>11</strong>, <strong>12</strong> Supplier Code of Conduct,
+Code of Conduct Exceptions</td>
+<td>“Yes, I agree / No, I do not agree” instead of Yes / No: a clearer
+record of agreement. Follow-up tells the vendor Legal will follow
+up</td>
+</tr>
+<tr class="even">
+<td><strong>3.3</strong>, <strong>3.4</strong> Sanctions</td>
+<td><strong>13</strong>, <strong>14</strong> Sanctions, Sanctions
+Details</td>
+<td>Follow-up asks how the vendor complies, not just “please
+explain”</td>
+</tr>
+<tr class="odd">
+<td><strong>3.5</strong>, <strong>3.6</strong> On-site work,
+insurance</td>
+<td><strong>15</strong>, <strong>16</strong> On-Site Work, Certificate
+of Insurance</td>
+<td>No change</td>
+</tr>
+<tr class="even">
+<td><strong>3.7</strong> Data access</td>
+<td><strong>17</strong> Data and System Access</td>
+<td>Same wording as the purchase request’s Data Visibility and
+Processing question, so requester and vendor answer the same question
+and Security can compare them</td>
+</tr>
+<tr class="odd">
+<td><strong>4.1</strong> Your name and title</td>
+<td><strong>18</strong> Submitted By</td>
+<td>No change</td>
+</tr>
+<tr class="even">
+<td><strong>4.2</strong> Confirm (Yes / No)</td>
+<td><strong>19</strong> Confirmation</td>
+<td>One option, “Yes, I confirm”, so the form cannot be submitted with
+No</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="tax-and-payment-native-ramp-steps" class="level3">
-<h3>Tax and payment: native Ramp steps</h3>
-<p>Not questions in the custom form. The vendor onboarding step in the
-approval workflow also requests <strong>Tax details</strong> (W-9, or
-W-8 outside the US; Ramp parses the W-9 into structured fields) and
-<strong>Payment details</strong> (ACH, international wire or check; with
-bank account confirmation required). This replaces the W-9 or W-8 Tax
-Form and the Bank Verification Letter or Voided Check forms.</p>
-</section>
-<section id="section-3.-compliance" class="level3">
-<h3>Section 3. Compliance</h3>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Question</strong></th>
-<th><strong>Type</strong></th>
-<th><strong>Shown when</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>3.1</strong></td>
-<td>Do you agree to MinIO’s Supplier Code of Conduct (link)?</td>
-<td>Yes / No</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>3.2</strong></td>
-<td>Please explain why not</td>
-<td>Paragraph</td>
-<td>3.1 is No</td>
-</tr>
-<tr class="odd">
-<td><strong>3.3</strong></td>
-<td>Does your company, or its parent or subsidiaries, do business with
-any country, person or company under US sanctions (for example Cuba,
-Iran, North Korea, Syria, Russia)?</td>
-<td>Yes / No</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>3.4</strong></td>
-<td>Please explain</td>
-<td>Paragraph</td>
-<td>3.3 is Yes</td>
-</tr>
-<tr class="odd">
-<td><strong>3.5</strong></td>
-<td>Will your team work on site at a MinIO office or event?</td>
-<td>Yes / No</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>3.6</strong></td>
-<td>Upload your certificate of insurance (general liability)</td>
-<td>File upload</td>
-<td>3.5 is Yes</td>
-</tr>
-<tr class="odd">
-<td><strong>3.7</strong></td>
-<td>Will you have access to MinIO or customer data, or to MinIO
-systems?</td>
-<td>Yes / No / Not sure</td>
-<td>Always. A Yes or Not sure tells MinIO to send the supplemental form
-if it has not been sent [TBC: whether the workflow can send it
-automatically on this answer]</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="section-4.-confirm" class="level3">
-<h3>Section 4. Confirm</h3>
-<table>
-<colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Question</strong></th>
-<th><strong>Type</strong></th>
-<th><strong>Shown when</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>4.1</strong></td>
-<td>Your name and title</td>
-<td>Text</td>
-<td>Always</td>
-</tr>
-<tr class="even">
-<td><strong>4.2</strong></td>
-<td>I confirm the information in this form is accurate</td>
-<td>Yes / No</td>
-<td>Always</td>
-</tr>
-</tbody>
-</table>
-<p>A company with no on-site work and no data access answers 17
-questions; nobody sees all 24. Tax and payment details are collected by
-Ramp’s native steps.</p>
 </section>
 </section>
 <section id="form-2.-supplemental-security-and-risk" class="level2">

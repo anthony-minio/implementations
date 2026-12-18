@@ -22,6 +22,10 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 ## Form 1. Vendor onboarding
 
+Proposed question flow, 2026-12-18, in the format of the combined purchase request program: a short title, a description in plain language with an example where it helps, the question type and options, whether it is required, and when it is shown. Waiting for Anthony's review. What changed from the 2026-12-12 draft, and why, is under **Form 1. Changes from the first draft** below.
+
+Every vendor sees 14 questions; follow-ups add up to 5 more (19 at most). Tax and bank details are collected by Ramp's own steps, not by this form.
+
 **Vendor instructions (decided by Anthony, 2026-12-18):**
 
 > Welcome to MinIO's vendor onboarding. We look forward to partnering with you, and need to ask a few details and screening questions to get you setup for payment.
@@ -38,9 +42,64 @@ Vendor forms support the same logic as the purchase request program: sections, a
 >
 > Questions? Please reach out to accountspayable@min.io
 
-### Section 1. About you
+### Section 1. About your business
 
-Reviewed 2026-12-18. Recommendations are waiting for Anthony's decision. They follow the downstream rule: Ramp's native **Tax details** step already collects the legal name, tax classification and tax address as structured fields, so the custom form should not ask for them again.
+Shown to every vendor. Legal name, tax classification and tax address come from Ramp's Tax details step, not this form.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
+|---|---|---|---|---|---|
+| **1** | Trading Name | If your business uses a different name than its legal name (on invoices, your website or bank statements), enter it here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Acme Labs" for Acme Laboratories Inc.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Leave blank if it is the same as your legal name.* | Text | No | Always |
+| **2** | Business Address | Your main business address, including country. | Address | Yes | Always |
+| **3** | Separate Remit-To Address | Should payments by check go to a different address than your business address? | Boolean | Yes | Always [TBC: cut 3 and 4 if Ramp's Payment details step asks for a check mailing address] |
+| **4** | Remit-To Address | The address where we should send payments by check. | Address | Yes | 3 is Yes |
+| **5** | Website | Your company website.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: https://www.example.com* | Link | No | Always |
+
+### Section 2. Contacts
+
+Shown to every vendor. Contact email and phone sync to the NetSuite vendor record [TBC: whether a vendor form answer writes to the vendor record, and whether vendor forms offer Ramp's Contact question type, which would replace 6 to 8].
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
+|---|---|---|---|---|---|
+| **6** | Primary Contact | Name and job title of the person MinIO should contact about this relationship.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Jane Smith, Account Manager"* | Text | Yes | Always |
+| **7** | Primary Contact Email | Email address for your primary contact. | Email | Yes | Always |
+| **8** | Primary Contact Phone | Phone number for your primary contact, including country code.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: +1 415 555 0100* | Text (not Number, which drops the + and leading zeros) | Yes | Always |
+| **9** | Separate Billing Contact | Should invoices, remittance advice and payment questions go to a different person or inbox? | Boolean | Yes | Always |
+| **10** | Billing Contact Email | Email address for invoices and payment questions.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com.* | Email | Yes | 9 is Yes |
+
+### Tax and payment details: Ramp's own steps
+
+Not questions in the custom form. The vendor onboarding step in the approval workflow also requests **Tax details** (W-9, or W-8 outside the US; Ramp reads the W-9 into structured fields: legal name, tax ID, tax classification and tax address, used for 1099s and synced to NetSuite) and **Payment details** (ACH, international wire or check, with bank account confirmation turned on). These replace the W-9 or W-8 Tax Form and the Bank Verification Letter or Voided Check forms.
+
+### Section 3. Compliance
+
+Shown to every vendor. Code of Conduct and sanctions apply whatever the vendor's risk level.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
+|---|---|---|---|---|---|
+| **11** | Supplier Code of Conduct | Do you agree to follow MinIO's Supplier Code of Conduct?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}https://www.min.io/legal/supplier-code-of-conduct | Single select: Yes, I agree; No, I do not agree | Yes | Always |
+| **12** | Code of Conduct Exceptions | Which parts can't you agree to, and why?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*MinIO Legal will follow up with you.* | Paragraph | Yes | 11 is No |
+| **13** | Sanctions | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran, North Korea, Syria or Russia.* | Boolean | Yes | Always |
+| **14** | Sanctions Details | Which countries or parties, what business, and how do you comply with sanctions laws? | Paragraph | Yes | 13 is Yes |
+| **15** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
+| **16** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 15 is Yes |
+| **17** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure means MinIO sends the supplemental form if it has not been sent [TBC: whether the workflow can branch on a vendor form answer] |
+
+### Section 4. Confirm
+
+Shown to every vendor. Ramp records the submission date, so no date question.
+
+| **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
+|---|---|---|---|---|---|
+| **18** | Submitted By | Your full name and job title. | Text | Yes | Always |
+| **19** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
+
+## Form 1. Changes from the first draft
+
+The 2026-12-12 draft had 24 questions. The proposed flow above has 19 at most, and 14 that every vendor sees.
+
+### Section 1. About you: cut in favour of Ramp's Tax details step
+
+Ramp's native **Tax details** step already collects the legal name, tax classification and tax address as structured fields, so the custom form does not ask for them again (downstream rule). Cut questions are kept here for the record.
 
 | **#** | **Question** | **Type** | **Shown when** | **Recommendation** | **Why** |
 |---|---|---|---|---|---|
@@ -57,40 +116,20 @@ Reviewed 2026-12-18. Recommendations are waiting for Anthony's decision. They fo
 
 If accepted, Section 1 goes from 10 questions to 3 that every vendor sees (1.4, 1.7, 1.10), plus 1.9 when the remit-to address is different.
 
-### Section 2. Contacts
+### Sections 2 to 4
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **2.1** | Main contact: name and title | Text | Always |
-| **2.2** | Main contact: email | Email | Always |
-| **2.3** | Main contact: phone, with country code | Text | Always |
-| **2.4** | Should invoices and payment questions go to the same person? | Yes / No | Always |
-| **2.5** | Billing contact email | Email | 2.4 is No |
-
-### Tax and payment: native Ramp steps
-
-Not questions in the custom form. The vendor onboarding step in the approval workflow also requests **Tax details** (W-9, or W-8 outside the US; Ramp parses the W-9 into structured fields) and **Payment details** (ACH, international wire or check; with bank account confirmation required). This replaces the W-9 or W-8 Tax Form and the Bank Verification Letter or Voided Check forms.
-
-### Section 3. Compliance
-
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **3.1** | Do you agree to MinIO's Supplier Code of Conduct (link)? | Yes / No | Always |
-| **3.2** | Please explain why not | Paragraph | 3.1 is No |
-| **3.3** | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions (for example Cuba, Iran, North Korea, Syria, Russia)? | Yes / No | Always |
-| **3.4** | Please explain | Paragraph | 3.3 is Yes |
-| **3.5** | Will your team work on site at a MinIO office or event? | Yes / No | Always |
-| **3.6** | Upload your certificate of insurance (general liability) | File upload | 3.5 is Yes |
-| **3.7** | Will you have access to MinIO or customer data, or to MinIO systems? | Yes / No / Not sure | Always. A Yes or Not sure tells MinIO to send the supplemental form if it has not been sent [TBC: whether the workflow can send it automatically on this answer] |
-
-### Section 4. Confirm
-
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **4.1** | Your name and title | Text | Always |
-| **4.2** | I confirm the information in this form is accurate | Yes / No | Always |
-
-A company with no on-site work and no data access answers 17 questions; nobody sees all 24. Tax and payment details are collected by Ramp's native steps.
+| **Draft** | **Proposed** | **Change and why** |
+|---|---|---|
+| **2.1** Main contact: name and title | **6** Primary Contact | Same question, titled as in the purchase request |
+| **2.2** Main contact: email | **7** Primary Contact Email | No change |
+| **2.3** Main contact: phone | **8** Primary Contact Phone | Kept as Text, not Number, so "+" and leading zeros are kept |
+| **2.4**, **2.5** Billing contact | **9**, **10** Separate Billing Contact, Billing Contact Email | Reworded to "a different person or inbox"; the description suggests a shared inbox |
+| **3.1**, **3.2** Code of Conduct | **11**, **12** Supplier Code of Conduct, Code of Conduct Exceptions | "Yes, I agree / No, I do not agree" instead of Yes / No: a clearer record of agreement. Follow-up tells the vendor Legal will follow up |
+| **3.3**, **3.4** Sanctions | **13**, **14** Sanctions, Sanctions Details | Follow-up asks how the vendor complies, not just "please explain" |
+| **3.5**, **3.6** On-site work, insurance | **15**, **16** On-Site Work, Certificate of Insurance | No change |
+| **3.7** Data access | **17** Data and System Access | Same wording as the purchase request's Data Visibility and Processing question, so requester and vendor answer the same question and Security can compare them |
+| **4.1** Your name and title | **18** Submitted By | No change |
+| **4.2** Confirm (Yes / No) | **19** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
 
 ## Form 2. Supplemental: security and risk
 
