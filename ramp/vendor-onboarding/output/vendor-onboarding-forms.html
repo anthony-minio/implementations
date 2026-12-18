@@ -625,12 +625,19 @@ get a request like that, contact us before acting on it.</p>
 </blockquote>
 <section id="section-1.-about-you" class="level3">
 <h3>Section 1. About you</h3>
-<table>
+<p>Reviewed 2026-12-18. Recommendations are waiting for Anthony’s
+decision. They follow the downstream rule: Ramp’s native <strong>Tax
+details</strong> step already collects the legal name, tax
+classification and tax address as structured fields, so the custom form
+should not ask for them again.</p>
+<table style="width:100%;">
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -638,6 +645,8 @@ get a request like that, contact us before acting on it.</p>
 <th><strong>Question</strong></th>
 <th><strong>Type</strong></th>
 <th><strong>Shown when</strong></th>
+<th><strong>Recommendation</strong></th>
+<th><strong>Why</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -647,42 +656,62 @@ get a request like that, contact us before acting on it.</p>
 freelancer)?</td>
 <td>Single choice: Company; Individual</td>
 <td>Always</td>
+<td><strong>Cut</strong></td>
+<td>The W-9 or W-8 in the Tax details step records this as the tax
+classification, which is what 1099s use. Here it would only switch
+between two name questions</td>
 </tr>
 <tr class="even">
 <td><strong>1.2</strong></td>
 <td>Legal company name</td>
 <td>Text</td>
 <td>1.1 is Company</td>
+<td><strong>Cut</strong></td>
+<td>Tax details collects the legal name as it appears on the tax form,
+which is the copy AP and the IRS check use</td>
 </tr>
 <tr class="odd">
 <td><strong>1.3</strong></td>
 <td>Your full legal name</td>
 <td>Text</td>
 <td>1.1 is Individual</td>
+<td><strong>Cut</strong></td>
+<td>As 1.2</td>
 </tr>
 <tr class="even">
 <td><strong>1.4</strong></td>
 <td>Business or trading name, if different</td>
 <td>Text, optional</td>
 <td>Always</td>
+<td><strong>Keep</strong>, optional</td>
+<td>Invoices and bank statements often show the trading name, and the
+W-8 has no field for it</td>
 </tr>
 <tr class="odd">
 <td><strong>1.5</strong></td>
 <td>Where is your business based?</td>
 <td>Single choice: United States; Outside the United States</td>
 <td>Always</td>
+<td><strong>Cut</strong></td>
+<td>The Address question includes the country, and the Tax details step
+picks the right tax form itself</td>
 </tr>
 <tr class="even">
 <td><strong>1.6</strong></td>
 <td>Country</td>
 <td>Text [TBC: country list]</td>
 <td>1.5 is Outside the United States</td>
+<td><strong>Cut</strong></td>
+<td>As 1.5</td>
 </tr>
 <tr class="odd">
 <td><strong>1.7</strong></td>
 <td>Business address</td>
 <td>Address</td>
 <td>Always</td>
+<td><strong>Keep</strong>, Address type</td>
+<td>Address syncs to the NetSuite default address [TBC: whether a form
+answer writes to the vendor record]</td>
 </tr>
 <tr class="even">
 <td><strong>1.8</strong></td>
@@ -690,21 +719,33 @@ freelancer)?</td>
 address?</td>
 <td>Yes / No</td>
 <td>Always</td>
+<td><strong>Keep for now</strong></td>
+<td>Needed only for check payments. Cut 1.8 and 1.9 if the Payment
+details step asks for a check mailing address [TBC: screenshot of the
+step’s settings]</td>
 </tr>
 <tr class="odd">
 <td><strong>1.9</strong></td>
 <td>Remit-to address</td>
 <td>Address</td>
 <td>1.8 is No</td>
+<td><strong>Keep for now</strong></td>
+<td>As 1.8</td>
 </tr>
 <tr class="even">
 <td><strong>1.10</strong></td>
 <td>Website</td>
 <td>Link, optional</td>
 <td>1.1 is Company</td>
+<td><strong>Keep</strong>, optional, shown always</td>
+<td>Lets AP check the vendor is real before paying. With 1.1 cut, it is
+shown to everyone</td>
 </tr>
 </tbody>
 </table>
+<p>If accepted, Section 1 goes from 10 questions to 3 that every vendor
+sees (1.4, 1.7, 1.10), plus 1.9 when the remit-to address is
+different.</p>
 </section>
 <section id="section-2.-contacts" class="level3">
 <h3>Section 2. Contacts</h3>

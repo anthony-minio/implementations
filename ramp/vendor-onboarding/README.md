@@ -33,3 +33,4 @@ All six forms captured 2026-12-12. Working document built with the create-doc sk
 | 2026-12-15 | Links removed from the comparison table (Duplicate and follow-up numbers are plain text): pasted into Google Sheets they opened the Artifact instead of the row |
 | 2026-12-18 | Form 1 vendor instructions decided (Anthony's wording). Contact: accountspayable@min.io |
 | 2026-12-18 | Confirmed by Anthony: vendor forms support sections, question logic and different question types |
+| 2026-12-18 | Form 1 Section 1 reviewed: recommendations added to the doc (cut company/individual, legal name and country questions in favour of Ramp's Tax details step), waiting for Anthony's decision |

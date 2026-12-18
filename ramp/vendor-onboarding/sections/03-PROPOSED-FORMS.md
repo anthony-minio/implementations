@@ -40,18 +40,22 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 ### Section 1. About you
 
-| **#** | **Question** | **Type** | **Shown when** |
-|---|---|---|---|
-| **1.1** | Are you a company or an individual (sole proprietor or freelancer)? | Single choice: Company; Individual | Always |
-| **1.2** | Legal company name | Text | 1.1 is Company |
-| **1.3** | Your full legal name | Text | 1.1 is Individual |
-| **1.4** | Business or trading name, if different | Text, optional | Always |
-| **1.5** | Where is your business based? | Single choice: United States; Outside the United States | Always |
-| **1.6** | Country | Text [TBC: country list] | 1.5 is Outside the United States |
-| **1.7** | Business address | Address | Always |
-| **1.8** | Is your payment (remit-to) address the same as your business address? | Yes / No | Always |
-| **1.9** | Remit-to address | Address | 1.8 is No |
-| **1.10** | Website | Link, optional | 1.1 is Company |
+Reviewed 2026-12-18. Recommendations are waiting for Anthony's decision. They follow the downstream rule: Ramp's native **Tax details** step already collects the legal name, tax classification and tax address as structured fields, so the custom form should not ask for them again.
+
+| **#** | **Question** | **Type** | **Shown when** | **Recommendation** | **Why** |
+|---|---|---|---|---|---|
+| **1.1** | Are you a company or an individual (sole proprietor or freelancer)? | Single choice: Company; Individual | Always | **Cut** | The W-9 or W-8 in the Tax details step records this as the tax classification, which is what 1099s use. Here it would only switch between two name questions |
+| **1.2** | Legal company name | Text | 1.1 is Company | **Cut** | Tax details collects the legal name as it appears on the tax form, which is the copy AP and the IRS check use |
+| **1.3** | Your full legal name | Text | 1.1 is Individual | **Cut** | As 1.2 |
+| **1.4** | Business or trading name, if different | Text, optional | Always | **Keep**, optional | Invoices and bank statements often show the trading name, and the W-8 has no field for it |
+| **1.5** | Where is your business based? | Single choice: United States; Outside the United States | Always | **Cut** | The Address question includes the country, and the Tax details step picks the right tax form itself |
+| **1.6** | Country | Text [TBC: country list] | 1.5 is Outside the United States | **Cut** | As 1.5 |
+| **1.7** | Business address | Address | Always | **Keep**, Address type | Address syncs to the NetSuite default address [TBC: whether a form answer writes to the vendor record] |
+| **1.8** | Is your payment (remit-to) address the same as your business address? | Yes / No | Always | **Keep for now** | Needed only for check payments. Cut 1.8 and 1.9 if the Payment details step asks for a check mailing address [TBC: screenshot of the step's settings] |
+| **1.9** | Remit-to address | Address | 1.8 is No | **Keep for now** | As 1.8 |
+| **1.10** | Website | Link, optional | 1.1 is Company | **Keep**, optional, shown always | Lets AP check the vendor is real before paying. With 1.1 cut, it is shown to everyone |
+
+If accepted, Section 1 goes from 10 questions to 3 that every vendor sees (1.4, 1.7, 1.10), plus 1.9 when the remit-to address is different.
 
 ### Section 2. Contacts
 
