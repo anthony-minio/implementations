@@ -579,18 +579,16 @@ is Yes</td>
 <p>Ramp’s workflow <strong>Split paths</strong> can branch on request
 answers (single and multi select, Boolean, Number, Vendor, Department),
 so the supplemental form can be sent only on the higher-risk path.
-Ramp’s documentation does not say whether vendor forms support
-conditional questions and sections the way request forms do [TBC:
-confirm in the form builder; the current Supplier Code of Conduct form
-already uses “Ask if”].</p>
+Vendor forms themselves support sections, question logic and the same
+range of question types (confirmed by Anthony in the form builder,
+2026-12-18).</p>
 </section>
 <section id="design-principles" class="level2">
 <h2>Design principles</h2>
 <p>Vendor forms support the same logic as the purchase request program:
-sections, and questions shown only for certain answers [TBC: confirm
-which logic types vendor forms support; the current Supplier Code of
-Conduct form uses “Ask if”]. The current forms barely use it. The
-proposed forms do:</p>
+sections, and questions shown only for certain answers (confirmed by
+Anthony, 2026-12-18). The current forms barely use it. The proposed
+forms do:</p>
 <ul>
 <li><strong>Ask the branching question first, then only what
 applies.</strong> A US company never sees W-8 instructions; a vendor

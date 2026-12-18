@@ -9,11 +9,11 @@ Draft for review, 2026-12-12. Two forms replace the six. Plain language, short d
 | **Vendor onboarding** | Every new vendor, in the vendor onboarding step of the purchase request approval workflow, together with Ramp's native Tax details and Payment details requests. Turn on **Require completion** so approval waits for the vendor [TBC: before or after the request is approved] |
 | **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes |
 
-Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. Ramp's documentation does not say whether vendor forms support conditional questions and sections the way request forms do [TBC: confirm in the form builder; the current Supplier Code of Conduct form already uses "Ask if"].
+Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
 
 ## Design principles
 
-Vendor forms support the same logic as the purchase request program: sections, and questions shown only for certain answers [TBC: confirm which logic types vendor forms support; the current Supplier Code of Conduct form uses "Ask if"]. The current forms barely use it. The proposed forms do:
+Vendor forms support the same logic as the purchase request program: sections, and questions shown only for certain answers (confirmed by Anthony, 2026-12-18). The current forms barely use it. The proposed forms do:
 
 - **Ask the branching question first, then only what applies.** A US company never sees W-8 instructions; a vendor with a SOC 2 report never sees the detailed security questions the report already answers.
 - **One question per fact, with the right type.** Email as Email, phone as Text, documents as File upload.
