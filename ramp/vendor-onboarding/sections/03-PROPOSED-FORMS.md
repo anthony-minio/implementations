@@ -9,8 +9,7 @@ One email from Ramp with one secure link, sent by the **Request vendor informati
 | **Part** | **What it is** | **Who** |
 |---|---|---|
 | **Tax details** | Ramp's own step, not a form. The vendor uploads a W-9 (US) or W-8 (outside the US), or types the details. Ramp reads the W-9 into structured fields (tax classification, legal name, tax ID, tax address), which feed 1099s; the tax ID syncs to NetSuite. Replaces the W-9 or W-8 Tax Form | Every new vendor |
-| **Payment details** | Ramp's own step, not a form. The vendor gives one of the payment methods MinIO allows (recommended: ACH and international wire only, no check), with bank account confirmation on. Ramp shows AP only the last four digits of the account, so Form 1 also asks for a bank letter for NetSuite. Replaces the Bank Verification Letter or Voided Check form | Every new vendor |
-| **Business verification** | Ramp's own screening, nothing for the vendor to fill in. Checks sanctions lists (OFAC and others), politically exposed persons, adverse media and state business registration (Ramp CSM, 2026-12-18). Turn it on in the step | Every new vendor |
+| **Payment details** | Ramp's own step, not a form. The vendor gives one of the payment methods MinIO allows: ACH, domestic wire, international wire or check, each of which can be turned off (recommended: no check), with "Ask vendor to confirm they own this account" required. Ramp shows only the last four digits of the account, so Form 1 also asks for a bank letter for NetSuite. Replaces the Bank Verification Letter or Voided Check form | Every new vendor |
 | **Form 1. Vendor onboarding** | Custom form: business details, billing contact and bank letter, compliance, confirmation | Every new vendor |
 | **Form 2. Supplemental: security and risk** | Custom form: data, security and business risk | Higher-risk vendors only (see below) |
 
@@ -19,9 +18,9 @@ One email from Ramp with one secure link, sent by the **Request vendor informati
 | **Form** | **Sent when** |
 |---|---|
 | **Vendor onboarding** | Every new vendor, in the vendor onboarding step of the purchase request approval workflow, together with Ramp's native Tax details and Payment details requests. Turn on **Require completion** so approval waits for the vendor [TBC: before or after the request is approved] |
-| **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes **or** the vendor answers Yes or Not sure to Form 1 question 12 (Data and System Access) |
+| **Supplemental: security and risk** | New vendor, and the request's Expense Category is in the Technology group (Cloud infrastructure, Data center & colocation, IT equipment & hardware, Software subscriptions, Usage-based software) **or** the request's Data Visibility and Processing answer is Yes **or** the vendor answers Yes or Not sure to Form 1 question 14 (Data and System Access) |
 
-Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. A Split paths step after the vendor's Form 1 can also branch on the vendor's own answers (confirmed by Ramp's CSM, 2026-12-18). Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
+Ramp's workflow **Split paths** can branch on request answers (single and multi select, Boolean, Number, Vendor, Department), so the supplemental form can be sent only on the higher-risk path. A Split paths step after the vendor's Form 1 can also branch on the vendor's own answers: Ramp's docs say Split paths can use answers from custom forms earlier in the workflow [TBC: test]. Vendor forms themselves support sections, question logic and the same range of question types (confirmed by Anthony in the form builder, 2026-12-18).
 
 ## Design principles
 
@@ -34,9 +33,9 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 ## Form 1. Vendor onboarding
 
-**Current proposal, 2026-12-18.** Waiting for Anthony's review. In the format of the combined purchase request program: a short title, a plain-language description with an example where it helps, the question type and options, whether it is required, and when it is shown. "Map to" means the question is set to update that field on the vendor record when the form is approved (Ramp supports this for contact, phone, address and DBA).
+**Current proposal, 2026-12-18.** Waiting for Anthony's review. In the format of the combined purchase request program: a short title, a plain-language description with an example where it helps, the question type and options, whether it is required, and when it is shown. "Map to" means the question is set to update that field on the vendor record when the form is approved [TBC: Ramp's AI assistant says contact, phone, address and DBA can be mapped; confirm the option in the vendor form builder].
 
-Every vendor answers 11 questions; follow-ups add up to 3 more (14 at most). Tax and bank details are entered in Ramp's own Tax details and Payment details steps (see **What the vendor receives** above); question 5 adds the bank letter AP needs for NetSuite. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
+Every vendor answers 12 questions; follow-ups add up to 4 more (16 at most). Tax and bank details are entered in Ramp's own Tax details and Payment details steps (see **What the vendor receives** above); question 5 adds the bank letter AP needs for NetSuite. What changed from the 2026-12-12 draft is under **Form 1. Changes from the first draft**; what is still open is under **Form 1. Open items**.
 
 **Vendor instructions (decided by Anthony, 2026-12-18):**
 
@@ -60,34 +59,42 @@ Shown to every vendor.
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **1** | Business Address | Your main business address, including country. | Address. Map to the vendor's address | Yes | Always |
+| **1** | Business Address | Your main business address, including country. | Address. Map to the vendor's address [TBC: mapping option in the form builder] | Yes | Always |
 | **2** | Website | Your company website.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: https://www.example.com* | Link | No | Always |
-| **3** | DBA / Trading Name | If you do business under a name other than your legal name (a DBA or trading name), enter it here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Acme Labs" for Acme Laboratories Inc., or "Smith Design" for Jane Smith.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Leave blank if you only use your legal name.* | Text. Map to the vendor's DBA name | No | Always |
+| **3** | DBA / Trading Name | If you do business under a name other than your legal name (a DBA or trading name), enter it here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: "Acme Labs" for Acme Laboratories Inc., or "Smith Design" for Jane Smith.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Leave blank if you only use your legal name.* | Text. Map to the vendor's DBA name [TBC: mapping option in the form builder] | No | Always |
 
 ### Section 2. Billing and payment
 
 Shown to every vendor. One billing contact instead of a primary contact plus an optional billing contact: the form exists to get the vendor paid, and Ramp sends payment notices and later requests for tax or bank details to the vendor's contact email, so that should be the billing (AR) team. MinIO already has the relationship contact from the purchase request (Vendor Details). Titled "Billing Contact", not "AR Contact", so freelancers and small vendors understand it.
 
-The bank letter is needed because Ramp shows AP only the last four digits of a vendor's account, and bank details do not sync to NetSuite. Ramp's CSM advised AP to copy the full account and routing numbers into NetSuite from the vendor's bank verification letter, for emergency payments through JPMorgan.
+The bank letter is needed because Ramp shows only the last four digits of a vendor's bank account (Ramp's API returns only the last four digits; Ramp's AI assistant says the app masks them for every role), and bank details do not sync to NetSuite. AP copies the full account and routing numbers from the letter into NetSuite, for emergency payments through JPMorgan.
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **4** | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com. For a shared inbox, put the team name in the name fields, for example "Billing Team".* | Contact (first name, last name and email required; phone). Map to the vendor's primary contact | Yes | Always |
+| **4** | Billing Contact | The person or team who sends your invoices and receives payments, often called accounts receivable (AR). We'll send payment notices here.`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*A shared inbox is best, for example ar@example.com. For a shared inbox, put the team name in the name fields, for example "Billing Team".* | Contact (first name, last name, phone, email). Map to the vendor's primary contact [TBC: mapping option, and whether the name fields are required] | Yes | Always |
 | **5** | Bank Verification Letter | Upload a letter from your bank, or a voided check, showing the account name, account number and routing number (or SWIFT and IBAN outside the US).`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*It must match the bank details you enter in the payment step.* | File upload | Yes | Always |
 
 ### Section 3. Compliance
 
-Shown to every vendor. The Code of Conduct applies whatever the vendor's risk level.
+Shown to every vendor. The Code of Conduct, sanctions and conflict-of-interest questions apply whatever the vendor's risk level. Decided by Anthony, 2026-12-18: keep the sanctions questions and add the conflict-of-interest questions. The vendor's answers are its own statement on record, asked the same way every time; they are checked as follows:
+
+| **Check** | **What it gives** | **Reliable?** |
+|---|---|---|
+| **Form 1 answers** (8 to 11) | The vendor's own statement, on record | Yes: same question, recorded answer |
+| **AP search of the legal name** on Treasury's OFAC Sanctions List Search (https://sanctionssearch.ofac.treas.gov/), result noted on the vendor | Official sanctions list match | Yes. Free, about a minute per new vendor |
+| **MinIO's AI agent** "Vendor Sanctions & Legitimacy Screening" in the workflow | Background research: web, registries, news, breach history, with a risk rating for approvers | No: AI research, results can vary. In the current workflow it runs before the vendor answers, so it cannot check them [TBC: move it after the Request vendor information step in the workflow phase] |
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
 | **6** | Supplier Code of Conduct | Do you agree to follow MinIO's Supplier Code of Conduct?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}https://www.min.io/legal/supplier-code-of-conduct | Single select: Yes, I agree; No, I do not agree | Yes | Always |
 | **7** | Code of Conduct Exceptions | Which parts can't you agree to, and why?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*MinIO Legal will follow up with you.* | Paragraph | Yes | 6 is No |
-| **8** | Sanctions | Does your company, or its parent or subsidiaries, do business with any country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran, North Korea, Syria or Russia.* | Boolean | Yes | Always. [Decision: cut 8 and 9 now that Ramp's Business verification screens sanctions lists; see Open items] |
-| **9** | Sanctions Details | Which countries or parties, what business, and how do you comply with sanctions laws? | Paragraph | Yes | 8 is Yes |
-| **10** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
-| **11** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 10 is Yes |
-| **12** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure: a Split paths step after this form sends Form 2 if it has not been sent (confirmed by Ramp) |
+| **8** | Sanctions | Is your company, or any of its owners, officers or parent companies, on a US sanctions list (such as the OFAC SDN list)? Or does your company do business in or with a country, person or company under US sanctions?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: Cuba, Iran or North Korea.* | Boolean | Yes | Always |
+| **9** | Sanctions Details | Which lists, countries or parties, what business, and how do you comply with sanctions laws? | Paragraph | Yes | 8 is Yes |
+| **10** | Conflict of Interest | Is any MinIO employee, or a member of their family, an owner, officer or employee of your company?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*Family includes a spouse or partner, parent, child or sibling.* | Boolean | Yes | Always |
+| **11** | Conflict of Interest Details | Who at MinIO, and what is their connection to your company? | Paragraph | Yes | 10 is Yes |
+| **12** | On-Site Work | Will your team work on site at a MinIO office or event? | Boolean | Yes | Always |
+| **13** | Certificate of Insurance | Upload a current certificate of insurance showing your general liability coverage. | File upload | Yes | 12 is Yes |
+| **14** | Data and System Access | Will you see, store or connect to any MinIO or customer data or systems?`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*For example: customer or employee information, internal documents, source code, or a login to a MinIO system.*`<br>`{=html}`<w:r><w:br/></w:r>`{=openxml}*If you don't know or are unsure, choose "Not sure".* | Single select: Yes; No; Not sure | Yes | Always. Yes or Not sure: a Split paths step after this form sends Form 2 if it has not been sent [TBC: test; Ramp's docs say Split paths can use answers from custom forms earlier in the workflow] |
 
 ### Section 4. Confirm
 
@@ -95,8 +102,8 @@ Shown to every vendor. Ramp records the submission date, so there is no date que
 
 | **#** | **Title** | **Description** | **Type and options** | **Required** | **Shown when** |
 |---|---|---|---|---|---|
-| **13** | Submitted By | Your full name and job title. | Text | Yes | Always |
-| **14** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
+| **15** | Submitted By | Your full name and job title. | Text | Yes | Always |
+| **16** | Confirmation | I confirm the information in this form is accurate and complete. | Single select, one option: Yes, I confirm | Yes | Always |
 
 ## Form 1. Open items
 
@@ -104,44 +111,46 @@ Decisions still to make:
 
 | **#** | **Decision** | **Recommendation** |
 |---|---|---|
-| **1** | Keep or cut the sanctions questions (8, 9)? | **Cut.** Ramp's Business verification screens the vendor against US and international sanctions lists (including OFAC), politically exposed persons, adverse media and state business registration, which is independent screening rather than the vendor's own answer. Turn Business verification on in the Request vendor information step |
-| **2** | Add a conflict-of-interest question to Section 3? | **Add.** "Is any MinIO employee, or a member of their family, an owner, officer or employee of your company?" (Boolean), with a details follow-up. Ramp's vendor onboarding guide lists conflict-of-interest reviews next to sanctions screening |
-| **3** | Which payment methods does the Payment details step offer? | **ACH and international wire only, no check.** Ramp lets MinIO limit the methods the vendor sees. AFP fraud guidance says to stop using checks. AP decision |
-| **4** | Instructions: the bullet "Your bank details" | Change to "Your bank details, and a bank letter or voided check" so vendors have question 5 ready. Anthony's wording, so his call |
+| **1** | Which payment methods does the Payment details step offer? The step has ACH, domestic wire, international wire and check, each can be turned off, and "Ask vendor to confirm they own this account" can be required (Anthony's screen, 2026-12-18) | **ACH and wires only, no check, with ownership confirmation required.** AFP fraud guidance says to stop using checks. AP decision |
+| **2** | Instructions: the bullet "Your bank details" | Change to "Your bank details, and a bank letter or voided check" so vendors have question 5 ready. Anthony's wording, so his call |
+| **3** | Sanctions question examples (question 8) | Legal or Compliance to confirm which countries to name; US sanctions programs change |
 
-Answered by Ramp's CSM, 2026-12-18:
+Answers from Ramp's in-app AI assistant, 2026-12-18. These came from Ramp's AI assistant, not Ramp staff, and it gave at least one wrong answer, so each is marked with how far it can be trusted:
 
-| **Question** | **Answer** | **Effect** |
-|---|---|---|
-| Does "Individual/sole proprietor" on the tax form set the vendor type? | Ramp records the tax classification automatically. Whether NetSuite creates the vendor as Company or Individual depends on the NetSuite sync settings; admins can set Vendor Type on the vendor in Ramp or NetSuite before the first sync | No form question. AP checks Vendor Type for individuals before the vendor first syncs to NetSuite |
-| Can AP see full bank account numbers in Ramp? | No. Only the last four digits, even for Admins and AP. AP should copy the full numbers into NetSuite from the vendor's bank verification letter | Question 5 added |
-| Can MinIO limit payment methods? | Yes. The vendor sees only the methods MinIO allows | Decision 3 |
-| What does Business verification screen? | Sanctions lists (OFAC SDN and consolidated watchlists), politically exposed persons, adverse media, Secretary of State / corporate registry status | Decision 1 |
-| Can vendor form answers update vendor fields? | Yes, for questions that support mapping: primary contact email, phone, address, DBA. Values update the vendor when the form is approved. The Contact type requires first name, last name and email | Questions 1, 3 and 4 mapped |
-| Can the workflow branch on a vendor form answer? | Yes. A Split paths step after Request vendor information can use a vendor form answer, for example to send a security form or add an IT or Security approval | Question 12 sends Form 2 |
+| **Question** | **Assistant's answer** | **Status** | **Effect** |
+|---|---|---|---|
+| Can MinIO limit payment methods and require bank ownership confirmation? | Yes | **Confirmed** on Anthony's screen | Decision 1 |
+| Can AP see full bank account numbers? | No, only the last four digits, for every role | **Very likely true**: Ramp's API also returns only the last four digits | Question 5 (bank letter) |
+| Is there a Business verification (sanctions) option in the Request vendor information step? | First yes, then no | **Wrong**: not on Anthony's screen. Ramp's help article on procurement workflows lists it, so the article is out of date or the feature is not on MinIO's account | Sanctions checked by the vendor's answer plus AP's OFAC search (Section 3) |
+| Does Ramp screen payees for sanctions at payment time? | Yes, always | **Unconfirmed** | Not relied on |
+| Can vendor form answers update vendor fields (contact, phone, address, DBA)? | Yes, for questions that support mapping | **Unconfirmed**: look for a mapping option when editing a question in the vendor form builder | Questions 1, 3 and 4 marked TBC |
+| Does the Contact question require first and last name? | Yes, and email | **Unconfirmed**: visible when adding a Contact question | Question 4 |
+| Does "Individual/sole proprietor" on the tax form set Vendor Type? | Classification is recorded; Company or Individual in NetSuite depends on sync settings | **Unconfirmed** | No question either way: AP checks Vendor Type for individuals before the first NetSuite sync |
+| Can the workflow branch on a vendor form answer? | Yes | **Partly supported**: Ramp's docs say Split paths can use answers from custom forms earlier in the workflow | Question 14 sends Form 2 [TBC: test] |
 
 ## Form 1. Changes from the first draft
 
-The 2026-12-12 draft had 24 questions; the current proposal has 14 at most. Every draft question and where it went:
+The 2026-12-12 draft had 24 questions; the current proposal has 16 at most. Every draft question and where it went:
 
 | **Draft** | **Now** | **Change and why** |
 |---|---|---|
-| **1.1** Company or individual? | Cut | The tax form records the classification automatically (confirmed by Ramp). AP checks the vendor type for individuals before the first NetSuite sync |
+| **1.1** Company or individual? | Cut | The tax form records the tax classification. AP checks Vendor Type for individuals before the vendor first syncs to NetSuite |
 | **1.2** Legal company name; **1.3** Your full legal name | Cut | Tax details collects the legal name as it appears on the tax form, the copy AP and the IRS check use |
-| **1.4** Business or trading name, if different | **3** DBA / Trading Name | Uses "DBA", the term US vendors know, with "trading name" for vendors outside the US. Moved after address and website so the form doesn't open with an optional question. Mapped to the vendor's DBA name |
+| **1.4** Business or trading name, if different | **3** DBA / Trading Name | Uses "DBA", the term US vendors know, with "trading name" for vendors outside the US. Moved after address and website so the form doesn't open with an optional question. Mapped to the vendor's DBA name, if the form builder allows it |
 | **1.5** Based in the US?; **1.6** Country | Cut | The Address question includes the country, and the Tax details step offers the right tax form itself |
-| **1.7** Business address | **1** Business Address | Now the first question. Mapped to the vendor's address |
+| **1.7** Business address | **1** Business Address | Now the first question. Mapped to the vendor's address, if the form builder allows it |
 | **1.8**, **1.9** Remit-to address | Cut | Most vendors are paid by ACH, which needs no address. A vendor paid by check gives the check mailing address in Ramp's Payment details step |
 | **1.10** Website | **2** Website | Shown to every vendor, optional. Lets AP check the vendor is real before paying |
 | **2.1** to **2.3** Main contact: name and title, email, phone | **4** Billing Contact | Replaced by one billing contact, mapped to the vendor's primary contact. MinIO already has the relationship contact from the purchase request |
 | **2.4**, **2.5** Separate billing contact, billing email | **4** Billing Contact | No longer needed: the billing contact is the only contact asked for |
 | (none) | **5** Bank Verification Letter | New. Ramp shows only the last four digits of a bank account, so AP needs the letter to record bank details in NetSuite for emergency payments |
 | **3.1**, **3.2** Code of Conduct | **6**, **7** Supplier Code of Conduct, Code of Conduct Exceptions | "Yes, I agree / No, I do not agree" instead of Yes / No: a clearer record of agreement |
-| **3.3**, **3.4** Sanctions | **8**, **9** Sanctions, Sanctions Details | Follow-up asks how the vendor complies. Recommended for cutting (Open items, decision 1) |
-| **3.5**, **3.6** On-site work, insurance | **10**, **11** On-Site Work, Certificate of Insurance | No change |
-| **3.7** Data access | **12** Data and System Access | Same wording as the purchase request's Data Visibility and Processing question, so Security can compare the requester's and the vendor's answers. Sends Form 2 through Split paths |
-| **4.1** Your name and title | **13** Submitted By | No change |
-| **4.2** Confirm (Yes / No) | **14** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
+| **3.3**, **3.4** Sanctions | **8**, **9** Sanctions, Sanctions Details | Kept (Anthony, 2026-12-18). Now also asks whether the company or its owners are on a sanctions list, the bigger risk for MinIO. AP also searches the OFAC list |
+| (none) | **10**, **11** Conflict of Interest, Conflict of Interest Details | New (Anthony, 2026-12-18). Ramp's vendor onboarding guide lists conflict-of-interest reviews next to sanctions screening |
+| **3.5**, **3.6** On-site work, insurance | **12**, **13** On-Site Work, Certificate of Insurance | No change |
+| **3.7** Data access | **14** Data and System Access | Same wording as the purchase request's Data Visibility and Processing question, so Security can compare the requester's and the vendor's answers. Sends Form 2 through Split paths, once tested |
+| **4.1** Your name and title | **15** Submitted By | No change |
+| **4.2** Confirm (Yes / No) | **16** Confirmation | One option, "Yes, I confirm", so the form cannot be submitted with No |
 
 ## Form 2. Supplemental: security and risk
 
@@ -234,15 +243,15 @@ Anthony, 2026-12-12: before cutting or changing any question, check whether Ramp
 | **Federal tax classification** | 1099 eligibility (set automatically from Bill Pay spend and classification); syncs to NetSuite "is 1099 eligible" | Native Tax details step |
 | **Legal name and tax address** | Required tax details for every vendor | Native Tax details step |
 | **W-8 (non-US vendors)** | Tax record; upload only | Native Tax details step |
-| **Bank details (ACH, international wire)** | Bill Pay payment methods; not synced to NetSuite. Ramp shows only the last four digits, even to Admins and AP (Ramp CSM, 2026-12-18) | Native **Payment details** step, with bank account confirmation on. Form 1 question 5 asks for a bank verification letter, which AP uses to record the full details in NetSuite for emergency payments through JPMorgan |
+| **Bank details (ACH, international wire)** | Bill Pay payment methods; not synced to NetSuite. Ramp's API returns only the last four digits of a vendor account, and Ramp's AI assistant says the app masks them for every role | Native **Payment details** step, with ownership confirmation required. Form 1 question 5 asks for a bank verification letter, which AP uses to record the full details in NetSuite for emergency payments through JPMorgan |
 | **Payment terms** | Vendor record; syncs to NetSuite Terms | A form question can map to the vendor's payment terms ("Vendor net payment terms" question type). Keep it as that type, or set terms in AP [TBC: decide who sets terms] |
-| **Contact email and phone** | Sync to NetSuite Email and Phone (contact name does not sync). Ramp sends payment notices and later information requests to the vendor contact email | Form 1 question 4, Billing Contact (Contact type), mapped to the vendor's primary contact (mapping confirmed by Ramp's CSM) |
-| **Mailing address** | Syncs to NetSuite default address | Form 1 question 1, Business Address, mapped to the vendor's address (mapping confirmed by Ramp's CSM) |
+| **Contact email and phone** | Sync to NetSuite Email and Phone (contact name does not sync). Ramp sends payment notices and later information requests to the vendor contact email | Form 1 question 4, Billing Contact (Contact type), mapped to the vendor's primary contact [TBC: mapping option in the vendor form builder] |
+| **Mailing address** | Syncs to NetSuite default address | Form 1 question 1, Business Address, mapped to the vendor's address [TBC: mapping option in the vendor form builder] |
 | **Currency and subsidiary** | Not in Ramp's NetSuite vendor sync; managed in NetSuite | Not asked on the form |
-| **DBA / trading name** (checked 2026-12-18) | The Ramp vendor record has an optional **Vendor DBA Name** field. It is not in the NetSuite vendor sync, and the Tax details step does not collect it | Form 1 question 3, mapped to the vendor's DBA name (mapping confirmed by Ramp's CSM) |
+| **DBA / trading name** (checked 2026-12-18) | The Ramp vendor record has an optional **Vendor DBA Name** field. It is not in the NetSuite vendor sync, and the Tax details step does not collect it | Form 1 question 3, mapped to the vendor's DBA name if the form builder allows it; otherwise AP copies it |
 | **Print on check name** (checked 2026-12-18) | NetSuite "Print on check as" syncs with Ramp's **Print on Check Name**, used as the Pay To name on check payments. If empty, Ramp uses the vendor name | Not asked. Relevant only if MinIO pays by check and the payee name differs from the vendor name; AP sets it [TBC: confirm with AP] |
-| **Vendor type: individual or business** (checked 2026-12-18) | Ramp's **Vendor Type** syncs to NetSuite **Person type**. Ramp records the tax classification automatically; whether NetSuite creates a Company or an Individual depends on the sync settings (Ramp CSM) | Not asked. AP checks Vendor Type for individuals before the first NetSuite sync |
-| **Sanctions and business screening** (checked 2026-12-18) | The **Request vendor information** step's **Business verification** screens sanctions lists (OFAC SDN and consolidated watchlists), politically exposed persons, adverse media and Secretary of State / corporate registry status (Ramp CSM) | Turn Business verification on. Recommended: cut the Form 1 sanctions questions (Open items, decision 1) |
+| **Vendor type: individual or business** (checked 2026-12-18) | Ramp's **Vendor Type** syncs to NetSuite **Person type**. Ramp's docs don't say whether the tax classification sets it | Not asked. AP checks Vendor Type for individuals before the vendor first syncs to NetSuite |
+| **Sanctions screening** (checked 2026-12-18) | Ramp's help article on procurement workflows lists a **Business verification** option in the Request vendor information step, but it is not on MinIO's screen (Anthony, 2026-12-18). MinIO has an AI agent, "Vendor Sanctions & Legitimacy Screening", in the workflow | Form 1 questions 8 and 9 kept, plus AP's search on Treasury's OFAC Sanctions List Search for each new vendor. The AI agent is background research only |
 
 Sources: https://support.ramp.com/manage-vendor-tax-details, https://support.ramp.com/vendor-tin-verification, https://support.ramp.com/1099-filing-on-ramp, https://support.ramp.com/request-payment-tax-and-other-details-from-vendors, https://support.ramp.com/bank-account-confirmation, https://support.ramp.com/vendor-verification, https://support.ramp.com/configuring-procurement-workflows, https://support.ramp.com/two-way-vendor-information-sync, https://support.ramp.com/vendor-management-on-ramp (Vendor DBA Name), https://support.ramp.com/import-erp-vendors-into-ramp (Print on Check Name, Vendor Type)
 
