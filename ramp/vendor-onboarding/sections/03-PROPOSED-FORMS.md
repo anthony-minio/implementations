@@ -22,7 +22,21 @@ Vendor forms support the same logic as the purchase request program: sections, a
 
 ## Form 1. Vendor onboarding
 
-**Vendor instructions (proposed):** "Welcome to MinIO. Please complete this form so we can set you up as a vendor. It takes about 5 minutes. Ramp will also ask you, securely, for your tax form (W-9 or W-8) and bank details."
+**Vendor instructions (decided by Anthony, 2026-12-18):**
+
+> Welcome to MinIO's vendor onboarding. We look forward to partnering with you, and need to ask a few details and screening questions to get you setup for payment.
+>
+> Before you start, have these ready:
+>
+> - Your W-9 (US companies) or W-8 (outside the US)
+> - Your bank details
+> - Your certificate of insurance, if your team will work on site at a MinIO office or event
+>
+> Please also review our Vendor Code of Conduct at https://www.min.io/legal/supplier-code-of-conduct
+>
+> MinIO will never ask you to change your bank details by email. If you get a request like that, contact us before acting on it.
+>
+> Questions? Please reach out to accountspayable@min.io
 
 ### Section 1. About you
 
