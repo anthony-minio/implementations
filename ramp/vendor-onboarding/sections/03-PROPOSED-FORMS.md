@@ -98,12 +98,13 @@ Shown to every vendor. Ramp records the submission date, so there is no date que
 
 | **#** | **Item** | **Affects** | **How to close it** |
 |---|---|---|---|
-| **1** | Does the Tax details classification ("Individual/sole proprietor") set the vendor's **Vendor Type**, which syncs to NetSuite Person type? | If not, add back "Company or individual?" as a Single select in Section 1 | Look at a vendor that came in through Tax details as an individual |
+| **1** | Does the Tax details classification ("Individual/sole proprietor") set the vendor's **Vendor Type** (Business or Individual), which syncs to NetSuite Person type? Ramp's API shows them as two separate vendor fields; the docs don't say whether one sets the other | No form change. Recommendation: AP sets Vendor Type when approving a new vendor whose tax classification is Individual/sole proprietor | Ask the Ramp CSM (question drafted 2026-12-18) |
 | **2** | Which payment methods can the workflow step offer, and does MinIO want to offer check at all? | Payment details step; nothing in this form | Workflow step settings, or a test request to yourself; AP decision |
 | **3** | What does the step's **Business verification** screening cover? | If it includes sanctions (OFAC) screening, questions 7 and 8 could go | Workflow step settings or Ramp CSM |
 | **4** | Do vendor forms offer Ramp's **Contact** question type, and are its first and last name required (awkward for a shared inbox)? | Question 4. Without it, use Billing Contact Name (Text) and Billing Contact Email (Email) | Screenshot of the vendor form question type list |
 | **5** | Can a vendor form answer be saved to a vendor field (contact email, phone, address, DBA)? | Questions 1, 3 and 4; otherwise AP copies the answers | Vendor form builder |
 | **6** | Can the workflow branch on a vendor form answer, to send Form 2 when question 11 is Yes or Not sure? | Question 11 | Ramp docs say Split paths can use "responses from custom forms ... earlier in the workflow"; confirm it includes vendor forms |
+| **7** | Can AP see a vendor's full bank account and routing number in Ramp, to copy into NetSuite for emergency payments through JPMorgan? Ramp does not sync bank details to NetSuite, and its API returns only the last four digits | If not, add a Bank Verification Letter upload to Form 1 | Ask the Ramp CSM (question drafted 2026-12-18) |
 
 ## Form 1. Changes from the first draft
 

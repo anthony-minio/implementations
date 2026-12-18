@@ -947,12 +947,13 @@ complete.</td>
 <tr class="odd">
 <td><strong>1</strong></td>
 <td>Does the Tax details classification (“Individual/sole proprietor”)
-set the vendor’s <strong>Vendor Type</strong>, which syncs to NetSuite
-Person type?</td>
-<td>If not, add back “Company or individual?” as a Single select in
-Section 1</td>
-<td>Look at a vendor that came in through Tax details as an
-individual</td>
+set the vendor’s <strong>Vendor Type</strong> (Business or Individual),
+which syncs to NetSuite Person type? Ramp’s API shows them as two
+separate vendor fields; the docs don’t say whether one sets the
+other</td>
+<td>No form change. Recommendation: AP sets Vendor Type when approving a
+new vendor whose tax classification is Individual/sole proprietor</td>
+<td>Ask the Ramp CSM (question drafted 2026-12-18)</td>
 </tr>
 <tr class="even">
 <td><strong>2</strong></td>
@@ -993,6 +994,15 @@ question 11 is Yes or Not sure?</td>
 <td>Question 11</td>
 <td>Ramp docs say Split paths can use “responses from custom forms …
 earlier in the workflow”; confirm it includes vendor forms</td>
+</tr>
+<tr class="odd">
+<td><strong>7</strong></td>
+<td>Can AP see a vendor’s full bank account and routing number in Ramp,
+to copy into NetSuite for emergency payments through JPMorgan? Ramp does
+not sync bank details to NetSuite, and its API returns only the last
+four digits</td>
+<td>If not, add a Bank Verification Letter upload to Form 1</td>
+<td>Ask the Ramp CSM (question drafted 2026-12-18)</td>
 </tr>
 </tbody>
 </table>
