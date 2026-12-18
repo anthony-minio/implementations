@@ -35,3 +35,4 @@ All six forms captured 2026-12-12. Working document built with the create-doc sk
 | 2026-12-18 | Confirmed by Anthony: vendor forms support sections, question logic and different question types |
 | 2026-12-18 | Form 1 Section 1 reviewed: recommendations added to the doc (cut company/individual, legal name and country questions in favour of Ramp's Tax details step), waiting for Anthony's decision |
 | 2026-12-18 | Form 1 rewritten as a proposed question flow in the purchase request format (title, description, type and options, required, shown when): 19 questions at most, 14 for every vendor. Changes from the 12-12 draft listed separately. Waiting for Anthony's review |
+| 2026-12-18 | Downstream check for Form 1 Section 1: DBA has a vendor record field but no sync or mapped question type (Text, AP copies it); Vendor Type syncs to NetSuite Person type (company/individual cut is pending a check); Business verification step found (screening scope TBC) |

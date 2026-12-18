@@ -1620,6 +1620,45 @@ record]</td>
 <td>Not in Ramp’s NetSuite vendor sync; managed in NetSuite</td>
 <td>Not asked on the form</td>
 </tr>
+<tr class="even">
+<td><strong>DBA / trading name</strong> (checked 2026-12-18)</td>
+<td>The Ramp vendor record has an optional <strong>Vendor DBA
+Name</strong> field. It is not in the NetSuite vendor sync, and the Tax
+details step does not collect it (classification, legal name, address
+and TIN only). No documented vendor form question type maps to it</td>
+<td>Text question (Form 1, DBA / Trading Name). AP copies the answer
+into the vendor’s DBA Name field [TBC: whether the vendor form builder
+offers a question type or mapping for it]</td>
+</tr>
+<tr class="odd">
+<td><strong>Print on check name</strong> (checked 2026-12-18)</td>
+<td>NetSuite “Print on check as” syncs with Ramp’s <strong>Print on
+Check Name</strong>, used as the Pay To name on check payments. If
+empty, Ramp uses the vendor name</td>
+<td>Not asked. Relevant only if MinIO pays by check and the payee name
+differs from the vendor name; AP sets it [TBC: confirm with AP]</td>
+</tr>
+<tr class="even">
+<td><strong>Vendor type: individual or business</strong> (checked
+2026-12-18)</td>
+<td>Ramp’s <strong>Vendor Type</strong> syncs to NetSuite <strong>Person
+type</strong></td>
+<td>Not asked on Form 1, pending a check [TBC: whether the Tax details
+classification (“Individual/sole proprietor”) sets Vendor Type. If not,
+restore the draft’s “Company or individual?” question as a Single
+select]</td>
+</tr>
+<tr class="odd">
+<td><strong>Sanctions and business screening</strong> (checked
+2026-12-18)</td>
+<td>The <strong>Request vendor information</strong> workflow step also
+offers <strong>Business verification</strong>: “Run a screening on the
+vendor’s business”. Ramp’s docs do not say what the screening
+covers</td>
+<td>Keep the Form 1 sanctions question for now [TBC: whether Business
+verification includes sanctions (OFAC) screening; if it does, the form
+question could go]</td>
+</tr>
 </tbody>
 </table>
 <p>Sources: https://support.ramp.com/manage-vendor-tax-details,
@@ -1629,7 +1668,10 @@ https://support.ramp.com/request-payment-tax-and-other-details-from-vendors,
 https://support.ramp.com/bank-account-confirmation,
 https://support.ramp.com/vendor-verification,
 https://support.ramp.com/configuring-procurement-workflows,
-https://support.ramp.com/two-way-vendor-information-sync</p>
+https://support.ramp.com/two-way-vendor-information-sync,
+https://support.ramp.com/vendor-management-on-ramp (Vendor DBA Name),
+https://support.ramp.com/import-erp-vendors-into-ramp (Print on Check
+Name, Vendor Type)</p>
 <p>Rule for the forms: where Ramp offers a native step or a field type
 that writes to the vendor record, use it instead of Text or File
 upload.</p>
