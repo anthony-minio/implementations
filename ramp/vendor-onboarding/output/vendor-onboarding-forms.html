@@ -71,7 +71,7 @@ button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
 onboarding form for every vendor, one supplemental form for higher-risk
 vendors</p>
     <div class="doc-meta">
-      <span>Draft · updated 2026-12-18</span>
+      <span>Draft · updated 2026-12-22</span>
       <button type="button" class="copy" id="copy-all">Copy whole document</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -1120,7 +1120,7 @@ No</td>
 </section>
 <section id="form-2.-enhanced-security-and-compliance-screen-proposal" class="level2">
 <h2>Form 2. Enhanced security and compliance screen (proposal)</h2>
-<p><strong>Proposal, 2026-12-18.</strong> Waiting for Anthony’s review.
+<p><strong>Proposal, 2026-12-22.</strong> Waiting for Anthony’s review.
 Form title in Ramp: <strong>MinIO Vendor Enhanced Security and
 Compliance Screen</strong>. Same format as Form 1, plus a column showing
 where the purchase request already asks something similar, so Anthony
@@ -1132,11 +1132,12 @@ CAIQ) and what Ramp does downstream.</p>
 Expense Category is in the Technology group <strong>or</strong> its Data
 Visibility and Processing answer is Yes (see <strong>How the forms are
 sent</strong>).</p>
-<p><strong>How many questions:</strong> 42 in all, but conditions keep
-each vendor to what applies. Estimates: a SaaS vendor with a SOC 2 Type
-II report and customer data answers about 25; the same vendor without
-SOC 2 or ISO 27001, about 35; a hardware vendor with no data access,
-about 12.</p>
+<p><strong>How many questions:</strong> 42 in all, in 7 sections.
+Questions 1 and 2 (what the vendor provides, and what data it will
+handle) decide the rest; Sections 2 and 4 are shown or hidden as a
+whole. Estimates: a SaaS vendor with a SOC 2 Type II report and customer
+data answers about 25; the same vendor without SOC 2 or ISO 27001, about
+35; a hardware vendor with no data access, about 11.</p>
 <p><strong>Vendor instructions (proposed):</strong></p>
 <blockquote>
 <p>MinIO and our customers trust us with their data, so we review the
@@ -1156,10 +1157,11 @@ to 30 minutes.</p>
 <p>Questions? Please reach out to [TBC: Security team email, or
 accountspayable@min.io]</p>
 </blockquote>
-<section id="section-1.-what-you-provide" class="level3">
-<h3>Section 1. What you provide</h3>
-<p>Shown to every vendor who receives this form. The answer decides
-which later questions apply.</p>
+<section id="section-1.-your-product-or-service" class="level3">
+<h3>Section 1. Your product or service</h3>
+<p>Shown to every vendor who receives this form. Questions 1 and 2
+decide what follows: the product-specific questions here, and whether
+Sections 2 and 4 are shown.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -1187,9 +1189,9 @@ which later questions apply.</p>
 <td>Service Type</td>
 <td>What are you providing to MinIO? Choose all that apply.</td>
 <td>Multi select: Software or a cloud service we use online (SaaS);
-Software installed on MinIO systems; Hardware; People who will access
-MinIO systems or data (for example consultants, contractors or support
-staff); Other</td>
+Software installed on MinIO systems; Hardware; Services where your team
+works with MinIO data or systems (for example consulting, contractors,
+support, or processing data we send you)</td>
 <td>Yes</td>
 <td>Always</td>
 <td>Partly. The requester picks an <strong>Expense Category</strong>
@@ -1198,13 +1200,61 @@ and, for IT purchases, <strong>Hardware Classification</strong> or
 this asks the vendor what it will actually provide, and drives the
 questions below</td>
 </tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Data Types</td>
+<td>Which MinIO or customer data will you see, store or process? Choose
+all that apply.</td>
+<td>Multi select: None; Customer data; Employee or personal data;
+Finance data; Source code; Internal documents; Account access (Google,
+Salesforce, etc). Same options as the purchase request, plus None</td>
+<td>Yes</td>
+<td>Always</td>
+<td><strong>Yes: Data Classification</strong> (same options). The
+requester’s answer routes the request; the vendor’s answer confirms
+it</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Single Sign-On</td>
+<td>Does your product support single sign-on (SSO) with Okta, and
+automatic account set-up and removal (SCIM)?</td>
+<td>Single select: Yes, SSO; Yes, SSO and SCIM; No; Not sure. Same
+answers as the purchase request</td>
+<td>Yes</td>
+<td>1 includes Software or a cloud service we use online</td>
+<td><strong>Yes: Single Sign-on (SSO) Supported</strong>, but the
+requester is asked only when Software Classification is New tool or
+Replacement, and may not know. The vendor’s answer is the reliable
+one</td>
+</tr>
+<tr class="even">
+<td><strong>4</strong></td>
+<td>Security Updates</td>
+<td>How do you provide security updates, and for how long will you
+support the version MinIO buys?</td>
+<td>Paragraph</td>
+<td>Yes</td>
+<td>1 includes Software installed on MinIO systems or Hardware</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td><strong>5</strong></td>
+<td>Business Continuity</td>
+<td>Do you have a business continuity and disaster recovery plan, tested
+at least once a year?</td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>1 includes Software or a cloud service we use online</td>
+<td>No</td>
+</tr>
 </tbody>
 </table>
 </section>
-<section id="section-2.-data" class="level3">
-<h3>Section 2. Data</h3>
-<p>Shown to every vendor who receives this form; questions 3 to 12 only
-when the vendor will handle MinIO data (2 is not None).</p>
+<section id="section-2.-minio-data" class="level3">
+<h3>Section 2. MinIO data</h3>
+<p>Whole section shown only when the vendor will handle MinIO data: 2 is
+not None.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -1228,96 +1278,82 @@ when the vendor will handle MinIO data (2 is not None).</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>2</strong></td>
-<td>Data Types</td>
-<td>Which MinIO or customer data will you see, store or process? Choose
-all that apply.</td>
-<td>Multi select: None; Customer data; Employee or personal data;
-Finance data; Source code; Internal documents; Account access (Google,
-Salesforce, etc). Same options as the purchase request, plus None</td>
-<td>Yes</td>
-<td>Always</td>
-<td><strong>Yes: Data Classification</strong> (same options). The
-requester’s answer routes the request; the vendor’s answer confirms
-it</td>
-</tr>
-<tr class="even">
-<td><strong>3</strong></td>
+<td><strong>6</strong></td>
 <td>Data Location</td>
 <td>Where will MinIO data be stored or processed, and by which cloud or
 hosting providers?<br><em>For example: AWS us-east-1 (Virginia, US) and
 Google Cloud europe-west1 (Belgium).</em></td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>2 is not None</td>
+<td>Section</td>
 <td>No</td>
 </tr>
-<tr class="odd">
-<td><strong>4</strong></td>
+<tr class="even">
+<td><strong>7</strong></td>
 <td>Connection Method</td>
 <td>How will you connect to or receive MinIO data?<br><em>For example:
 API access to our Salesforce, a login to our Google Workspace, file
 uploads, or reports our team sends you.</em></td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>2 is not None</td>
+<td>Section</td>
 <td><strong>Yes: Connectivity and Actions</strong> (how the vendor or
 tool will connect to our data, and what it will do with it)</td>
 </tr>
-<tr class="even">
-<td><strong>5</strong></td>
+<tr class="odd">
+<td><strong>8</strong></td>
 <td>Subprocessors</td>
 <td>Do other companies (subprocessors) handle MinIO data for
 you?<br><em>For example: your cloud host, support desk or email
 provider.</em></td>
 <td>Boolean</td>
 <td>Yes</td>
-<td>2 is not None</td>
+<td>Section</td>
 <td><strong>Yes: Third Party Involvement (Other Companies)</strong></td>
 </tr>
-<tr class="odd">
-<td><strong>6</strong></td>
+<tr class="even">
+<td><strong>9</strong></td>
 <td>Subprocessor List</td>
 <td>List each company and what it does with MinIO data, or paste a link
 to your published subprocessor list.</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>5 is Yes</td>
+<td>8 is Yes</td>
 <td><strong>Yes: Third Party Connectivity and Actions</strong></td>
 </tr>
-<tr class="even">
-<td><strong>7</strong></td>
+<tr class="odd">
+<td><strong>10</strong></td>
 <td>AI Use</td>
 <td>Does your product or service use AI on MinIO data?<br><em>For
 example: features that summarize, classify or generate content from our
 data.</em></td>
 <td>Boolean</td>
 <td>Yes</td>
-<td>2 is not None</td>
+<td>Section</td>
 <td><strong>Yes: AI Utilization</strong></td>
 </tr>
-<tr class="odd">
-<td><strong>8</strong></td>
+<tr class="even">
+<td><strong>11</strong></td>
 <td>AI Training</td>
 <td>Is MinIO data used to train or improve AI models, yours or anyone
 else’s?</td>
 <td>Boolean</td>
 <td>Yes</td>
-<td>7 is Yes</td>
+<td>10 is Yes</td>
 <td><strong>Yes: AI Training</strong></td>
 </tr>
-<tr class="even">
-<td><strong>9</strong></td>
+<tr class="odd">
+<td><strong>12</strong></td>
 <td>AI Training Opt-Out</td>
 <td>Can MinIO opt out of its data being used for AI training? If so,
 how?</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>8 is Yes</td>
+<td>11 is Yes</td>
 <td>No</td>
 </tr>
-<tr class="odd">
-<td><strong>10</strong></td>
+<tr class="even">
+<td><strong>13</strong></td>
 <td>Data Return and Deletion</td>
 <td>When our contract ends, how and how quickly will you return or
 delete MinIO data?<br><em>For example: “Deleted from all systems,
@@ -1325,11 +1361,11 @@ including backups, within 30 days, with written confirmation on
 request.”</em></td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>2 is not None</td>
+<td>Section</td>
 <td>No</td>
 </tr>
-<tr class="even">
-<td><strong>11</strong></td>
+<tr class="odd">
+<td><strong>14</strong></td>
 <td>Privacy Documents Upload</td>
 <td>Upload your Data Processing Agreement (DPA) and privacy
 policy.<br><em>If you only have links, add them in the next
@@ -1340,15 +1376,34 @@ question.</em></td>
 <td><strong>Partly: Compliance Documentation Upload</strong> (lists the
 DPA; not the privacy policy)</td>
 </tr>
-<tr class="odd">
-<td><strong>12</strong></td>
+<tr class="even">
+<td><strong>15</strong></td>
 <td>Privacy Documents Links</td>
 <td>Links to your Data Processing Agreement (DPA) and privacy policy, if
 not uploaded above.<br><em>Press Enter after each link.</em></td>
 <td>Paragraph</td>
 <td>No</td>
-<td>As 11</td>
+<td>As 14</td>
 <td><strong>Partly: Compliance Documentation Links</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>16</strong></td>
+<td>Cyber Insurance</td>
+<td>Do you carry cyber liability insurance?</td>
+<td>Boolean</td>
+<td>Yes</td>
+<td>Section</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td><strong>17</strong></td>
+<td>Cyber Insurance Certificate</td>
+<td>Upload a current certificate showing your cyber liability
+coverage.</td>
+<td>File upload</td>
+<td>Yes</td>
+<td>16 is Yes</td>
+<td>No</td>
 </tr>
 </tbody>
 </table>
@@ -1381,7 +1436,7 @@ the vendor’s controls, so Section 4 is skipped.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>13</strong></td>
+<td><strong>18</strong></td>
 <td>Security Certifications</td>
 <td>Which of these security certifications or reports do you currently
 hold? Choose all that apply.</td>
@@ -1394,46 +1449,46 @@ hold? Choose all that apply.</td>
 the vendor holds</td>
 </tr>
 <tr class="even">
-<td><strong>14</strong></td>
+<td><strong>19</strong></td>
 <td>Certification Upload</td>
 <td>Upload your current report or certificate.<br><em>SOC 2 reports
 should cover a period ending within the last 12 months.</em></td>
 <td>File upload</td>
-<td>No (see 15)</td>
-<td>13 includes SOC 2 Type II, SOC 2 Type I, ISO 27001, FedRAMP or
+<td>No (see 20)</td>
+<td>18 includes SOC 2 Type II, SOC 2 Type I, ISO 27001, FedRAMP or
 Other</td>
 <td><strong>Yes: Compliance Documentation Upload</strong> (SOC 2, ISO
 27001)</td>
 </tr>
 <tr class="odd">
-<td><strong>15</strong></td>
+<td><strong>20</strong></td>
 <td>Certification Links</td>
 <td>If your reports are on a trust center, or need an NDA to access,
 paste the link here.</td>
 <td>Paragraph</td>
 <td>No</td>
-<td>As 14</td>
+<td>As 19</td>
 <td><strong>Yes: Compliance Documentation Links</strong></td>
 </tr>
 <tr class="even">
-<td><strong>16</strong></td>
+<td><strong>21</strong></td>
 <td>Certification Timeline</td>
 <td>Which certification are you working toward, and when do you expect
 it?</td>
 <td>Text</td>
 <td>Yes</td>
-<td>13 includes Working toward one</td>
+<td>18 includes Working toward one</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>17</strong></td>
+<td><strong>22</strong></td>
 <td>Security Questionnaire</td>
 <td>If you have completed a standard security questionnaire (SIG Lite,
 CAIQ or similar), upload it.<br><em>It can answer many of the questions
 in the next section.</em></td>
 <td>File upload</td>
 <td>No</td>
-<td>13 includes neither SOC 2 Type II nor ISO 27001</td>
+<td>18 includes neither SOC 2 Type II nor ISO 27001</td>
 <td>No</td>
 </tr>
 </tbody>
@@ -1441,10 +1496,10 @@ in the next section.</em></td>
 </section>
 <section id="section-4.-security-practices" class="level3">
 <h3>Section 4. Security practices</h3>
-<p>Section shown only when 13 includes neither SOC 2 Type II nor ISO
-27001, <strong>and</strong> the vendor will handle MinIO data (2 is not
-None). SOC 2 Type I tests only how controls are designed at one point in
-time, so a Type I holder answers this section too.</p>
+<p>Whole section shown only when 18 includes neither SOC 2 Type II nor
+ISO 27001, <strong>and</strong> the vendor will handle MinIO data (2 is
+not None). SOC 2 Type I tests only how controls are designed at one
+point in time, so a Type I holder answers this section too.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -1468,7 +1523,7 @@ time, so a Type I holder answers this section too.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>18</strong></td>
+<td><strong>23</strong></td>
 <td>Encryption</td>
 <td>Do you encrypt MinIO data both in transit and at rest?</td>
 <td>Boolean</td>
@@ -1477,7 +1532,7 @@ time, so a Type I holder answers this section too.</p>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>19</strong></td>
+<td><strong>24</strong></td>
 <td>Multi-Factor Authentication</td>
 <td>Do you require multi-factor authentication (MFA) for all access to
 systems that hold MinIO data?</td>
@@ -1487,7 +1542,7 @@ systems that hold MinIO data?</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>20</strong></td>
+<td><strong>25</strong></td>
 <td>Access Control</td>
 <td>Is access to MinIO data limited to staff who need it, and reviewed
 at least once a year?</td>
@@ -1497,7 +1552,7 @@ at least once a year?</td>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>21</strong></td>
+<td><strong>26</strong></td>
 <td>Vulnerability Scanning</td>
 <td>How often do you scan your systems for security
 vulnerabilities?</td>
@@ -1508,7 +1563,7 @@ don’t</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>22</strong></td>
+<td><strong>27</strong></td>
 <td>Penetration Testing</td>
 <td>When was your last penetration test by an outside firm?</td>
 <td>Single select: Within the last 12 months; More than 12 months ago;
@@ -1519,17 +1574,17 @@ Never</td>
 recent pen (penetration) test”</td>
 </tr>
 <tr class="even">
-<td><strong>23</strong></td>
+<td><strong>28</strong></td>
 <td>Penetration Test Summary</td>
 <td>Upload the summary or letter from your most recent penetration
 test.</td>
 <td>File upload</td>
 <td>No</td>
-<td>22 is Within the last 12 months</td>
-<td>Partly: as 22</td>
+<td>27 is Within the last 12 months</td>
+<td>Partly: as 27</td>
 </tr>
 <tr class="odd">
-<td><strong>24</strong></td>
+<td><strong>29</strong></td>
 <td>Incident Response Plan</td>
 <td>Do you have a written incident response plan, tested at least once a
 year?</td>
@@ -1539,7 +1594,7 @@ year?</td>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>25</strong></td>
+<td><strong>30</strong></td>
 <td>Security Training</td>
 <td>Do all staff complete security and privacy training at least once a
 year?</td>
@@ -1549,7 +1604,7 @@ year?</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>26</strong></td>
+<td><strong>31</strong></td>
 <td>Background Checks</td>
 <td>Do you background-check staff who can access customer data, where
 local law allows?</td>
@@ -1559,17 +1614,17 @@ local law allows?</td>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>27</strong></td>
+<td><strong>32</strong></td>
 <td>Subprocessor Oversight</td>
 <td>How do you check the security of the companies that handle MinIO
 data for you?</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>Section, and 5 is Yes</td>
+<td>Section, and 8 is Yes</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>28</strong></td>
+<td><strong>33</strong></td>
 <td>Security Policy</td>
 <td>Upload your information security policy, if you have one.</td>
 <td>File upload</td>
@@ -1606,7 +1661,7 @@ data for you?</td>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>29</strong></td>
+<td><strong>34</strong></td>
 <td>Security Incidents</td>
 <td>Have you had a security incident or data breach affecting customer
 data in the last 3 years?</td>
@@ -1616,17 +1671,17 @@ data in the last 3 years?</td>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>30</strong></td>
+<td><strong>35</strong></td>
 <td>Security Incident Details</td>
 <td>Please explain your Yes answer:<br>• What happened and what was
 affected<br>• What you changed to stop it happening again</td>
 <td>Paragraph</td>
 <td>Yes</td>
-<td>29 is Yes</td>
+<td>34 is Yes</td>
 <td>No</td>
 </tr>
 <tr class="odd">
-<td><strong>31</strong></td>
+<td><strong>36</strong></td>
 <td>Breach Notification</td>
 <td>If a breach affects MinIO data, how quickly will you tell us?</td>
 <td>Single select: Within 24 hours; Within 72 hours; Longer than 72
@@ -1636,7 +1691,7 @@ hours; No set commitment</td>
 <td>No</td>
 </tr>
 <tr class="even">
-<td><strong>32</strong></td>
+<td><strong>37</strong></td>
 <td>Security Contact</td>
 <td>Who should MinIO contact about security issues?<br><em>A security
 team inbox is best, for example security@example.com.</em></td>
@@ -1648,10 +1703,9 @@ team inbox is best, for example security@example.com.</em></td>
 </tbody>
 </table>
 </section>
-<section id="section-6.-product-specific" class="level3">
-<h3>Section 6. Product-specific</h3>
-<p>Each question is shown only for the matching answer to question
-1.</p>
+<section id="section-6.-business-and-legal" class="level3">
+<h3>Section 6. Business and legal</h3>
+<p>Shown to every vendor who receives this form.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -1675,88 +1729,6 @@ team inbox is best, for example security@example.com.</em></td>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>33</strong></td>
-<td>Single Sign-On</td>
-<td>Does your product support single sign-on (SSO) with Okta, and
-automatic account set-up and removal (SCIM)?</td>
-<td>Single select: Yes, SSO; Yes, SSO and SCIM; No; Not sure. Same
-answers as the purchase request</td>
-<td>Yes</td>
-<td>1 includes Software or a cloud service we use online</td>
-<td><strong>Yes: Single Sign-on (SSO) Supported</strong>, but the
-requester is asked only when Software Classification is New tool or
-Replacement, and may not know. The vendor’s answer is the reliable
-one</td>
-</tr>
-<tr class="even">
-<td><strong>34</strong></td>
-<td>Security Updates</td>
-<td>How do you provide security updates, and for how long will you
-support the version MinIO buys?</td>
-<td>Paragraph</td>
-<td>Yes</td>
-<td>1 includes Software installed on MinIO systems or Hardware</td>
-<td>No</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="section-7.-business-risk" class="level3">
-<h3>Section 7. Business risk</h3>
-<p>Shown to every vendor who receives this form, except where
-stated.</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>#</strong></th>
-<th><strong>Title</strong></th>
-<th><strong>Description</strong></th>
-<th><strong>Type and options</strong></th>
-<th><strong>Required</strong></th>
-<th><strong>Shown when</strong></th>
-<th><strong>Already asked in the purchase request?</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>35</strong></td>
-<td>Business Continuity</td>
-<td>Do you have a business continuity and disaster recovery plan, tested
-at least once a year?</td>
-<td>Boolean</td>
-<td>Yes</td>
-<td>1 includes Software or a cloud service we use online</td>
-<td>No</td>
-</tr>
-<tr class="even">
-<td><strong>36</strong></td>
-<td>Cyber Insurance</td>
-<td>Do you carry cyber liability insurance?</td>
-<td>Boolean</td>
-<td>Yes</td>
-<td>2 is not None</td>
-<td>No</td>
-</tr>
-<tr class="odd">
-<td><strong>37</strong></td>
-<td>Cyber Insurance Certificate</td>
-<td>Upload a current certificate showing your cyber liability
-coverage.</td>
-<td>File upload</td>
-<td>Yes</td>
-<td>36 is Yes</td>
-<td>No</td>
-</tr>
-<tr class="even">
 <td><strong>38</strong></td>
 <td>Legal and Regulatory Matters</td>
 <td>In the last 5 years, has your company, or its parent or
@@ -1769,7 +1741,7 @@ anti-money-laundering or anti-corruption.</em></td>
 <td>Always</td>
 <td>No</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>39</strong></td>
 <td>Legal and Regulatory Details</td>
 <td>Please explain your Yes answer: what it concerns, its status, and
@@ -1779,7 +1751,7 @@ how it could affect your service to MinIO.</td>
 <td>38 is Yes</td>
 <td>No</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>40</strong></td>
 <td>Owners</td>
 <td>List anyone who owns 25% or more of your company, and their
@@ -1793,8 +1765,8 @@ exchange and ticker instead.</em></td>
 </tbody>
 </table>
 </section>
-<section id="section-8.-attestation-and-sign-off" class="level3">
-<h3>Section 8. Attestation and Sign-off</h3>
+<section id="section-7.-attestation-and-sign-off" class="level3">
+<h3>Section 7. Attestation and Sign-off</h3>
 <p>Shown to every vendor who receives this form. Same as Form 1.</p>
 <table style="width:100%;">
 <colgroup>
@@ -1843,16 +1815,16 @@ accurate and complete.</td>
 <section id="overlap-with-the-purchase-request" class="level3">
 <h3>Overlap with the purchase request</h3>
 <p>Nine questions are asked of the requester in “Submit a purchase
-request at MinIO” in much the same way: 2, 4, 5, 6, 7, 8, 14, 15 and 33.
-Six more overlap partly: 1, 11, 12, 13, 22 and 23. They are proposed
+request at MinIO” in much the same way: 2, 3, 7, 8, 9, 10, 11, 19 and
+20. Six more overlap partly: 1, 14, 15, 18, 27 and 28. They are proposed
 here anyway, for Anthony to decide. Two ways to treat them:</p>
 <ul>
-<li><strong>Keep both (recommended for 2, 4 to 8 and 33).</strong> The
+<li><strong>Keep both (recommended for 2, 3 and 7 to 11).</strong> The
 requester answers at request time, so the approval can be routed; the
 vendor answers later and knows its own product. Security compares the
-two. The vendor’s answers to 2 and 33 are the more reliable.</li>
-<li><strong>Collect documents from the vendor only (recommended for 11,
-12, 14 and 15).</strong> Requesters often don’t have a vendor’s SOC 2
+two. The vendor’s answers to 2 and 3 are the more reliable.</li>
+<li><strong>Collect documents from the vendor only (recommended for 14,
+15, 19 and 20).</strong> Requesters often don’t have a vendor’s SOC 2
 report or DPA. The purchase request’s Compliance Documentation Upload
 and Links are already optional, so they can stay for requesters who have
 the documents, with Form 2 as the place they are expected.</li>
@@ -1881,7 +1853,9 @@ comparison</strong>.</p>
 <td>Risk Assessment: purpose of the relationship (#40, #41), product
 description (#36)</td>
 <td>Drives the product-specific questions. The old purpose question
-mixed buying reasons with risk</td>
+mixed buying reasons with risk. No “Other” option: Form 2 only goes to
+technology or data vendors, who fit one of the four types, and “Other”
+would trigger nothing</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -1889,52 +1863,78 @@ mixed buying reasons with risk</td>
 data (#46), classification (#47), other regulated data (#48), categories
 of data collected (#70)</td>
 <td>Four overlapping questions merged into one, with the purchase
-request’s options so Security can compare requester and vendor
-answers</td>
+request’s options so Security can compare requester and vendor answers.
+Moved to Section 1 so it can hide Section 2 in one rule</td>
 </tr>
 <tr class="odd">
 <td>3</td>
+<td>Purchase request: Single Sign-on (SSO) Supported</td>
+<td>IT needs SSO and SCIM for Okta; the vendor knows the answer for
+certain</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>New</td>
+<td>Installed software and hardware need patches; MinIO needs to know
+for how long</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Risk Assessment: business continuity and disaster recovery (#101,
+#102)</td>
+<td>Asked only for online services, where an outage stops MinIO’s
+work</td>
+</tr>
+<tr class="even">
+<td>6</td>
 <td>Risk Assessment: offshore or cloud storage (#49, #50), data
 residency (#51, #52), where data is stored (#72)</td>
 <td>Where data sits matters for customer contracts and privacy law (for
 example GDPR transfers). One question with an example replaces five</td>
 </tr>
-<tr class="even">
-<td>4</td>
+<tr class="odd">
+<td>7</td>
 <td>Risk Assessment: environments, APIs or repositories accessed (#45),
 integrations (#105)</td>
 <td>Tells Security and IT what access to grant and review</td>
 </tr>
-<tr class="odd">
-<td>5, 6</td>
+<tr class="even">
+<td>8, 9</td>
 <td>Risk Assessment: third-party vendor management (#68), cloud vendors
 (#50)</td>
 <td>Subprocessors are where most data exposure happens; standard in DPAs
 and security questionnaires (SIG, CAIQ)</td>
 </tr>
-<tr class="even">
-<td>7, 8, 9</td>
+<tr class="odd">
+<td>10, 11, 12</td>
 <td>New; the purchase request added AI questions (AI Utilization, AI
 Training)</td>
 <td>Not in the old forms. Whether MinIO data trains AI models is now a
 standard due diligence question and a DPA clause; the opt-out question
 gives Legal something to act on</td>
 </tr>
-<tr class="odd">
-<td>10</td>
+<tr class="even">
+<td>13</td>
 <td>Risk Assessment: retention policy (#71)</td>
 <td>What happens to MinIO data at the end of the contract is the
 practical form of a retention policy</td>
 </tr>
-<tr class="even">
-<td>11, 12</td>
+<tr class="odd">
+<td>14, 15</td>
 <td>Risk Assessment: data flow diagrams or DPA (#53), compliance
 documents (#83), links (#84, #85)</td>
 <td>DPA and privacy policy only when personal data is involved. Data
 flow diagrams cut: Security can ask for them</td>
 </tr>
+<tr class="even">
+<td>16, 17</td>
+<td>Risk Assessment: insurance including cyber (#91), amount and type
+(#93)</td>
+<td>Cyber insurance only matters when the vendor handles data, so it
+sits in the data section. Other insurance is in Form 1</td>
+</tr>
 <tr class="odd">
-<td>13 to 15</td>
+<td>18 to 20</td>
 <td>Risk Assessment: certifications held (#78), compliance documents
 (#83, #89)</td>
 <td>Ramp’s due diligence checklist and vendor management guide both name
@@ -1942,19 +1942,19 @@ the SOC 2 report. A current SOC 2 Type II or ISO 27001 lets the vendor
 skip Section 4</td>
 </tr>
 <tr class="even">
-<td>16</td>
+<td>21</td>
 <td>New</td>
 <td>Gives Security a date to follow up on, instead of a vendor with
 nothing</td>
 </tr>
 <tr class="odd">
-<td>17</td>
+<td>22</td>
 <td>New</td>
 <td>SIG Lite and CAIQ are the industry-standard questionnaires; many
 vendors already have one completed, which saves both sides time</td>
 </tr>
 <tr class="even">
-<td>18 to 28</td>
+<td>23 to 33</td>
 <td>Risk Assessment: encryption (#54, #55), MFA (#76, #77), access
 control (#73 to #75), vulnerability scanning (#64, #65), penetration
 testing (#86 to #88), incident response (#66, #67), training (#69),
@@ -1966,51 +1966,25 @@ of essays, so answers are comparable. “Do your third-party vendors
 perform penetration testing” fixed to ask about the vendor itself</td>
 </tr>
 <tr class="odd">
-<td>29, 30</td>
+<td>34, 35</td>
 <td>Risk Assessment: incidents in the past “three (5)” years (#79,
 #80)</td>
 <td>Period fixed to 3 years. Audit findings dropped: the SOC 2 report
 covers them</td>
 </tr>
 <tr class="even">
-<td>31</td>
+<td>36</td>
 <td>New</td>
 <td>Breach notification time is standard in DPAs; GDPR requires
 controllers to report within 72 hours, so MinIO needs to hear
 sooner</td>
 </tr>
 <tr class="odd">
-<td>32</td>
+<td>37</td>
 <td>Risk Assessment: security contact name, title, email, phone (#59 to
 #62), DPO (#63)</td>
 <td>Four fields become one Contact question. DPO dropped: the security
 contact covers it</td>
-</tr>
-<tr class="even">
-<td>33</td>
-<td>Purchase request: Single Sign-on (SSO) Supported</td>
-<td>IT needs SSO and SCIM for Okta; the vendor knows the answer for
-certain</td>
-</tr>
-<tr class="odd">
-<td>34</td>
-<td>New</td>
-<td>Installed software and hardware need patches; MinIO needs to know
-for how long</td>
-</tr>
-<tr class="even">
-<td>35</td>
-<td>Risk Assessment: business continuity and disaster recovery (#101,
-#102)</td>
-<td>Asked only for online services, where an outage stops MinIO’s
-work</td>
-</tr>
-<tr class="odd">
-<td>36, 37</td>
-<td>Risk Assessment: insurance including cyber (#91), amount and type
-(#93)</td>
-<td>Cyber insurance only matters when the vendor handles data. Other
-insurance is in Form 1</td>
 </tr>
 <tr class="even">
 <td>38, 39</td>
@@ -2149,7 +2123,7 @@ expiry tracking for other vendor documents</td>
 needs to ask for the new one [TBC: owner]</td>
 </tr>
 <tr class="odd">
-<td><strong>SSO answer (33)</strong></td>
+<td><strong>SSO answer (3)</strong></td>
 <td>No Ramp field; used by IT for Okta set-up</td>
 <td>IT reads it on the vendor’s form</td>
 </tr>
